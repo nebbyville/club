@@ -64,7 +64,7 @@
     }
 
     body.dialog-open { overflow: hidden; }
-    button, input { font: inherit; }
+    button, input, textarea { font: inherit; }
     button { color: inherit; }
     a { color: inherit; }
     [hidden] { display: none !important; }
@@ -125,14 +125,12 @@
 
     h1 { margin: 0; font: 700 clamp(2.7rem,7vw,5.6rem)/.94 "Space Grotesk",sans-serif; letter-spacing: -.075em; overflow-wrap: anywhere; }
     h1 span { color: #f2c99f; }
-    .hero-copy > p { max-width: 430px; color: rgba(255,255,255,.84); font-size: .9rem; line-height: 1.6; }
 
     .stats-block { margin-top: 21px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.28); }
     .stats-block h2 { margin: 0 0 8px; color: #fff9ff; font: 700 .9rem "Space Grotesk",sans-serif; }
     .stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
     .stat { min-width: 0; padding: 9px 10px; border: 1px solid rgba(255,255,255,.22); border-radius: 11px; background: rgba(30,20,44,.2); }
     .stat strong { display: block; color: #fff; font: 700 clamp(.95rem,2.3vw,1.35rem)/1.15 "Space Grotesk",sans-serif; overflow-wrap: anywhere; }
-    .stat span { display: block; margin-top: 3px; color: rgba(255,255,255,.82); font-size: .68rem; line-height: 1.25; }
     .stat small { display: block; margin-top: 4px; color: rgba(255,255,255,.68); font-size: .61rem; line-height: 1.3; }
 
     .calculator {
@@ -157,6 +155,87 @@
     .section-kicker { color: var(--green-dark); font-size: .67rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     h2.section-title { margin: 6px 0 0; font: 700 clamp(1.5rem,3vw,2.1rem) "Space Grotesk",sans-serif; letter-spacing: -.06em; }
     .section-intro { margin: 7px 0 0; color: var(--muted); font-size: .86rem; }
+
+    .tools-section { margin-top: 43px; }
+    .support-button { margin-top: 17px; min-height: 48px; padding: 12px 18px; border-color: color-mix(in srgb,var(--green) 45%,var(--line)); background: color-mix(in srgb,var(--green) 13%,var(--surface)); color: var(--green-dark); font-size: .88rem; }
+    .support-button:hover { background: color-mix(in srgb,var(--green) 20%,var(--surface)); }
+
+    .support-dialog { width: min(100%,560px); padding: 22px; }
+    .support-dialog-title { margin: 0 50px 17px 0; font: 700 1.25rem "Space Grotesk",sans-serif; letter-spacing: -.04em; }
+    .support-section + .support-section { margin-top: 19px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .support-section h3 { margin: 0 0 4px; font: 700 .95rem "Space Grotesk",sans-serif; }
+    .support-help { margin: 0 0 10px; color: var(--muted); font-size: .74rem; line-height: 1.45; }
+
+    .miner-controls { display: flex; flex-wrap: wrap; gap: 7px; }
+    .miner-size, .tool-action {
+      min-height: 36px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: .76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .miner-size:hover, .tool-action:hover:not(:disabled) { border-color: var(--green); }
+    .miner-size:disabled, .tool-action:disabled { opacity: .55; cursor: not-allowed; }
+    .tool-actions { display: flex; gap: 7px; margin-top: 9px; }
+    .miner-status, .address-status { min-height: 1.4em; margin: 8px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .miner-output {
+      display: block;
+      width: 100%;
+      min-height: 100px;
+      max-height: 24vh;
+      margin-top: 7px;
+      padding: 9px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--soft);
+      color: var(--ink);
+      font: 11px/1.5 monospace;
+    }
+
+    .address-tool { display: grid; gap: 8px; }
+    .address-tool label { font-size: .72rem; font-weight: 700; }
+    .address-tool textarea {
+      width: 100%;
+      min-height: 78px;
+      padding: 9px 10px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: .76rem;
+      line-height: 1.45;
+    }
+    .address-result {
+      display: none;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--soft);
+      font-size: .7rem;
+      line-height: 1.45;
+    }
+    .address-result.visible { display: block; }
+    .address-output {
+      display: block;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      user-select: all;
+    }
+    .address-tool .address-status { margin: 0; }
+    .address-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .copy-token-button {
+      border-color: color-mix(in srgb,var(--green) 45%,var(--line));
+      background: color-mix(in srgb,var(--green) 12%,var(--surface));
+      color: var(--green-dark);
+    }
+
     .toolbar { margin: 19px 0 13px; }
     #filters { display: flex; flex-wrap: wrap; gap: 7px; }
     .filter { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .74rem; font-weight: 700; cursor: pointer; }
@@ -184,8 +263,7 @@
     .overlay.open { display: grid; }
     .dialog { position: relative; width: min(100%,600px); max-height: min(90vh,850px); overflow: auto; padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
     .dialog h2 { margin: 0 45px 12px 0; font: 700 1.45rem "Space Grotesk",sans-serif; }
-    .close { position: absolute; top: 13px; right: 13px; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); font-size: 1.3rem; cursor: pointer; }
-    .dialog p,.dialog li { color: var(--muted); font-size: .84rem; line-height: 1.55; }
+    .close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); font-size: 1.2rem; cursor: pointer; }
 
     .consensus-dialog { width: min(100%,680px); padding: 0; }
     .consensus-header { padding: 27px 28px 22px; border-bottom: 1px solid var(--line); background: linear-gradient(135deg,color-mix(in srgb,var(--green) 15%,var(--surface)),var(--surface) 75%); }
@@ -208,12 +286,9 @@
     @media(max-width:720px) {
       .page { padding: 15px 13px 75px; }
       .header { align-items: flex-start; flex-direction: column; }
-      .header-actions { width: 100%; }
+      .header-actions { width: 100%; flex-wrap: wrap; }
       .hero { grid-template-columns: 1fr; gap: 20px; padding: 23px 16px 16px; border-radius: 20px; }
-      .hero-copy { width: 100%; }
-      .stats-block { max-width: 430px; }
-      .calculator { width: 100%; }
-      .section { margin-top: 35px; }
+      .section, .tools-section { margin-top: 35px; }
       #figures { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
       .card,.card-inner { min-height: 200px; }
       .face { padding: 9px; }
@@ -222,6 +297,7 @@
       .caption { font-size: .8rem; }
       .footer { flex-direction: column; }
       .dialog { padding: 22px 17px; }
+      .support-dialog { padding: 19px 15px; }
       .consensus-dialog { padding: 0; }
       .consensus-header { padding: 24px 18px 19px; }
       .consensus-body { padding: 18px; }
@@ -232,9 +308,6 @@
     @media(max-width:380px) {
       .stats { gap: 5px; }
       .stat { padding: 8px; }
-      .stat strong { font-size: .88rem; }
-      .stat span { font-size: .62rem; }
-      .stat small { font-size: .57rem; }
       .calculator { padding: 14px; }
     }
 
@@ -314,6 +387,13 @@
         </section>
       </section>
 
+      <section class="tools-section" aria-labelledby="toolsTitle">
+        <span class="section-kicker">Bitcoin Cash tools</span>
+        <h2 class="section-title" id="toolsTitle">Support solo miners</h2>
+        <p class="section-intro">Browse solo miner payout addresses or convert a BCH address for CashTokens.</p>
+        <button class="button support-button" id="openSupport" type="button">Support miners &amp; convert address</button>
+      </section>
+
       <section class="section" id="ecosystem">
         <span class="section-kicker">Explore Nebbyville</span>
         <h2 class="section-title">BCH ecosystem directory</h2>
@@ -353,6 +433,59 @@
         </ol>
         <p class="consensus-note">A discussion or proposal does not automatically change the protocol. Changes depend on implementation and adoption by network participants.</p>
       </div>
+    </section>
+  </div>
+
+  <div class="overlay" id="supportOverlay" aria-hidden="true">
+    <section class="dialog support-dialog" role="dialog" aria-modal="true" aria-labelledby="supportTitle" tabindex="-1">
+      <button class="close" type="button" aria-label="Close">×</button>
+      <h2 class="support-dialog-title" id="supportTitle">Bitcoin Cash tools</h2>
+
+      <section class="support-section" aria-labelledby="minerToolTitle">
+        <h3 id="minerToolTitle">Solo miner addresses</h3>
+        <p class="support-help">Choose how many unique addresses to request.</p>
+
+        <div class="miner-controls" aria-label="Number of addresses to request">
+          <button class="miner-size" type="button" data-count="50">50</button>
+          <button class="miner-size" type="button" data-count="100">100</button>
+          <button class="miner-size" type="button" data-count="300">300</button>
+          <button class="miner-size" type="button" data-count="500">500</button>
+        </div>
+
+        <div class="tool-actions">
+          <button class="tool-action" id="minerCopy" type="button" disabled>Copy</button>
+          <button class="tool-action" id="minerDownload" type="button" disabled>Download</button>
+        </div>
+
+        <p class="miner-status" id="minerStatus" role="status" aria-live="polite">Choose a number to load addresses.</p>
+        <textarea class="miner-output" id="minerOutput" readonly aria-label="Unique BCH miner addresses" placeholder="Addresses will appear here"></textarea>
+      </section>
+
+      <section class="support-section" aria-labelledby="tokenToolTitle">
+        <h3 id="tokenToolTitle">CashTokens address converter</h3>
+        <p class="support-help">Paste multiple addresses separated by spaces, commas, or new lines.</p>
+
+        <div class="address-tool">
+          <label for="tokenAddressInput">BCH addresses</label>
+          <textarea
+            id="tokenAddressInput"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Paste one or more BCH addresses"
+            aria-describedby="tokenAddressStatus"></textarea>
+
+          <div class="address-actions">
+            <button class="tool-action copy-token-button" id="copyTokenAddress" type="button" disabled>Copy converted addresses</button>
+            <p class="address-status" id="tokenAddressStatus" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="address-result" id="tokenAddressResult" aria-live="polite">
+            CashTokens addresses:
+            <strong class="address-output" id="tokenAddressOutput">—</strong>
+          </div>
+        </div>
+      </section>
     </section>
   </div>
 
@@ -678,6 +811,7 @@
   { href: "https://solidswap.cash", src: "https://www.google.com/s2/favicons?domain=solidswap.cash&sz=128", caption: "SolidSwap DEX", detail: "DEX", description: "BCH DEX for trading tokens and providing liquidity; in development.", categories: ["DEX"] },
   { href: "https://pagoconbit.com/", src: "https://www.google.com/s2/favicons?domain=pagoconbit.com&sz=128", caption: "PagoConBit", detail: "Merchants", description: "Argentina-based BCH service for bills, gift cards, and digital goods.", categories: ["Merchants"] }
 ];
+
     const categories = [
       "Wallets", "Exchanges", "DeFi", "DEX", "CashTokens", "Wrapped BCH",
       "Explorer", "Developer tools", "Infrastructure", "Privacy",
@@ -688,12 +822,266 @@
     const RATE_CACHE_KEY = "nebbyville-bch-usd-rate";
     const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
     const SATS_PER_BCH = 100_000_000;
+    const MINER_API = "https://solopool.eu/api/v1/bch/miners";
+    const MINER_PAGE_SIZE = 100;
+    const MINER_MAX_PAGES = 100;
 
     let selectedCategory = "All";
     let searchText = "";
     let currentUsdRate = null;
     let rateLoadPromise = null;
     let addressLoadPromise = null;
+    let minerLoadId = 0;
+
+    const CASHADDR_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+    const CASHADDR_GENERATORS = [
+      0x98f2bc8e61n, 0x79b76d99e2n, 0xf33e5fb3c4n,
+      0xae2eabe2a8n, 0x1e4f43e470n
+    ];
+
+    function cashAddrExpandPrefix(prefix) {
+      return [...prefix].map(char => char.charCodeAt(0) & 31).concat([0]);
+    }
+
+    function cashAddrPolymod(values) {
+      let checksum = 1n;
+
+      for (const value of values) {
+        const top = checksum >> 35n;
+        checksum = ((checksum & 0x07ffffffffn) << 5n) ^ BigInt(value);
+
+        for (let bit = 0; bit < 5; bit++) {
+          if (((top >> BigInt(bit)) & 1n) !== 0n) {
+            checksum ^= CASHADDR_GENERATORS[bit];
+          }
+        }
+      }
+
+      return checksum ^ 1n;
+    }
+
+    function cashAddrConvertBits(data, fromBits, toBits, pad) {
+      let accumulator = 0;
+      let bits = 0;
+      const result = [];
+      const maxValue = (1 << toBits) - 1;
+      const maxAccumulator = (1 << (fromBits + toBits - 1)) - 1;
+
+      for (const value of data) {
+        if (!Number.isInteger(value) || value < 0 || (value >> fromBits) !== 0) {
+          throw new Error("Invalid address data.");
+        }
+
+        accumulator =
+          ((accumulator << fromBits) | value) & maxAccumulator;
+        bits += fromBits;
+
+        while (bits >= toBits) {
+          bits -= toBits;
+          result.push((accumulator >> bits) & maxValue);
+        }
+      }
+
+      if (pad) {
+        if (bits) result.push((accumulator << (toBits - bits)) & maxValue);
+      } else if (
+        bits >= fromBits ||
+        ((accumulator << (toBits - bits)) & maxValue) !== 0
+      ) {
+        throw new Error("Invalid address padding.");
+      }
+
+      return result;
+    }
+
+    function decodeCashAddr(address) {
+      const normalized = address.toLowerCase();
+      const separator = normalized.indexOf(":");
+
+      if (separator < 1 || separator !== normalized.lastIndexOf(":")) {
+        throw new Error("Enter a prefixed CashAddr, such as bitcoincash:…");
+      }
+
+      const prefix = normalized.slice(0, separator);
+      const encoded = normalized.slice(separator + 1);
+
+      if (!encoded || [...encoded].some(char => !CASHADDR_CHARSET.includes(char))) {
+        throw new Error("Invalid CashAddr characters.");
+      }
+
+      const values = [...encoded].map(char => CASHADDR_CHARSET.indexOf(char));
+
+      if (cashAddrPolymod([...cashAddrExpandPrefix(prefix), ...values]) !== 0n) {
+        throw new Error("CashAddr checksum is invalid.");
+      }
+
+      const payload = cashAddrConvertBits(values.slice(0, -8), 5, 8, false);
+      if (payload.length < 2) throw new Error("CashAddr payload is invalid.");
+
+      const version = payload[0];
+      const type = version >> 3;
+      const hashSizeCode = version & 7;
+      const hashSizes = [20, 24, 28, 32, 40, 48, 56, 64];
+      const hash = payload.slice(1);
+
+      if (![0, 1, 2, 3].includes(type)) {
+        throw new Error("Unsupported BCH address type.");
+      }
+
+      if (hash.length !== hashSizes[hashSizeCode]) {
+        throw new Error("CashAddr hash length is invalid.");
+      }
+
+      return { prefix, type, hash };
+    }
+
+    function encodeCashAddr(prefix, type, hash) {
+      const sizeCodes = new Map([
+        [20, 0], [24, 1], [28, 2], [32, 3],
+        [40, 4], [48, 5], [56, 6], [64, 7]
+      ]);
+      const sizeCode = sizeCodes.get(hash.length);
+
+      if (sizeCode === undefined) throw new Error("Unsupported address hash size.");
+
+      const version = (type << 3) | sizeCode;
+      const payload = cashAddrConvertBits([version, ...hash], 8, 5, true);
+      const checksum = cashAddrPolymod([
+        ...cashAddrExpandPrefix(prefix),
+        ...payload,
+        0, 0, 0, 0, 0, 0, 0, 0
+      ]);
+
+      const checkValues = [];
+      for (let i = 0; i < 8; i++) {
+        checkValues.push(Number((checksum >> BigInt(5 * (7 - i))) & 31n));
+      }
+
+      return prefix + ":" + [...payload, ...checkValues]
+        .map(value => CASHADDR_CHARSET[value])
+        .join("");
+    }
+
+    async function decodeLegacyBchAddress(address) {
+      const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+      let number = 0n;
+
+      for (const char of address) {
+        const digit = alphabet.indexOf(char);
+        if (digit < 0) throw new Error("Invalid legacy BCH address.");
+        number = number * 58n + BigInt(digit);
+      }
+
+      let hex = number.toString(16);
+      if (hex.length % 2) hex = "0" + hex;
+
+      const bytes = [];
+      for (let i = 0; i < hex.length; i += 2) {
+        bytes.push(parseInt(hex.slice(i, i + 2), 16));
+      }
+
+      for (const char of address) {
+        if (char !== "1") break;
+        bytes.unshift(0);
+      }
+
+      if (bytes.length !== 25) throw new Error("Legacy address has an invalid length.");
+
+      const payload = bytes.slice(0, 21);
+      const checksum = bytes.slice(21);
+      const firstHash = await crypto.subtle.digest("SHA-256", new Uint8Array(payload));
+      const secondHash = await crypto.subtle.digest("SHA-256", firstHash);
+      const expected = [...new Uint8Array(secondHash).slice(0, 4)];
+
+      if (!expected.every((byte, index) => byte === checksum[index])) {
+        throw new Error("Legacy address checksum is invalid.");
+      }
+
+      let type;
+      if (payload[0] === 0x00) type = 0;
+      else if (payload[0] === 0x05) type = 1;
+      else throw new Error("Unsupported legacy BCH address version.");
+
+      return { prefix: "bitcoincash", type, hash: payload.slice(1) };
+    }
+
+    async function makeCashTokensAddress(input) {
+      const address = input.trim();
+      if (!address) throw new Error("Paste a Bitcoin Cash address.");
+
+      const decoded = address.includes(":")
+        ? decodeCashAddr(address)
+        : await decodeLegacyBchAddress(address);
+
+      const tokenType = decoded.type === 0 || decoded.type === 2 ? 2 : 3;
+      return encodeCashAddr(decoded.prefix, tokenType, decoded.hash);
+    }
+
+    const tokenAddressInput = $("#tokenAddressInput");
+    const tokenAddressOutput = $("#tokenAddressOutput");
+    const tokenAddressResult = $("#tokenAddressResult");
+    const tokenAddressStatus = $("#tokenAddressStatus");
+    const copyTokenAddressButton = $("#copyTokenAddress");
+    let tokenAddressTimer = 0;
+
+    function getAddressInputs(value) {
+      return value
+        .split(/[\s,]+/)
+        .map(address => address.trim())
+        .filter(Boolean);
+    }
+
+    tokenAddressInput.addEventListener("input", () => {
+      clearTimeout(tokenAddressTimer);
+      tokenAddressOutput.textContent = "—";
+      tokenAddressResult.classList.remove("visible");
+      tokenAddressStatus.textContent = "";
+      copyTokenAddressButton.disabled = true;
+
+      if (!tokenAddressInput.value.trim()) return;
+
+      tokenAddressTimer = setTimeout(async () => {
+        const inputs = getAddressInputs(tokenAddressInput.value);
+        const converted = [];
+        const errors = [];
+
+        for (const address of inputs) {
+          try {
+            converted.push(await makeCashTokensAddress(address));
+          } catch (error) {
+            errors.push(
+              `${address}: ${error instanceof Error ? error.message : "Could not convert address."}`
+            );
+          }
+        }
+
+        if (converted.length) {
+          tokenAddressOutput.textContent = converted.join("\n");
+          tokenAddressResult.classList.add("visible");
+          copyTokenAddressButton.disabled = false;
+        }
+
+        if (errors.length) {
+          tokenAddressStatus.textContent = errors.join(" ");
+        } else if (converted.length) {
+          tokenAddressStatus.textContent =
+            `Converted ${converted.length} address${converted.length === 1 ? "" : "es"} locally.`;
+        }
+      }, 150);
+    });
+
+    copyTokenAddressButton.addEventListener("click", async () => {
+      const addresses = tokenAddressOutput.textContent;
+      if (!addresses || addresses === "—") return;
+
+      try {
+        await navigator.clipboard.writeText(addresses);
+        tokenAddressStatus.textContent = "Copied converted addresses.";
+      } catch {
+        tokenAddressStatus.textContent =
+          "Clipboard unavailable; select and copy the converted addresses.";
+      }
+    });
 
     function setTheme(theme) {
       const value = theme === "light" ? "light" : "dark";
@@ -747,7 +1135,6 @@
     function shuffleFigures(items) {
       const shuffled = [...items];
 
-      // Fisher–Yates shuffle: randomly permutes every entry without omissions.
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -788,9 +1175,7 @@
         image.src = item.src || "";
         image.alt = item.caption || "Project";
         image.loading = "lazy";
-        image.onerror = () => {
-          image.hidden = true;
-        };
+        image.onerror = () => { image.hidden = true; };
         link.append(image);
 
         const caption = document.createElement("span");
@@ -857,15 +1242,12 @@
           $(".description", card)?.textContent.toLocaleLowerCase() || "";
         const cardCategories = JSON.parse(card.dataset.categories || "[]");
         const categoryOk =
-          selectedCategory === "All" ||
-          cardCategories.includes(selectedCategory);
+          selectedCategory === "All" || cardCategories.includes(selectedCategory);
         const searchOk =
           !searchText ||
           text.includes(searchText) ||
           description.includes(searchText) ||
-          cardCategories.some(value =>
-            value.toLocaleLowerCase().includes(searchText)
-          );
+          cardCategories.some(value => value.toLocaleLowerCase().includes(searchText));
 
         card.hidden = !(categoryOk && searchOk);
         if (!card.hidden) shown++;
@@ -902,15 +1284,16 @@
       overlay.classList.remove("open");
       overlay.setAttribute("aria-hidden", "true");
 
-      if (!$(".overlay.open")) {
-        document.body.classList.remove("dialog-open");
-      }
-
+      if (!$(".overlay.open")) document.body.classList.remove("dialog-open");
       document.getElementById(overlay.dataset.trigger)?.focus();
     }
 
     $("#openConsensus").addEventListener("click", event =>
       openOverlay("consensusOverlay", event.currentTarget)
+    );
+
+    $("#openSupport").addEventListener("click", event =>
+      openOverlay("supportOverlay", event.currentTarget)
     );
 
     document.querySelectorAll(".overlay").forEach(overlay => {
@@ -931,8 +1314,8 @@
 
       if (event.key === "Tab") {
         const items = [
-          ...overlay.querySelectorAll('a[href],button,input,[tabindex="0"]')
-        ].filter(item => !item.hidden);
+          ...overlay.querySelectorAll('a[href],button,input,textarea,[tabindex="0"]')
+        ].filter(item => !item.hidden && !item.disabled);
 
         if (!items.length) return;
         const first = items[0];
@@ -1071,16 +1454,11 @@
 
     function readRateCache() {
       try {
-        const cached = JSON.parse(
-          localStorage.getItem(RATE_CACHE_KEY) || "null"
-        );
+        const cached = JSON.parse(localStorage.getItem(RATE_CACHE_KEY) || "null");
         const rate = Number(cached?.rate);
 
         if (Number.isFinite(rate) && rate > 0) {
-          return {
-            rate,
-            source: cached.source || "saved rate"
-          };
+          return { rate, source: cached.source || "saved rate" };
         }
       } catch {}
 
@@ -1107,29 +1485,23 @@
         {
           name: "Coinbase",
           url: "https://api.coinbase.com/v2/prices/BCH-USD/spot",
-          read: async response =>
-            Number((await response.json())?.data?.amount)
+          read: async response => Number((await response.json())?.data?.amount)
         },
         {
           name: "Kraken",
           url: "https://api.kraken.com/0/public/Ticker?pair=BCHUSD",
           read: async response => {
             const payload = await response.json();
-            const key = Object.keys(payload.result || {}).find(
-              name => name !== "last"
-            );
+            const key = Object.keys(payload.result || {}).find(name => name !== "last");
             return Number(payload.result?.[key]?.c?.[0]);
           }
         },
         {
           name: "Binance",
           url: "https://api.binance.com/api/v3/ticker/price?symbol=BCHUSDT",
-          read: async response =>
-            Number((await response.json())?.price)
+          read: async response => Number((await response.json())?.price)
         }
       ];
-
-      const errors = [];
 
       for (const provider of providers) {
         try {
@@ -1142,17 +1514,18 @@
 
           return { rate, source: provider.name };
         } catch (error) {
-          errors.push(`${provider.name}: ${error.message}`);
+          console.warn(`${provider.name} rate fetch failed:`, error);
         }
       }
 
-      throw new Error(errors.join(" | "));
+      throw new Error("All BCH/USD price sources failed.");
     }
 
     async function loadBchUsdRate() {
       if (rateLoadPromise) return rateLoadPromise;
 
       const cached = readRateCache();
+
       if (cached && currentUsdRate === null) {
         currentUsdRate = cached.rate;
         updateCalculator();
@@ -1191,18 +1564,217 @@
       return rateLoadPromise;
     }
 
+    function getMinerRecords(data) {
+      if (Array.isArray(data)) return data;
+
+      for (const key of ["miners", "data", "results", "items"]) {
+        if (Array.isArray(data?.[key])) return data[key];
+      }
+
+      throw new Error("Unrecognized miner API response format.");
+    }
+
+    function getMinerAddress(record) {
+      if (typeof record === "string") return record.trim();
+      if (!record || typeof record !== "object") return "";
+
+      for (const key of ["address", "miner", "wallet", "paymentAddress"]) {
+        if (typeof record[key] === "string" && record[key].trim()) {
+          return record[key].trim();
+        }
+      }
+
+      return "";
+    }
+
+    async function fetchMinerPage(params) {
+      const url = new URL(MINER_API);
+
+      for (const [key, value] of Object.entries(params)) {
+        url.searchParams.set(key, String(value));
+      }
+
+      const response = await fetchWithTimeout(url, 12000);
+      return getMinerRecords(await response.json());
+    }
+
+    async function loadMinerAddresses(target) {
+      const thisLoad = ++minerLoadId;
+      const output = $("#minerOutput");
+      const status = $("#minerStatus");
+      const copyButton = $("#minerCopy");
+      const downloadButton = $("#minerDownload");
+      const sizeButtons = [...document.querySelectorAll(".miner-size")];
+
+      sizeButtons.forEach(button => button.disabled = true);
+      copyButton.disabled = true;
+      downloadButton.disabled = true;
+      output.value = "";
+      status.textContent = `Requesting up to ${target} unique addresses…`;
+
+      const addresses = new Map();
+      const seenPages = new Set();
+
+      function addAddress(address) {
+        const value = address.trim();
+        if (!value) return;
+
+        const normalized = value.toLowerCase();
+        if (!addresses.has(normalized)) addresses.set(normalized, value);
+      }
+
+      function finish() {
+        if (thisLoad !== minerLoadId) return;
+
+        const list = [...addresses.values()].slice(0, target);
+        output.value = list.join("\n");
+        copyButton.disabled = list.length === 0;
+        downloadButton.disabled = list.length === 0;
+        status.textContent =
+          `Loaded ${list.length} unique address${list.length === 1 ? "" : "es"} (requested ${target}).`;
+      }
+
+      try {
+        const firstPage = await fetchMinerPage({ limit: target });
+        if (thisLoad !== minerLoadId) return;
+
+        firstPage.map(getMinerAddress).forEach(addAddress);
+
+        if (addresses.size >= target) {
+          finish();
+          return;
+        }
+
+        const strategies = [
+          {
+            name: "page",
+            params: page => ({ limit: MINER_PAGE_SIZE, page })
+          },
+          {
+            name: "offset",
+            params: page => ({
+              limit: MINER_PAGE_SIZE,
+              offset: page * MINER_PAGE_SIZE
+            })
+          },
+          {
+            name: "skip",
+            params: page => ({
+              limit: MINER_PAGE_SIZE,
+              skip: page * MINER_PAGE_SIZE
+            })
+          }
+        ];
+
+        let completed = false;
+
+        for (const strategy of strategies) {
+          const beforeStrategy = addresses.size;
+
+          for (
+            let page = 1;
+            page < MINER_MAX_PAGES && addresses.size < target;
+            page++
+          ) {
+            if (thisLoad !== minerLoadId) return;
+
+            const pageNumber = page + 1;
+            status.textContent =
+              `Trying ${strategy.name} pagination, page ${pageNumber}; ` +
+              `${addresses.size} unique addresses collected…`;
+
+            let records;
+
+            try {
+              records = await fetchMinerPage(strategy.params(pageNumber));
+            } catch {
+              break;
+            }
+
+            if (thisLoad !== minerLoadId) return;
+            if (!records.length) break;
+
+            const pageAddresses = records.map(getMinerAddress).filter(Boolean);
+            const signature = pageAddresses
+              .map(address => address.toLowerCase())
+              .join("|");
+
+            if (!signature || seenPages.has(signature)) break;
+            seenPages.add(signature);
+
+            const previousCount = addresses.size;
+            pageAddresses.forEach(addAddress);
+
+            if (addresses.size === previousCount) break;
+
+            if (records.length < MINER_PAGE_SIZE) {
+              completed = true;
+              break;
+            }
+          }
+
+          if (addresses.size >= target || completed) break;
+          if (addresses.size === beforeStrategy) continue;
+          break;
+        }
+
+        finish();
+      } catch (error) {
+        if (thisLoad === minerLoadId) {
+          status.textContent = `Could not load addresses: ${error.message}`;
+        }
+      } finally {
+        if (thisLoad === minerLoadId) {
+          sizeButtons.forEach(button => button.disabled = false);
+        }
+      }
+    }
+
+    document.querySelectorAll(".miner-size").forEach(button => {
+      button.addEventListener("click", () => {
+        loadMinerAddresses(Number(button.dataset.count));
+      });
+    });
+
+    $("#minerCopy").addEventListener("click", async () => {
+      const output = $("#minerOutput");
+      const status = $("#minerStatus");
+
+      try {
+        await navigator.clipboard.writeText(output.value);
+        status.textContent = "Copied addresses to clipboard.";
+      } catch {
+        output.focus();
+        output.select();
+        status.textContent = document.execCommand("copy")
+          ? "Copied addresses to clipboard."
+          : "Copy failed; select the text and copy manually.";
+      }
+    });
+
+    $("#minerDownload").addEventListener("click", () => {
+      const text = $("#minerOutput").value;
+      if (!text) return;
+
+      const blob = new Blob([text + "\n"], {
+        type: "text/plain;charset=utf-8"
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "bch-miner-addresses.txt";
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
     window.addEventListener("online", () => {
       loadBchUsdRate();
       loadBchAddressCount();
     });
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        $("#backTop").hidden = window.scrollY < 300;
-      },
-      { passive: true }
-    );
+    window.addEventListener("scroll", () => {
+      $("#backTop").hidden = window.scrollY < 300;
+    }, { passive: true });
 
     $("#backTop").addEventListener("click", () =>
       window.scrollTo({ top: 0, behavior: "smooth" })
