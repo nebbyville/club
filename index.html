@@ -259,6 +259,8 @@
     .support-heading-group { min-width: 0; }
     .support-eyebrow { margin: 0 0 5px; color: var(--green-dark); font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .support-dialog-title { margin: 0; font: 700 1.35rem/1.15 "Space Grotesk",sans-serif; letter-spacing: -.05em; }
+    .support-source { margin: 6px 40px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .support-source a { color: var(--green-dark); font-weight: 700; text-underline-offset: 2px; }
 
     .support-close {
       position: absolute;
@@ -282,7 +284,6 @@
     .support-dialog-body { padding: 20px 22px 22px; }
     .support-section { display: grid; gap: 16px; }
     .support-help { margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.45; }
-    .support-help a { color: var(--green-dark); font-weight: 700; text-underline-offset: 2px; }
 
     .amount-panel {
       padding: 13px;
@@ -616,6 +617,10 @@
         <div class="support-heading-group">
           <p class="support-eyebrow">Bitcoin Cash</p>
           <h2 class="support-dialog-title" id="supportDialogTitle">Solo miner payouts</h2>
+          <p class="support-source">
+            Addresses pulled from
+            <a href="https://bch.solopool.org/miners" target="_blank" rel="noopener noreferrer">bch.solopool.org/miners</a>
+          </p>
         </div>
         <button class="support-close" type="button" aria-label="Close">×</button>
       </header>
@@ -623,11 +628,6 @@
       <div class="support-dialog-body">
         <section class="support-section" aria-labelledby="minerToolTitle">
           <p class="support-help" id="minerToolTitle">Set the BCH amount per address and choose how many unique addresses to request. Output is formatted for Electron Cash Pay to Many.</p>
-
-          <p class="support-help">
-            The addresses are pulled from
-            <a href="https://bch.solopool.org/miners" target="_blank" rel="noopener noreferrer">https://bch.solopool.org/miners</a>.
-          </p>
 
           <div class="amount-panel">
             <div class="amount-label-row">
