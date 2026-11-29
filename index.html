@@ -128,6 +128,26 @@
     h1 { margin: 0; font: 700 clamp(2.7rem,7vw,5.6rem)/.94 "Space Grotesk",sans-serif; letter-spacing: -.075em; overflow-wrap: anywhere; }
     h1 span { color: #f2c99f; }
 
+    .hero-support-button {
+      margin-top: 18px;
+      min-height: 42px;
+      padding: 10px 15px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 12px;
+      background: rgba(255,255,255,.12);
+      color: #fff9ff;
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background .15s, transform .15s;
+    }
+
+    .hero-support-button:hover {
+      background: rgba(255,255,255,.2);
+      transform: translateY(-1px);
+    }
+
     .stats-block { margin-top: 21px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.28); }
     .stats-block h2 { margin: 0 0 8px; color: #fff9ff; font: 700 .9rem "Space Grotesk",sans-serif; }
     .stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
@@ -157,10 +177,6 @@
     .section-kicker { color: var(--green-dark); font-size: .67rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
     h2.section-title { margin: 6px 0 0; font: 700 clamp(1.5rem,3vw,2.1rem) "Space Grotesk",sans-serif; letter-spacing: -.06em; }
     .section-intro { margin: 7px 0 0; color: var(--muted); font-size: .86rem; }
-
-    .tools-section { margin-top: 43px; }
-    .support-button { margin-top: 17px; min-height: 48px; padding: 12px 18px; border-color: color-mix(in srgb,var(--green) 45%,var(--line)); background: color-mix(in srgb,var(--green) 13%,var(--surface)); color: var(--green-dark); font-size: .88rem; }
-    .support-button:hover { background: color-mix(in srgb,var(--green) 20%,var(--surface)); }
 
     .support-dialog {
       width: min(100%,560px);
@@ -192,11 +208,13 @@
       gap: 7px;
       min-height: 34px;
       padding: 7px 11px;
-      border-color: color-mix(in srgb,var(--danger) 32%,var(--line));
+      border: 1px solid color-mix(in srgb,var(--danger) 32%,var(--line));
+      border-radius: 9px;
       background: transparent;
       color: var(--danger);
       font-size: .7rem;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .clear-all-button:hover {
@@ -207,9 +225,8 @@
     .clear-all-button svg { width: 14px; height: 14px; }
     .support-dialog-body { padding: 0 22px 22px; }
     .support-section { padding-top: 19px; }
-    .support-section + .support-section { margin-top: 19px; border-top: 1px solid var(--line); }
     .support-section h3 { margin: 0 0 4px; font: 700 .95rem "Space Grotesk",sans-serif; }
-    .support-help { margin: 0 0 10px; color: var(--muted); font-size: .74rem; line-height: 1.45; }
+    .support-help { margin: 0 0 12px; color: var(--muted); font-size: .74rem; line-height: 1.45; }
 
     .miner-controls { display: flex; flex-wrap: wrap; gap: 7px; }
     .miner-size, .tool-action {
@@ -226,59 +243,85 @@
     .miner-size:hover, .tool-action:hover:not(:disabled) { border-color: var(--green); }
     .miner-size:disabled, .tool-action:disabled { opacity: .55; cursor: not-allowed; }
     .tool-actions { display: flex; gap: 7px; margin-top: 9px; }
-    .miner-status, .address-status { min-height: 1.4em; margin: 8px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .miner-status { min-height: 1.4em; margin: 8px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.45; overflow-wrap: anywhere; }
+
     .miner-output {
       display: block;
       width: 100%;
-      min-height: 100px;
-      max-height: 24vh;
-      margin-top: 7px;
-      padding: 9px;
+      min-height: 110px;
+      max-height: 26vh;
+      margin-top: 8px;
+      padding: 10px;
       resize: vertical;
       border: 1px solid var(--line);
-      border-radius: 9px;
+      border-radius: 10px;
       background: var(--soft);
       color: var(--ink);
-      font: 11px/1.5 monospace;
+      font: 11px/1.6 monospace;
     }
 
-    .address-tool { display: grid; gap: 8px; }
-    .address-tool label { font-size: .72rem; font-weight: 700; }
-    .address-tool textarea {
-      width: 100%;
-      min-height: 78px;
-      padding: 9px 10px;
-      resize: vertical;
+    .amount-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 0 14px;
+      padding: 5px 10px;
       border: 1px solid var(--line);
-      border-radius: 9px;
-      background: var(--surface);
+      border-radius: 999px;
+      background: color-mix(in srgb,var(--surface) 88%,transparent);
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    .amount-row:focus-within {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px color-mix(in srgb,var(--green) 12%,transparent);
+    }
+
+    .amount-row label {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .amount-field {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .amount-field input {
+      width: 94px;
+      min-height: 28px;
+      padding: 3px 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
       color: var(--ink);
-      font-size: .76rem;
-      line-height: 1.45;
+      font-size: .78rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
     }
-    .address-result {
-      display: none;
-      padding: 9px 10px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: var(--soft);
+
+    .amount-field input:focus-visible { outline: 0; }
+
+    .amount-field input::-webkit-inner-spin-button,
+    .amount-field input::-webkit-outer-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+    }
+
+    .amount-field input[type="number"] {
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    .amount-unit {
+      color: var(--muted);
       font-size: .7rem;
-      line-height: 1.45;
-    }
-    .address-result.visible { display: block; }
-    .address-output {
-      display: block;
-      margin-top: 4px;
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
-      user-select: all;
-    }
-    .address-tool .address-status { margin: 0; }
-    .address-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
-    .copy-token-button {
-      border-color: color-mix(in srgb,var(--green) 45%,var(--line));
-      background: color-mix(in srgb,var(--green) 12%,var(--surface));
-      color: var(--green-dark);
+      user-select: none;
     }
 
     .toolbar { margin: 19px 0 13px; }
@@ -333,7 +376,7 @@
       .header { align-items: flex-start; flex-direction: column; }
       .header-actions { width: 100%; flex-wrap: wrap; }
       .hero { grid-template-columns: 1fr; gap: 20px; padding: 23px 16px 16px; border-radius: 20px; }
-      .section, .tools-section { margin-top: 35px; }
+      .section { margin-top: 35px; }
       #figures { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
       .card,.card-inner { min-height: 200px; }
       .face { padding: 9px; }
@@ -357,6 +400,8 @@
       .stats { gap: 5px; }
       .stat { padding: 8px; }
       .calculator { padding: 14px; }
+      .amount-row { gap: 7px; padding-inline: 8px; }
+      .amount-field input { width: 78px; }
     }
 
     @media(prefers-reduced-motion:reduce) {
@@ -397,6 +442,10 @@
         <div class="hero-copy">
           <h1>Welcome to<br><span>Nebbyville</span></h1>
 
+          <button class="hero-support-button" id="openSupport" type="button">
+            Support solo miners
+          </button>
+
           <section class="stats-block" aria-labelledby="statsTitle">
             <h2 id="statsTitle">Network stats</h2>
             <div class="stats">
@@ -433,12 +482,6 @@
             <p class="rate-status" id="rateStatus" role="status">Loading BCH/USD exchange rate…</p>
           </div>
         </section>
-      </section>
-
-      <section class="tools-section" aria-labelledby="toolsTitle">
-        <h2 class="section-title" id="toolsTitle">Support solo miners</h2>
-        <p class="section-intro">Browse solo miner payout addresses or convert addresses for CashTokens.</p>
-        <button class="button support-button" id="openSupport" type="button">Support miners &amp; convert address</button>
       </section>
 
       <section class="section" id="ecosystem">
@@ -488,19 +531,35 @@
       <button class="close" type="button" aria-label="Close">×</button>
 
       <header class="support-dialog-header">
-        <h2 class="support-dialog-title" id="supportDialogTitle">Miner addresses &amp; CashTokens converter</h2>
-        <button class="tool-action clear-all-button" id="clearSupportTools" type="button" aria-label="Clear miner addresses and converted CashTokens addresses">
+        <h2 class="support-dialog-title" id="supportDialogTitle">Solo miner addresses</h2>
+        <button class="clear-all-button" id="clearMinerTool" type="button" aria-label="Clear miner addresses and output">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Clear all</span>
+          <span>Clear</span>
         </button>
       </header>
 
       <div class="support-dialog-body">
         <section class="support-section" aria-labelledby="minerToolTitle">
-          <h3 id="minerToolTitle">Solo miner addresses</h3>
-          <p class="support-help">Choose how many unique addresses to request.</p>
+          <h3 id="minerToolTitle">Pay to Many</h3>
+          <p class="support-help">Set the BCH amount per address, then choose how many unique addresses to request. The output is formatted for Electron Cash Pay to Many.</p>
+
+          <div class="amount-row">
+            <label for="minerAmount">Amount</label>
+            <div class="amount-field">
+              <input
+                id="minerAmount"
+                type="number"
+                min="0.00000001"
+                max="21000000"
+                step="0.00000001"
+                inputmode="decimal"
+                value="0.0001"
+                aria-label="Amount in BCH per address">
+              <span class="amount-unit">BCH</span>
+            </div>
+          </div>
 
           <div class="miner-controls" aria-label="Number of addresses to request">
             <button class="miner-size" type="button" data-count="50">50</button>
@@ -514,34 +573,8 @@
             <button class="tool-action" id="minerDownload" type="button" disabled>Download</button>
           </div>
 
-          <p class="miner-status" id="minerStatus" role="status" aria-live="polite">Choose a number to load addresses.</p>
-          <textarea class="miner-output" id="minerOutput" readonly aria-label="Unique BCH miner addresses" placeholder="Addresses will appear here"></textarea>
-        </section>
-
-        <section class="support-section" aria-labelledby="tokenToolTitle">
-          <h3 id="tokenToolTitle">CashTokens address converter</h3>
-          <p class="support-help">Paste multiple addresses separated by new lines.</p>
-
-          <div class="address-tool">
-            <label for="tokenAddressInput">BCH addresses</label>
-            <textarea
-              id="tokenAddressInput"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              placeholder="Paste one or more BCH addresses"
-              aria-describedby="tokenAddressStatus"></textarea>
-
-            <div class="address-actions">
-              <button class="tool-action copy-token-button" id="copyTokenAddress" type="button" disabled>Copy converted addresses</button>
-              <p class="address-status" id="tokenAddressStatus" role="status" aria-live="polite"></p>
-            </div>
-
-            <div class="address-result" id="tokenAddressResult" aria-live="polite">
-              CashTokens addresses:
-              <strong class="address-output" id="tokenAddressOutput">—</strong>
-            </div>
-          </div>
+          <p class="miner-status" id="minerStatus" role="status" aria-live="polite">Enter an amount and choose a number of addresses.</p>
+          <textarea class="miner-output" id="minerOutput" readonly aria-label="Electron Cash Pay to Many lines" placeholder="Address, amount lines will appear here"></textarea>
         </section>
       </div>
     </section>
@@ -892,6 +925,7 @@
     const MINER_API = "https://solopool.eu/api/v1/bch/miners";
     const MINER_PAGE_SIZE = 100;
     const MINER_MAX_PAGES = 100;
+    const MAX_BCH = 21_000_000;
 
     let selectedCategory = "All";
     let searchText = "";
@@ -900,264 +934,21 @@
     let addressLoadPromise = null;
     let minerLoadId = 0;
 
-    const CASHADDR_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
-    const CASHADDR_GENERATORS = [
-      0x98f2bc8e61n, 0x79b76d99e2n, 0xf33e5fb3c4n,
-      0xae2eabe2a8n, 0x1e4f43e470n
-    ];
+    function getValidBchAmount(input) {
+      const value = input.value.trim();
+      const amount = Number(value);
 
-    function cashAddrExpandPrefix(prefix) {
-      return [...prefix].map(char => char.charCodeAt(0) & 31).concat([0]);
+      if (!value || !Number.isFinite(amount) || amount <= 0 || amount > MAX_BCH) {
+        input.focus();
+        throw new Error("Enter an amount greater than 0 and no more than 21,000,000 BCH.");
+      }
+
+      return amount.toFixed(8).replace(/\.?0+$/, "");
     }
 
-    function cashAddrPolymod(values) {
-      let checksum = 1n;
-
-      for (const value of values) {
-        const top = checksum >> 35n;
-        checksum = ((checksum & 0x07ffffffffn) << 5n) ^ BigInt(value);
-
-        for (let bit = 0; bit < 5; bit++) {
-          if (((top >> BigInt(bit)) & 1n) !== 0n) {
-            checksum ^= CASHADDR_GENERATORS[bit];
-          }
-        }
-      }
-
-      return checksum ^ 1n;
+    function formatPayToMany(addresses, amount) {
+      return addresses.map(address => `${address}, ${amount}`).join("\n");
     }
-
-    function cashAddrConvertBits(data, fromBits, toBits, pad) {
-      let accumulator = 0;
-      let bits = 0;
-      const result = [];
-      const maxValue = (1 << toBits) - 1;
-      const maxAccumulator = (1 << (fromBits + toBits - 1)) - 1;
-
-      for (const value of data) {
-        if (!Number.isInteger(value) || value < 0 || (value >> fromBits) !== 0) {
-          throw new Error("Invalid address data.");
-        }
-
-        accumulator =
-          ((accumulator << fromBits) | value) & maxAccumulator;
-        bits += fromBits;
-
-        while (bits >= toBits) {
-          bits -= toBits;
-          result.push((accumulator >> bits) & maxValue);
-        }
-      }
-
-      if (pad) {
-        if (bits) result.push((accumulator << (toBits - bits)) & maxValue);
-      } else if (
-        bits >= fromBits ||
-        ((accumulator << (toBits - bits)) & maxValue) !== 0
-      ) {
-        throw new Error("Invalid address padding.");
-      }
-
-      return result;
-    }
-
-    function decodeCashAddr(address) {
-      const normalized = address.toLowerCase();
-      const separator = normalized.indexOf(":");
-
-      if (separator < 1 || separator !== normalized.lastIndexOf(":")) {
-        throw new Error("Enter a prefixed CashAddr, such as bitcoincash:…");
-      }
-
-      const prefix = normalized.slice(0, separator);
-      const encoded = normalized.slice(separator + 1);
-
-      if (!encoded || [...encoded].some(char => !CASHADDR_CHARSET.includes(char))) {
-        throw new Error("Invalid CashAddr characters.");
-      }
-
-      const values = [...encoded].map(char => CASHADDR_CHARSET.indexOf(char));
-
-      if (cashAddrPolymod([...cashAddrExpandPrefix(prefix), ...values]) !== 0n) {
-        throw new Error("CashAddr checksum is invalid.");
-      }
-
-      const payload = cashAddrConvertBits(values.slice(0, -8), 5, 8, false);
-      if (payload.length < 2) throw new Error("CashAddr payload is invalid.");
-
-      const version = payload[0];
-      const type = version >> 3;
-      const hashSizeCode = version & 7;
-      const hashSizes = [20, 24, 28, 32, 40, 48, 56, 64];
-      const hash = payload.slice(1);
-
-      if (![0, 1, 2, 3].includes(type)) {
-        throw new Error("Unsupported BCH address type.");
-      }
-
-      if (hash.length !== hashSizes[hashSizeCode]) {
-        throw new Error("CashAddr hash length is invalid.");
-      }
-
-      return { prefix, type, hash };
-    }
-
-    function encodeCashAddr(prefix, type, hash) {
-      const sizeCodes = new Map([
-        [20, 0], [24, 1], [28, 2], [32, 3],
-        [40, 4], [48, 5], [56, 6], [64, 7]
-      ]);
-      const sizeCode = sizeCodes.get(hash.length);
-
-      if (sizeCode === undefined) throw new Error("Unsupported address hash size.");
-
-      const version = (type << 3) | sizeCode;
-      const payload = cashAddrConvertBits([version, ...hash], 8, 5, true);
-      const checksum = cashAddrPolymod([
-        ...cashAddrExpandPrefix(prefix),
-        ...payload,
-        0, 0, 0, 0, 0, 0, 0, 0
-      ]);
-
-      const checkValues = [];
-      for (let i = 0; i < 8; i++) {
-        checkValues.push(Number((checksum >> BigInt(5 * (7 - i))) & 31n));
-      }
-
-      return prefix + ":" + [...payload, ...checkValues]
-        .map(value => CASHADDR_CHARSET[value])
-        .join("");
-    }
-
-    async function decodeLegacyBchAddress(address) {
-      const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
-      let number = 0n;
-
-      for (const char of address) {
-        const digit = alphabet.indexOf(char);
-        if (digit < 0) throw new Error("Invalid legacy BCH address.");
-        number = number * 58n + BigInt(digit);
-      }
-
-      let hex = number.toString(16);
-      if (hex.length % 2) hex = "0" + hex;
-
-      const bytes = [];
-      for (let i = 0; i < hex.length; i += 2) {
-        bytes.push(parseInt(hex.slice(i, i + 2), 16));
-      }
-
-      for (const char of address) {
-        if (char !== "1") break;
-        bytes.unshift(0);
-      }
-
-      if (bytes.length !== 25) throw new Error("Legacy address has an invalid length.");
-
-      const payload = bytes.slice(0, 21);
-      const checksum = bytes.slice(21);
-      const firstHash = await crypto.subtle.digest("SHA-256", new Uint8Array(payload));
-      const secondHash = await crypto.subtle.digest("SHA-256", firstHash);
-      const expected = [...new Uint8Array(secondHash).slice(0, 4)];
-
-      if (!expected.every((byte, index) => byte === checksum[index])) {
-        throw new Error("Legacy address checksum is invalid.");
-      }
-
-      let type;
-      if (payload[0] === 0x00) type = 0;
-      else if (payload[0] === 0x05) type = 1;
-      else throw new Error("Unsupported legacy BCH address version.");
-
-      return { prefix: "bitcoincash", type, hash: payload.slice(1) };
-    }
-
-    async function makeCashTokensAddress(input) {
-      const address = input.trim();
-      if (!address) throw new Error("Paste a Bitcoin Cash address.");
-
-      const decoded = address.includes(":")
-        ? decodeCashAddr(address)
-        : await decodeLegacyBchAddress(address);
-
-      const tokenType = decoded.type === 0 || decoded.type === 2 ? 2 : 3;
-      return encodeCashAddr(decoded.prefix, tokenType, decoded.hash);
-    }
-
-    const tokenAddressInput = $("#tokenAddressInput");
-    const tokenAddressOutput = $("#tokenAddressOutput");
-    const tokenAddressResult = $("#tokenAddressResult");
-    const tokenAddressStatus = $("#tokenAddressStatus");
-    const copyTokenAddressButton = $("#copyTokenAddress");
-    let tokenAddressTimer = 0;
-
-    function getAddressInputs(value) {
-      return value
-        .split(/[\s,]+/)
-        .map(address => address.trim())
-        .filter(Boolean);
-    }
-
-    function clearTokenAddressState() {
-      clearTimeout(tokenAddressTimer);
-      tokenAddressInput.value = "";
-      tokenAddressOutput.textContent = "—";
-      tokenAddressResult.classList.remove("visible");
-      tokenAddressStatus.textContent = "";
-      copyTokenAddressButton.disabled = true;
-    }
-
-    tokenAddressInput.addEventListener("input", () => {
-      clearTimeout(tokenAddressTimer);
-      tokenAddressOutput.textContent = "—";
-      tokenAddressResult.classList.remove("visible");
-      tokenAddressStatus.textContent = "";
-      copyTokenAddressButton.disabled = true;
-
-      if (!tokenAddressInput.value.trim()) return;
-
-      tokenAddressTimer = setTimeout(async () => {
-        const inputs = getAddressInputs(tokenAddressInput.value);
-        const converted = [];
-        const errors = [];
-
-        for (const address of inputs) {
-          try {
-            converted.push(await makeCashTokensAddress(address));
-          } catch (error) {
-            errors.push(
-              `${address}: ${error instanceof Error ? error.message : "Could not convert address."}`
-            );
-          }
-        }
-
-        if (converted.length) {
-          tokenAddressOutput.textContent = converted.join("\n");
-          tokenAddressResult.classList.add("visible");
-          copyTokenAddressButton.disabled = false;
-        }
-
-        if (errors.length) {
-          tokenAddressStatus.textContent = errors.join(" ");
-        } else if (converted.length) {
-          tokenAddressStatus.textContent =
-            `Converted ${converted.length} address${converted.length === 1 ? "" : "es"} locally.`;
-        }
-      }, 150);
-    });
-
-    copyTokenAddressButton.addEventListener("click", async () => {
-      const addresses = tokenAddressOutput.textContent;
-      if (!addresses || addresses === "—") return;
-
-      try {
-        await navigator.clipboard.writeText(addresses);
-        tokenAddressStatus.textContent = "Copied converted addresses.";
-      } catch {
-        tokenAddressStatus.textContent =
-          "Clipboard unavailable; select and copy the converted addresses.";
-      }
-    });
 
     function setTheme(theme) {
       const value = theme === "light" ? "light" : "dark";
@@ -1682,6 +1473,14 @@
       const downloadButton = $("#minerDownload");
       const sizeButtons = [...document.querySelectorAll(".miner-size")];
 
+      let amount;
+      try {
+        amount = getValidBchAmount($("#minerAmount"));
+      } catch (error) {
+        status.textContent = error.message;
+        return;
+      }
+
       sizeButtons.forEach(button => button.disabled = true);
       copyButton.disabled = true;
       downloadButton.disabled = true;
@@ -1703,11 +1502,11 @@
         if (thisLoad !== minerLoadId) return;
 
         const list = [...addresses.values()].slice(0, target);
-        output.value = list.join("\n");
+        output.value = formatPayToMany(list, amount);
         copyButton.disabled = list.length === 0;
         downloadButton.disabled = list.length === 0;
         status.textContent =
-          `Loaded ${list.length} unique address${list.length === 1 ? "" : "es"} (requested ${target}).`;
+          `Loaded ${list.length} unique address${list.length === 1 ? "" : "es"} · ${amount} BCH each.`;
       }
 
       try {
@@ -1812,18 +1611,32 @@
       });
     });
 
+    $("#minerAmount").addEventListener("input", () => {
+      if (!$("#minerOutput").value) return;
+
+      minerLoadId++;
+      $("#minerOutput").value = "";
+      $("#minerStatus").textContent =
+        "Amount changed. Choose an address count again to rebuild the output.";
+      $("#minerCopy").disabled = true;
+      $("#minerDownload").disabled = true;
+      document.querySelectorAll(".miner-size").forEach(button => {
+        button.disabled = false;
+      });
+    });
+
     $("#minerCopy").addEventListener("click", async () => {
       const output = $("#minerOutput");
       const status = $("#minerStatus");
 
       try {
         await navigator.clipboard.writeText(output.value);
-        status.textContent = "Copied addresses to clipboard.";
+        status.textContent = "Copied Pay to Many lines.";
       } catch {
         output.focus();
         output.select();
         status.textContent = document.execCommand("copy")
-          ? "Copied addresses to clipboard."
+          ? "Copied Pay to Many lines."
           : "Copy failed; select the text and copy manually.";
       }
     });
@@ -1838,28 +1651,21 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "bch-miner-addresses.txt";
+      link.download = "bch-pay-to-many.txt";
       link.click();
       URL.revokeObjectURL(url);
     });
 
-    $("#clearSupportTools").addEventListener("click", () => {
-      // Invalidate pending miner requests so cleared results cannot reappear.
+    $("#clearMinerTool").addEventListener("click", () => {
       minerLoadId++;
       $("#minerOutput").value = "";
-      $("#minerStatus").textContent = "Addresses cleared. Choose a number to load addresses.";
+      $("#minerStatus").textContent =
+        "Cleared. Enter an amount and choose a number of addresses.";
       $("#minerCopy").disabled = true;
       $("#minerDownload").disabled = true;
       document.querySelectorAll(".miner-size").forEach(button => {
         button.disabled = false;
       });
-
-      clearTimeout(tokenAddressTimer);
-      $("#tokenAddressInput").value = "";
-      $("#tokenAddressOutput").textContent = "—";
-      $("#tokenAddressResult").classList.remove("visible");
-      $("#tokenAddressStatus").textContent = "";
-      $("#copyTokenAddress").disabled = true;
     });
 
     window.addEventListener("online", () => {
