@@ -143,11 +143,7 @@
       transition: background .15s, transform .15s;
     }
 
-    .hero-support-button:hover {
-      background: rgba(255,255,255,.2);
-      transform: translateY(-1px);
-    }
-
+    .hero-support-button:hover { background: rgba(255,255,255,.2); transform: translateY(-1px); }
     .stats-block { margin-top: 21px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.28); }
     .stats-block h2 { margin: 0 0 8px; color: #fff9ff; font: 700 .9rem "Space Grotesk",sans-serif; }
     .stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
@@ -178,152 +174,6 @@
     h2.section-title { margin: 6px 0 0; font: 700 clamp(1.5rem,3vw,2.1rem) "Space Grotesk",sans-serif; letter-spacing: -.06em; }
     .section-intro { margin: 7px 0 0; color: var(--muted); font-size: .86rem; }
 
-    .support-dialog {
-      width: min(100%,560px);
-      padding: 0;
-      overflow: auto;
-    }
-
-    .support-dialog-header {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 22px 22px 18px;
-      border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb,var(--green) 8%,var(--surface));
-    }
-
-    .support-dialog-title {
-      max-width: calc(100% - 38px);
-      margin: 0;
-      font: 700 1.05rem/1.25 "Space Grotesk",sans-serif;
-      letter-spacing: -.04em;
-    }
-
-    .clear-all-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 34px;
-      padding: 7px 11px;
-      border: 1px solid color-mix(in srgb,var(--danger) 32%,var(--line));
-      border-radius: 9px;
-      background: transparent;
-      color: var(--danger);
-      font-size: .7rem;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .clear-all-button:hover {
-      border-color: var(--danger);
-      background: color-mix(in srgb,var(--danger) 9%,var(--surface));
-    }
-
-    .clear-all-button svg { width: 14px; height: 14px; }
-    .support-dialog-body { padding: 0 22px 22px; }
-    .support-section { padding-top: 19px; }
-    .support-section h3 { margin: 0 0 4px; font: 700 .95rem "Space Grotesk",sans-serif; }
-    .support-help { margin: 0 0 12px; color: var(--muted); font-size: .74rem; line-height: 1.45; }
-
-    .miner-controls { display: flex; flex-wrap: wrap; gap: 7px; }
-    .miner-size, .tool-action {
-      min-height: 36px;
-      padding: 7px 11px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      background: var(--surface);
-      color: var(--ink);
-      font-size: .76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .miner-size:hover, .tool-action:hover:not(:disabled) { border-color: var(--green); }
-    .miner-size:disabled, .tool-action:disabled { opacity: .55; cursor: not-allowed; }
-    .tool-actions { display: flex; gap: 7px; margin-top: 9px; }
-    .miner-status { min-height: 1.4em; margin: 8px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.45; overflow-wrap: anywhere; }
-
-    .miner-output {
-      display: block;
-      width: 100%;
-      min-height: 110px;
-      max-height: 26vh;
-      margin-top: 8px;
-      padding: 10px;
-      resize: vertical;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--soft);
-      color: var(--ink);
-      font: 11px/1.6 monospace;
-    }
-
-    .amount-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: fit-content;
-      max-width: 100%;
-      margin: 0 0 14px;
-      padding: 5px 10px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      background: color-mix(in srgb,var(--surface) 88%,transparent);
-      transition: border-color .15s, box-shadow .15s;
-    }
-
-    .amount-row:focus-within {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px color-mix(in srgb,var(--green) 12%,transparent);
-    }
-
-    .amount-row label {
-      color: var(--muted);
-      font-size: .72rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .amount-field {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .amount-field input {
-      width: 94px;
-      min-height: 28px;
-      padding: 3px 0;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      color: var(--ink);
-      font-size: .78rem;
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-    }
-
-    .amount-field input:focus-visible { outline: 0; }
-
-    .amount-field input::-webkit-inner-spin-button,
-    .amount-field input::-webkit-outer-spin-button {
-      margin: 0;
-      -webkit-appearance: none;
-    }
-
-    .amount-field input[type="number"] {
-      appearance: textfield;
-      -moz-appearance: textfield;
-    }
-
-    .amount-unit {
-      color: var(--muted);
-      font-size: .7rem;
-      user-select: none;
-    }
-
     .toolbar { margin: 19px 0 13px; }
     #filters { display: flex; flex-wrap: wrap; gap: 7px; }
     .filter { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .74rem; font-weight: 700; cursor: pointer; }
@@ -347,9 +197,20 @@
     .footer { display: flex; justify-content: space-between; gap: 14px; margin-top: 45px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
     #backTop { position: fixed; right: 20px; bottom: 18px; z-index: 100; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--green-dark); cursor: pointer; }
 
-    .overlay { position: fixed; inset: 0; z-index: 500; display: none; place-items: center; padding: 20px; background: var(--backdrop); }
+    .overlay { position: fixed; inset: 0; z-index: 500; display: none; place-items: center; padding: 20px; background: var(--backdrop); backdrop-filter: blur(6px); }
     .overlay.open { display: grid; }
-    .dialog { position: relative; width: min(100%,600px); max-height: min(90vh,850px); overflow: auto; padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+
+    .dialog {
+      position: relative;
+      width: min(100%,600px);
+      max-height: min(90vh,850px);
+      overflow: auto;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+    }
+
     .dialog h2 { margin: 0 45px 12px 0; font: 700 1.45rem "Space Grotesk",sans-serif; }
     .close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); font-size: 1.2rem; cursor: pointer; }
 
@@ -357,7 +218,7 @@
     .consensus-header { padding: 27px 28px 22px; border-bottom: 1px solid var(--line); background: linear-gradient(135deg,color-mix(in srgb,var(--green) 15%,var(--surface)),var(--surface) 75%); }
     .consensus-eyebrow { margin: 0 0 7px !important; color: var(--green-dark) !important; font-size: .68rem !important; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     .consensus-header h2 { margin: 0 45px 7px 0; }
-    .consensus-header > p:last-child { max-width: 540px; margin: 0; }
+    .consensus-header > p:last-child { max-width: 540px; margin: 0; color: var(--muted); }
     .consensus-body { padding: 22px 28px 26px; }
     .consensus-steps { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; counter-reset: consensus; }
     .consensus-steps li { display: grid; grid-template-columns: 35px minmax(0,1fr); align-items: start; gap: 12px; margin: 0; padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--soft); }
@@ -365,6 +226,219 @@
     .consensus-steps strong { display: block; margin: 1px 0 3px; color: var(--ink); font-size: .86rem; }
     .consensus-steps span { display: block; color: var(--muted); font-size: .79rem; line-height: 1.5; }
     .consensus-note { margin: 16px 0 0 !important; padding: 12px 14px; border-left: 3px solid var(--green); border-radius: 0 10px 10px 0; background: color-mix(in srgb,var(--green) 10%,var(--surface)); }
+
+    /* Solo miner popup */
+    .support-dialog {
+      width: min(100%, 520px);
+      max-height: min(88vh, 760px);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid color-mix(in srgb, var(--green) 22%, var(--line));
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: 0 28px 90px rgba(0,0,0,.34);
+      animation: popup-in .2s ease-out;
+    }
+
+    @keyframes popup-in {
+      from { opacity: 0; transform: translateY(9px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .support-dialog-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 21px 22px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg,color-mix(in srgb,var(--green) 16%,var(--surface)),var(--surface) 78%);
+    }
+
+    .support-heading-group { min-width: 0; }
+    .support-eyebrow { margin: 0 0 5px; color: var(--green-dark); font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .support-dialog-title { margin: 0; font: 700 1.35rem/1.15 "Space Grotesk",sans-serif; letter-spacing: -.05em; }
+
+    .support-close {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .support-close:hover { border-color: var(--green); color: var(--ink); }
+    .support-dialog-body { padding: 20px 22px 22px; }
+    .support-section { display: grid; gap: 16px; }
+    .support-help { margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.45; }
+
+    .amount-panel {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--soft) 60%, var(--surface));
+    }
+
+    .amount-label-row, .address-count-heading, .output-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .amount-label-row { margin-bottom: 8px; }
+    .amount-label-row label, .address-count-heading strong, .output-heading strong { color: var(--ink); font-size: .75rem; font-weight: 700; }
+    .amount-hint, .address-count-heading span, .output-heading span { color: var(--muted); font-size: .65rem; }
+
+    .amount-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .amount-input-wrap:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 12%, transparent); }
+
+    .amount-input-wrap input {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 600 1rem "Space Grotesk",sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .amount-input-wrap input:focus-visible { outline: 0; }
+    .amount-input-wrap input::-webkit-inner-spin-button,
+    .amount-input-wrap input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+    .amount-input-wrap input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+
+    .amount-unit {
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--green) 12%, var(--surface));
+      color: var(--green-dark);
+      font-size: .7rem;
+      font-weight: 800;
+    }
+
+    .address-count-heading { margin-bottom: 8px; }
+
+    .miner-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .miner-size {
+      min-height: 40px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: .77rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color .15s, background .15s, transform .15s;
+    }
+
+    .miner-size:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--green); background: color-mix(in srgb, var(--green) 8%, var(--surface)); }
+    .miner-size:disabled { opacity: .55; cursor: not-allowed; }
+    .output-heading { margin-bottom: 8px; }
+
+    .miner-output {
+      display: block;
+      width: 100%;
+      min-height: 115px;
+      max-height: 24vh;
+      padding: 11px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--soft);
+      color: var(--ink);
+      font: 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .miner-output::placeholder { color: var(--muted); opacity: .8; }
+
+    .support-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .miner-status { min-height: 1.4em; margin: 0; color: var(--muted); font-size: .68rem; line-height: 1.4; overflow-wrap: anywhere; }
+
+    .support-footer-actions {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tool-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 37px;
+      padding: 8px 12px;
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    html[data-theme="dark"] .tool-action { color: #21172f; }
+    .tool-action:hover:not(:disabled) { background: var(--green-dark); }
+    .tool-action:disabled { opacity: .45; cursor: not-allowed; }
+    .tool-action svg { width: 15px; height: 15px; }
+
+    .clear-all-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 37px;
+      padding: 8px 11px;
+      border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--line));
+      border-radius: 10px;
+      background: transparent;
+      color: var(--danger);
+      font-size: .72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .clear-all-button:hover { background: color-mix(in srgb, var(--danger) 9%, var(--surface)); }
+    .clear-all-button svg { width: 15px; height: 15px; }
 
     @media(min-width:900px) {
       .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
@@ -384,11 +458,11 @@
       .card-link img { width: 83px; height: 83px; }
       .caption { font-size: .8rem; }
       .footer { flex-direction: column; }
-      .dialog { padding: 22px 17px; }
-      .support-dialog { padding: 0; }
-      .support-dialog-header { padding: 20px 17px 17px; }
-      .support-dialog-body { padding: 0 17px 18px; }
-      .support-dialog-title { font-size: .98rem; }
+      .support-dialog { border-radius: 18px; }
+      .support-dialog-header { padding: 19px 17px; }
+      .support-dialog-body { padding: 17px; }
+      .support-dialog-title { font-size: 1.22rem; }
+      .amount-hint { display: none; }
       .consensus-dialog { padding: 0; }
       .consensus-header { padding: 24px 18px 19px; }
       .consensus-body { padding: 18px; }
@@ -396,12 +470,14 @@
       .consensus-steps li::before { width: 29px; height: 29px; }
     }
 
+    @media(max-width:430px) {
+      .support-footer { align-items: stretch; flex-direction: column; }
+      .support-footer-actions { width: 100%; }
+      .support-footer-actions button { flex: 1; }
+    }
+
     @media(max-width:380px) {
-      .stats { gap: 5px; }
-      .stat { padding: 8px; }
-      .calculator { padding: 14px; }
-      .amount-row { gap: 7px; padding-inline: 8px; }
-      .amount-field input { width: 78px; }
+      .miner-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
 
     @media(prefers-reduced-motion:reduce) {
@@ -424,6 +500,7 @@
 
       <div class="header-actions">
         <span class="pill">● BCH ecosystem</span>
+
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
@@ -433,6 +510,7 @@
             <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.7 8.7 0 1 0 20.2 15.4Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
+
         <button class="button" id="openConsensus" type="button">Network consensus</button>
       </div>
     </header>
@@ -488,10 +566,12 @@
         <span class="section-kicker">Explore Nebbyville</span>
         <h2 class="section-title">BCH ecosystem directory</h2>
         <p class="section-intro">Browse projects, services, and resources.</p>
+
         <div class="toolbar">
           <nav id="filters" aria-label="Filter projects"></nav>
           <input id="search" type="search" placeholder="Search the ecosystem" aria-label="Search ecosystem projects">
         </div>
+
         <p class="count" id="count" aria-live="polite"></p>
         <div id="figures"></div>
       </section>
@@ -508,46 +588,48 @@
   <div class="overlay" id="consensusOverlay" aria-hidden="true">
     <section class="dialog consensus-dialog" role="dialog" aria-modal="true" aria-labelledby="consensusTitle" tabindex="-1">
       <button class="close" type="button" aria-label="Close">×</button>
+
       <header class="consensus-header">
         <p class="consensus-eyebrow">Bitcoin Cash governance</p>
         <h2 id="consensusTitle">How network consensus works</h2>
-        <p>Protocol changes emerge through public discussion, implementation, and voluntary adoption by the people and organizations running the network.</p>
+        <p>Protocol changes emerge through public discussion, implementation, and voluntary adoption by people and organizations running the network.</p>
       </header>
+
       <div class="consensus-body">
         <ol class="consensus-steps">
           <li><div><strong>Discuss the proposal</strong><span>Community members and developers debate ideas in public forums such as <a href="https://bitcoincashresearch.org/" target="_blank" rel="noopener noreferrer">BitcoinCashResearch.org</a>.</span></div></li>
           <li><div><strong>Document and review</strong><span>Proposals are specified and reviewed through the <a href="https://gitlab.com/im_uname/cash-improvement-proposals/-/blob/master/CHIPs.md" target="_blank" rel="noopener noreferrer">Cash Improvement Proposals process</a>.</span></div></li>
-          <li><div><strong>Build and test implementations</strong><span>Node software teams can implement the proposal, invite review, and test changes before activation.</span></div></li>
-          <li><div><strong>Participants choose what to run</strong><span>Miners, businesses, exchanges, and users independently decide which software and compatible network rules they support.</span></div></li>
+          <li><div><strong>Build and test implementations</strong><span>Node software teams can implement proposals, invite review, and test changes before activation.</span></div></li>
+          <li><div><strong>Participants choose what to run</strong><span>Miners, businesses, exchanges, and users independently decide which compatible software and network rules they support.</span></div></li>
           <li><div><strong>Nodes validate by their rules</strong><span>Each node independently checks blocks and transactions against the consensus rules in its software.</span></div></li>
         </ol>
-        <p class="consensus-note">A discussion or proposal does not automatically change the protocol. Changes depend on implementation and adoption by network participants.</p>
+
+        <p class="consensus-note">A proposal does not automatically change the protocol. Changes depend on implementation and adoption by network participants.</p>
       </div>
     </section>
   </div>
 
   <div class="overlay" id="supportOverlay" aria-hidden="true">
     <section class="dialog support-dialog" role="dialog" aria-modal="true" aria-labelledby="supportDialogTitle" tabindex="-1">
-      <button class="close" type="button" aria-label="Close">×</button>
-
       <header class="support-dialog-header">
-        <h2 class="support-dialog-title" id="supportDialogTitle">Solo miner addresses</h2>
-        <button class="clear-all-button" id="clearMinerTool" type="button" aria-label="Clear miner addresses and output">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Clear</span>
-        </button>
+        <div class="support-heading-group">
+          <p class="support-eyebrow">Bitcoin Cash</p>
+          <h2 class="support-dialog-title" id="supportDialogTitle">Solo miner payouts</h2>
+        </div>
+        <button class="support-close" type="button" aria-label="Close">×</button>
       </header>
 
       <div class="support-dialog-body">
         <section class="support-section" aria-labelledby="minerToolTitle">
-          <h3 id="minerToolTitle">Pay to Many</h3>
-          <p class="support-help">Set the BCH amount per address, then choose how many unique addresses to request. The output is formatted for Electron Cash Pay to Many.</p>
+          <p class="support-help" id="minerToolTitle">Set the BCH amount per address and choose how many unique addresses to request. Output is formatted for Electron Cash Pay to Many.</p>
 
-          <div class="amount-row">
-            <label for="minerAmount">Amount</label>
-            <div class="amount-field">
+          <div class="amount-panel">
+            <div class="amount-label-row">
+              <label for="minerAmount">Amount per address</label>
+              <span class="amount-hint">Same amount for each address</span>
+            </div>
+
+            <div class="amount-input-wrap">
               <input
                 id="minerAmount"
                 type="number"
@@ -561,20 +643,49 @@
             </div>
           </div>
 
-          <div class="miner-controls" aria-label="Number of addresses to request">
-            <button class="miner-size" type="button" data-count="50">50</button>
-            <button class="miner-size" type="button" data-count="100">100</button>
-            <button class="miner-size" type="button" data-count="300">300</button>
-            <button class="miner-size" type="button" data-count="500">500</button>
+          <div>
+            <div class="address-count-heading">
+              <strong>Addresses to request</strong>
+              <span>Choose a batch size</span>
+            </div>
+
+            <div class="miner-controls" aria-label="Number of addresses to request">
+              <button class="miner-size" type="button" data-count="50">50</button>
+              <button class="miner-size" type="button" data-count="100">100</button>
+              <button class="miner-size" type="button" data-count="300">300</button>
+              <button class="miner-size" type="button" data-count="500">500</button>
+            </div>
           </div>
 
-          <div class="tool-actions">
-            <button class="tool-action" id="minerCopy" type="button" disabled>Copy</button>
-            <button class="tool-action" id="minerDownload" type="button" disabled>Download</button>
-          </div>
+          <div>
+            <div class="output-heading">
+              <strong>Payment list</strong>
+              <span>Address, amount</span>
+            </div>
 
-          <p class="miner-status" id="minerStatus" role="status" aria-live="polite">Enter an amount and choose a number of addresses.</p>
-          <textarea class="miner-output" id="minerOutput" readonly aria-label="Electron Cash Pay to Many lines" placeholder="Address, amount lines will appear here"></textarea>
+            <textarea class="miner-output" id="minerOutput" readonly aria-label="Electron Cash Pay to Many payment list" placeholder="Choose a batch size to create the payment list."></textarea>
+
+            <div class="support-footer">
+              <p class="miner-status" id="minerStatus" role="status" aria-live="polite">Choose a batch size to begin.</p>
+
+              <div class="support-footer-actions">
+                <button class="clear-all-button" id="clearMinerTool" type="button" aria-label="Clear addresses and output" title="Clear addresses and output">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Clear</span>
+                </button>
+
+                <button class="tool-action" id="minerCopy" type="button" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/>
+                  </svg>
+                  Copy list
+                </button>
+              </div>
+            </div>
+          </div>
         </section>
       </div>
     </section>
@@ -922,10 +1033,11 @@
     const RATE_CACHE_KEY = "nebbyville-bch-usd-rate";
     const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
     const SATS_PER_BCH = 100_000_000;
+    const MAX_BCH = 21_000_000;
+
     const MINER_API = "https://solopool.eu/api/v1/bch/miners";
     const MINER_PAGE_SIZE = 100;
     const MINER_MAX_PAGES = 100;
-    const MAX_BCH = 21_000_000;
 
     let selectedCategory = "All";
     let searchText = "";
@@ -933,22 +1045,6 @@
     let rateLoadPromise = null;
     let addressLoadPromise = null;
     let minerLoadId = 0;
-
-    function getValidBchAmount(input) {
-      const value = input.value.trim();
-      const amount = Number(value);
-
-      if (!value || !Number.isFinite(amount) || amount <= 0 || amount > MAX_BCH) {
-        input.focus();
-        throw new Error("Enter an amount greater than 0 and no more than 21,000,000 BCH.");
-      }
-
-      return amount.toFixed(8).replace(/\.?0+$/, "");
-    }
-
-    function formatPayToMany(addresses, amount) {
-      return addresses.map(address => `${address}, ${amount}`).join("\n");
-    }
 
     function setTheme(theme) {
       const value = theme === "light" ? "light" : "dark";
@@ -959,7 +1055,7 @@
       toggle.setAttribute("aria-label", `Switch to ${nextMode} mode`);
       toggle.title = `Switch to ${nextMode} mode`;
 
-      document.querySelector('meta[name="theme-color"]').content =
+      $('meta[name="theme-color"]').content =
         value === "dark" ? "#171426" : "#f6f2fa";
 
       try {
@@ -1084,6 +1180,7 @@
         front.addEventListener("click", event => {
           if (!event.target.closest("a")) flip();
         });
+
         back.addEventListener("click", flip);
 
         [front, back].forEach(face =>
@@ -1105,11 +1202,12 @@
 
       document.querySelectorAll("#figures .card").forEach(card => {
         const text = card.textContent.toLocaleLowerCase();
-        const description =
-          $(".description", card)?.textContent.toLocaleLowerCase() || "";
+        const description = $(".description", card)?.textContent.toLocaleLowerCase() || "";
         const cardCategories = JSON.parse(card.dataset.categories || "[]");
+
         const categoryOk =
           selectedCategory === "All" || cardCategories.includes(selectedCategory);
+
         const searchOk =
           !searchText ||
           text.includes(searchText) ||
@@ -1164,7 +1262,9 @@
     );
 
     document.querySelectorAll(".overlay").forEach(overlay => {
-      $(".close", overlay).addEventListener("click", () => closeOverlay(overlay));
+      $(".close", overlay)?.addEventListener("click", () => closeOverlay(overlay));
+      $(".support-close", overlay)?.addEventListener("click", () => closeOverlay(overlay));
+
       overlay.addEventListener("click", event => {
         if (event.target === overlay) closeOverlay(overlay);
       });
@@ -1185,6 +1285,7 @@
         ].filter(item => !item.hidden && !item.disabled);
 
         if (!items.length) return;
+
         const first = items[0];
         const last = items[items.length - 1];
 
@@ -1306,6 +1407,7 @@
       }
 
       const usd = totalBch * currentUsdRate;
+
       $("#outUsd").textContent = Number.isFinite(usd)
         ? new Intl.NumberFormat("en-US", {
             style: "currency",
@@ -1346,8 +1448,7 @@
         {
           name: "CoinGecko",
           url: "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin-cash&vs_currencies=usd",
-          read: async response =>
-            Number((await response.json())?.["bitcoin-cash"]?.usd)
+          read: async response => Number((await response.json())?.["bitcoin-cash"]?.usd)
         },
         {
           name: "Coinbase",
@@ -1431,6 +1532,22 @@
       return rateLoadPromise;
     }
 
+    function getValidBchAmount(input) {
+      const value = input.value.trim();
+      const amount = Number(value);
+
+      if (!value || !Number.isFinite(amount) || amount <= 0 || amount > MAX_BCH) {
+        input.focus();
+        throw new Error("Enter a valid BCH amount greater than zero.");
+      }
+
+      return amount.toFixed(8).replace(/\.?0+$/, "");
+    }
+
+    function formatPayToMany(addresses, amount) {
+      return addresses.map(address => `${address}, ${amount}`).join("\n");
+    }
+
     function getMinerRecords(data) {
       if (Array.isArray(data)) return data;
 
@@ -1438,7 +1555,7 @@
         if (Array.isArray(data?.[key])) return data[key];
       }
 
-      throw new Error("Unrecognized miner API response format.");
+      throw new Error("Unexpected miner API response.");
     }
 
     function getMinerAddress(record) {
@@ -1470,10 +1587,10 @@
       const output = $("#minerOutput");
       const status = $("#minerStatus");
       const copyButton = $("#minerCopy");
-      const downloadButton = $("#minerDownload");
       const sizeButtons = [...document.querySelectorAll(".miner-size")];
 
       let amount;
+
       try {
         amount = getValidBchAmount($("#minerAmount"));
       } catch (error) {
@@ -1483,19 +1600,18 @@
 
       sizeButtons.forEach(button => button.disabled = true);
       copyButton.disabled = true;
-      downloadButton.disabled = true;
       output.value = "";
-      status.textContent = `Requesting up to ${target} unique addresses…`;
+      status.textContent = `Loading up to ${target} addresses…`;
 
       const addresses = new Map();
       const seenPages = new Set();
 
       function addAddress(address) {
-        const value = address.trim();
-        if (!value) return;
+        const trimmed = address.trim();
+        if (!trimmed) return;
 
-        const normalized = value.toLowerCase();
-        if (!addresses.has(normalized)) addresses.set(normalized, value);
+        const key = trimmed.toLowerCase();
+        if (!addresses.has(key)) addresses.set(key, trimmed);
       }
 
       function finish() {
@@ -1504,9 +1620,9 @@
         const list = [...addresses.values()].slice(0, target);
         output.value = formatPayToMany(list, amount);
         copyButton.disabled = list.length === 0;
-        downloadButton.disabled = list.length === 0;
-        status.textContent =
-          `Loaded ${list.length} unique address${list.length === 1 ? "" : "es"} · ${amount} BCH each.`;
+        status.textContent = list.length
+          ? `${list.length} unique addresses loaded · ${amount} BCH each.`
+          : "No addresses were returned.";
       }
 
       try {
@@ -1521,47 +1637,18 @@
         }
 
         const strategies = [
-          {
-            name: "page",
-            params: page => ({ limit: MINER_PAGE_SIZE, page })
-          },
-          {
-            name: "offset",
-            params: page => ({
-              limit: MINER_PAGE_SIZE,
-              offset: page * MINER_PAGE_SIZE
-            })
-          },
-          {
-            name: "skip",
-            params: page => ({
-              limit: MINER_PAGE_SIZE,
-              skip: page * MINER_PAGE_SIZE
-            })
-          }
+          page => ({ limit: MINER_PAGE_SIZE, page }),
+          page => ({ limit: MINER_PAGE_SIZE, offset: page * MINER_PAGE_SIZE }),
+          page => ({ limit: MINER_PAGE_SIZE, skip: page * MINER_PAGE_SIZE })
         ];
 
-        let completed = false;
-
-        for (const strategy of strategies) {
-          const beforeStrategy = addresses.size;
-
-          for (
-            let page = 1;
-            page < MINER_MAX_PAGES && addresses.size < target;
-            page++
-          ) {
+        for (const makeParams of strategies) {
+          for (let page = 2; page <= MINER_MAX_PAGES && addresses.size < target; page++) {
             if (thisLoad !== minerLoadId) return;
 
-            const pageNumber = page + 1;
-            status.textContent =
-              `Trying ${strategy.name} pagination, page ${pageNumber}; ` +
-              `${addresses.size} unique addresses collected…`;
-
             let records;
-
             try {
-              records = await fetchMinerPage(strategy.params(pageNumber));
+              records = await fetchMinerPage(makeParams(page));
             } catch {
               break;
             }
@@ -1570,33 +1657,26 @@
             if (!records.length) break;
 
             const pageAddresses = records.map(getMinerAddress).filter(Boolean);
-            const signature = pageAddresses
-              .map(address => address.toLowerCase())
-              .join("|");
+            const signature = pageAddresses.map(value => value.toLowerCase()).join("|");
 
             if (!signature || seenPages.has(signature)) break;
             seenPages.add(signature);
 
-            const previousCount = addresses.size;
+            const previousSize = addresses.size;
             pageAddresses.forEach(addAddress);
 
-            if (addresses.size === previousCount) break;
-
-            if (records.length < MINER_PAGE_SIZE) {
-              completed = true;
-              break;
-            }
+            if (addresses.size === previousSize) break;
+            if (records.length < MINER_PAGE_SIZE) break;
           }
 
-          if (addresses.size >= target || completed) break;
-          if (addresses.size === beforeStrategy) continue;
-          break;
+          if (addresses.size >= target) break;
         }
 
         finish();
       } catch (error) {
         if (thisLoad === minerLoadId) {
-          status.textContent = `Could not load addresses: ${error.message}`;
+          console.error("Could not load miner addresses:", error);
+          status.textContent = "Could not load addresses. Please try again.";
         }
       } finally {
         if (thisLoad === minerLoadId) {
@@ -1616,10 +1696,8 @@
 
       minerLoadId++;
       $("#minerOutput").value = "";
-      $("#minerStatus").textContent =
-        "Amount changed. Choose an address count again to rebuild the output.";
+      $("#minerStatus").textContent = "Amount changed. Choose a batch size again.";
       $("#minerCopy").disabled = true;
-      $("#minerDownload").disabled = true;
       document.querySelectorAll(".miner-size").forEach(button => {
         button.disabled = false;
       });
@@ -1631,38 +1709,24 @@
 
       try {
         await navigator.clipboard.writeText(output.value);
-        status.textContent = "Copied Pay to Many lines.";
+        status.textContent = "Payment list copied.";
       } catch {
         output.focus();
         output.select();
-        status.textContent = document.execCommand("copy")
-          ? "Copied Pay to Many lines."
-          : "Copy failed; select the text and copy manually.";
+        const copied = document.execCommand("copy");
+        status.textContent = copied
+          ? "Payment list copied."
+          : "Copy failed. Select the payment list and copy it.";
       }
-    });
-
-    $("#minerDownload").addEventListener("click", () => {
-      const text = $("#minerOutput").value;
-      if (!text) return;
-
-      const blob = new Blob([text + "\n"], {
-        type: "text/plain;charset=utf-8"
-      });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "bch-pay-to-many.txt";
-      link.click();
-      URL.revokeObjectURL(url);
     });
 
     $("#clearMinerTool").addEventListener("click", () => {
       minerLoadId++;
       $("#minerOutput").value = "";
-      $("#minerStatus").textContent =
-        "Cleared. Enter an amount and choose a number of addresses.";
+      $("#minerAmount").value = "0.0001";
+      $("#minerStatus").textContent = "Choose a batch size to begin.";
       $("#minerCopy").disabled = true;
-      $("#minerDownload").disabled = true;
+
       document.querySelectorAll(".miner-size").forEach(button => {
         button.disabled = false;
       });
@@ -1677,9 +1741,9 @@
       $("#backTop").hidden = window.scrollY < 300;
     }, { passive: true });
 
-    $("#backTop").addEventListener("click", () =>
-      window.scrollTo({ top: 0, behavior: "smooth" })
-    );
+    $("#backTop").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     buildFilters();
     renderCards(shuffleFigures(figures));
