@@ -227,7 +227,6 @@
     .consensus-steps span { display: block; color: var(--muted); font-size: .79rem; line-height: 1.5; }
     .consensus-note { margin: 16px 0 0 !important; padding: 12px 14px; border-left: 3px solid var(--green); border-radius: 0 10px 10px 0; background: color-mix(in srgb,var(--green) 10%,var(--surface)); }
 
-    /* Solo miner popup */
     .support-dialog {
       width: min(100%, 520px);
       max-height: min(88vh, 760px);
@@ -347,7 +346,7 @@
 
     .miner-controls {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -627,7 +626,7 @@
 
       <div class="support-dialog-body">
         <section class="support-section" aria-labelledby="minerToolTitle">
-          <p class="support-help" id="minerToolTitle">Set the BCH amount per address and choose how many unique addresses to request. Output is formatted for Electron Cash Pay to Many.</p>
+          <p class="support-help" id="minerToolTitle">Set the BCH amount per address and choose how many unique addresses to request, up to 1,000. Output is formatted for Electron Cash Pay to Many.</p>
 
           <div class="amount-panel">
             <div class="amount-label-row">
@@ -652,7 +651,7 @@
           <div>
             <div class="address-count-heading">
               <strong>Addresses to request</strong>
-              <span>Choose a batch size</span>
+              <span>Choose a batch size (max 1,000)</span>
             </div>
 
             <div class="miner-controls" aria-label="Number of addresses to request">
@@ -660,6 +659,7 @@
               <button class="miner-size" type="button" data-count="100">100</button>
               <button class="miner-size" type="button" data-count="300">300</button>
               <button class="miner-size" type="button" data-count="500">500</button>
+              <button class="miner-size" type="button" data-count="1000">1000</button>
             </div>
           </div>
 
@@ -1050,6 +1050,7 @@
     const MINER_API = "https://solopool.eu/api/v1/bch/miners";
     const MINER_PAGE_SIZE = 100;
     const MINER_MAX_PAGES = 100;
+    const MINER_MAX_ADDRESSES = 1000;
 
     let selectedCategory = "All";
     let searchText = "";
@@ -1594,7 +1595,12 @@
       return getMinerRecords(await response.json());
     }
 
-    async function loadMinerAddresses(target) {
+    async function loadMinerAddresses(requestedTarget) {
+      const target = Math.min(
+        MINER_MAX_ADDRESSES,
+        Math.max(1, Math.floor(Number(requestedTarget) || 1))
+      );
+
       const thisLoad = ++minerLoadId;
       const output = $("#minerOutput");
       const status = $("#minerStatus");
@@ -1613,7 +1619,7 @@
       sizeButtons.forEach(button => button.disabled = true);
       copyButton.disabled = true;
       output.value = "";
-      status.textContent = `Loading up to ${target} addresses…`;
+      status.textContent = `Loading up to ${target.toLocaleString()} unique addresses…`;
 
       const addresses = new Map();
       const seenPages = new Set();
@@ -1629,11 +1635,19 @@
       function finish() {
         if (thisLoad !== minerLoadId) return;
 
-        const list = [...addresses.values()].slice(0, target);
-        output.value = formatPayToMany(list, amount);
-        copyButton.disabled = list.length === 0;
-        status.textContent = list.length
-          ? `${list.length} unique addresses loaded · ${amount} BCH each.`
+        const shuffled = [...addresses.values()];
+
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+
+        const selected = shuffled.slice(0, target);
+        output.value = formatPayToMany(selected, amount);
+        copyButton.disabled = selected.length === 0;
+
+        status.textContent = selected.length
+          ? `Loaded ${selected.length.toLocaleString()} unique address${selected.length === 1 ? "" : "es"} · ${amount} BCH each.`
           : "No addresses were returned.";
       }
 
@@ -1643,11 +1657,6 @@
 
         firstPage.map(getMinerAddress).forEach(addAddress);
 
-        if (addresses.size >= target) {
-          finish();
-          return;
-        }
-
         const strategies = [
           page => ({ limit: MINER_PAGE_SIZE, page }),
           page => ({ limit: MINER_PAGE_SIZE, offset: page * MINER_PAGE_SIZE }),
@@ -1655,10 +1664,15 @@
         ];
 
         for (const makeParams of strategies) {
-          for (let page = 2; page <= MINER_MAX_PAGES && addresses.size < target; page++) {
+          for (
+            let page = 2;
+            page <= MINER_MAX_PAGES && addresses.size < target;
+            page++
+          ) {
             if (thisLoad !== minerLoadId) return;
 
             let records;
+
             try {
               records = await fetchMinerPage(makeParams(page));
             } catch {
@@ -1668,8 +1682,13 @@
             if (thisLoad !== minerLoadId) return;
             if (!records.length) break;
 
-            const pageAddresses = records.map(getMinerAddress).filter(Boolean);
-            const signature = pageAddresses.map(value => value.toLowerCase()).join("|");
+            const pageAddresses = records
+              .map(getMinerAddress)
+              .filter(Boolean);
+
+            const signature = pageAddresses
+              .map(value => value.toLowerCase())
+              .join("|");
 
             if (!signature || seenPages.has(signature)) break;
             seenPages.add(signature);
