@@ -626,7 +626,7 @@
 
       <div class="support-dialog-body">
         <section class="support-section" aria-labelledby="minerToolTitle">
-          <p class="support-help" id="minerToolTitle">Set the BCH amount per address and choose how many unique addresses to request. Output is formatted for Electron Cash Pay to Many.</p>
+          <p class="support-help" id="minerToolTitle">Each request builds a shuffled pool from up to 1,000 unique addresses, then selects your batch size. A smaller batch can include addresses from anywhere in that pool.</p>
 
           <div class="amount-panel">
             <div class="amount-label-row">
@@ -651,7 +651,7 @@
           <div>
             <div class="address-count-heading">
               <strong>Addresses to request</strong>
-              <span>Choose a batch size</span>
+              <span>Choose a batch size (max 1,000)</span>
             </div>
 
             <div class="miner-controls" aria-label="Number of addresses to request">
@@ -1619,7 +1619,8 @@
       sizeButtons.forEach(button => button.disabled = true);
       copyButton.disabled = true;
       output.value = "";
-      status.textContent = `Loading up to ${target.toLocaleString()} unique addresses…`;
+      status.textContent =
+        `Building a shuffled pool of up to ${MINER_MAX_ADDRESSES.toLocaleString()} unique addresses…`;
 
       const addresses = new Map();
       const seenPages = new Set();
@@ -1632,31 +1633,63 @@
         if (!addresses.has(key)) addresses.set(key, trimmed);
       }
 
-      function finish() {
-        if (thisLoad !== minerLoadId) return;
-
-        const shuffled = [...addresses.values()];
+      function shuffle(items) {
+        const shuffled = [...items];
 
         for (let i = shuffled.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
         }
 
-        const selected = shuffled.slice(0, target);
+        return shuffled;
+      }
+
+      function finish() {
+        if (thisLoad !== minerLoadId) return;
+
+        const shuffledPool = shuffle([...addresses.values()]);
+        const selected = shuffledPool.slice(0, target);
+
         output.value = formatPayToMany(selected, amount);
         copyButton.disabled = selected.length === 0;
 
         status.textContent = selected.length
-          ? `Loaded ${selected.length.toLocaleString()} unique address${selected.length === 1 ? "" : "es"} · ${amount} BCH each.`
+          ? `Selected ${selected.length.toLocaleString()} of ${shuffledPool.length.toLocaleString()} unique addresses in the shuffled pool · ${amount} BCH each.`
           : "No addresses were returned.";
       }
 
+      function addPageRecords(records) {
+        const pageAddresses = records.map(getMinerAddress).filter(Boolean);
+        const signature = pageAddresses
+          .map(address => address.toLowerCase())
+          .join("|");
+
+        if (!signature || seenPages.has(signature)) return false;
+        seenPages.add(signature);
+
+        const before = addresses.size;
+        pageAddresses.forEach(addAddress);
+        return addresses.size > before;
+      }
+
       try {
-        const firstPage = await fetchMinerPage({ limit: target });
+        /*
+         * Always request up to 1,000 first, even when the selected output
+         * batch is smaller. This lets small batches draw from the full
+         * fetched pool rather than just the first API records.
+         */
+        const firstPage = await fetchMinerPage({
+          limit: MINER_MAX_ADDRESSES
+        });
+
         if (thisLoad !== minerLoadId) return;
+        addPageRecords(firstPage);
 
-        firstPage.map(getMinerAddress).forEach(addAddress);
-
+        /*
+         * If the endpoint caps the first response, try common pagination
+         * styles to gather more unique records, stopping at 1,000.
+         * Exact results depend on the API's supported pagination.
+         */
         const strategies = [
           page => ({ limit: MINER_PAGE_SIZE, page }),
           page => ({ limit: MINER_PAGE_SIZE, offset: page * MINER_PAGE_SIZE }),
@@ -1666,7 +1699,8 @@
         for (const makeParams of strategies) {
           for (
             let page = 2;
-            page <= MINER_MAX_PAGES && addresses.size < target;
+            page <= MINER_MAX_PAGES &&
+            addresses.size < MINER_MAX_ADDRESSES;
             page++
           ) {
             if (thisLoad !== minerLoadId) return;
@@ -1682,25 +1716,13 @@
             if (thisLoad !== minerLoadId) return;
             if (!records.length) break;
 
-            const pageAddresses = records
-              .map(getMinerAddress)
-              .filter(Boolean);
+            const addedNewAddresses = addPageRecords(records);
 
-            const signature = pageAddresses
-              .map(value => value.toLowerCase())
-              .join("|");
-
-            if (!signature || seenPages.has(signature)) break;
-            seenPages.add(signature);
-
-            const previousSize = addresses.size;
-            pageAddresses.forEach(addAddress);
-
-            if (addresses.size === previousSize) break;
+            if (!addedNewAddresses) break;
             if (records.length < MINER_PAGE_SIZE) break;
           }
 
-          if (addresses.size >= target) break;
+          if (addresses.size >= MINER_MAX_ADDRESSES) break;
         }
 
         finish();
