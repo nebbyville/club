@@ -197,64 +197,55 @@
     .footer { display: flex; justify-content: space-between; gap: 14px; margin-top: 45px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
     #backTop { position: fixed; right: 20px; bottom: 18px; z-index: 100; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--green-dark); cursor: pointer; }
 
-    /* Optional animated APY badge, positioned at the front face's bottom-right. */
+    /*
+      Compact corner-ribbon badge. It is a child of the front face, which is
+      backface-hidden; the back face has no badge. The ribbon is clipped to
+      the front card's top-right corner and cannot bleed onto the reverse.
+    */
+    .front { isolation: isolate; }
+
     .apy-badge {
       position: absolute;
-      right: 9px;
-      bottom: 9px;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-height: 27px;
-      padding: 5px 9px;
-      overflow: visible;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 999px;
-      background: linear-gradient(135deg,#56d8a0,#22a875);
+      top: 0;
+      right: 0;
+      z-index: 1;
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: start end;
+      padding: 0;
+      overflow: hidden;
       color: #10271c;
-      box-shadow: 0 4px 13px rgba(25,164,111,.3);
-      font: 800 .68rem/1 "Space Grotesk",sans-serif;
-      letter-spacing: .01em;
       pointer-events: none;
-      isolation: isolate;
+      clip-path: polygon(100% 0, 100% 100%, 0 0);
+      font: 800 8px/1 "Space Grotesk",sans-serif;
+      text-align: center;
     }
 
-    .apy-badge::before,
-    .apy-badge::after {
+    .apy-badge::before {
       position: absolute;
+      inset: 0;
       z-index: -1;
       content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #baffdd;
-      box-shadow:
-        0 0 7px 2px rgba(116,255,190,.8),
-        11px -10px 0 -1px #e1ffee,
-        -9px -12px 0 -1px #8effc4;
-      animation: apy-particles 1.8s ease-in-out infinite;
+      background: linear-gradient(135deg,#56d8a0,#22a875);
+      filter: drop-shadow(0 2px 3px rgba(25,164,111,.28));
     }
 
-    .apy-badge::before { top: -3px; left: 9px; }
-    .apy-badge::after { right: 8px; bottom: -2px; animation-delay: -.9s; }
-
-    .apy-spark {
-      display: inline-block;
-      color: #effff6;
-      font-size: .75rem;
-      animation: apy-sparkle 1.5s ease-in-out infinite;
+    .apy-badge > span:last-child {
+      position: absolute;
+      top: 12px;
+      right: 1px;
+      width: 42px;
+      overflow: hidden;
+      color: #10271c;
+      font: 800 7px/1 "Space Grotesk",sans-serif;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transform: rotate(45deg);
+      transform-origin: center;
     }
 
-    @keyframes apy-particles {
-      0%,100% { opacity: .35; transform: translate(0,3px) scale(.7); }
-      50% { opacity: 1; transform: translate(2px,-5px) scale(1.15); }
-    }
-
-    @keyframes apy-sparkle {
-      0%,100% { opacity: .75; transform: scale(.85) rotate(-8deg); }
-      50% { opacity: 1; transform: scale(1.2) rotate(8deg); }
-    }
+    .apy-spark { display: none; }
 
     .overlay { position: fixed; inset: 0; z-index: 500; display: none; place-items: center; padding: 20px; background: var(--backdrop); backdrop-filter: blur(6px); }
     .overlay.open { display: grid; }
@@ -311,7 +302,7 @@
       gap: 20px;
       padding: 21px 22px;
       border-bottom: 1px solid var(--line);
-      background: linear-gradient(135deg,color-mix(in srgb,var(--green) 16%,var(--surface)),var(--surface) 78%);
+      background: linear-gradient(135deg,color-mix(in srgb, var(--green) 16%,var(--surface)),var(--surface) 78%);
     }
 
     .support-heading-group { min-width: 0; }
@@ -517,7 +508,8 @@
       .card-link { height: 105px; }
       .card-link img { width: 83px; height: 83px; }
       .caption { font-size: .8rem; }
-      .apy-badge { right: 7px; bottom: 7px; min-height: 25px; padding: 5px 7px; }
+      .apy-badge { width: 53px; height: 53px; }
+      .apy-badge > span:last-child { top: 11px; width: 39px; font-size: 6.5px; }
       .footer { flex-direction: column; }
       .support-dialog { border-radius: 18px; }
       .support-dialog-header { padding: 19px 17px; }
@@ -1754,9 +1746,8 @@
 
       try {
         /*
-         * Always request up to 1,000 first, even when the selected output
-         * batch is smaller. This lets small batches draw from the full
-         * fetched pool rather than just the first API records.
+         * Request up to 1,000 first, even when the selected output batch is
+         * smaller, so smaller batches can be selected from the fetched pool.
          */
         const firstPage = await fetchMinerPage({
           limit: MINER_MAX_ADDRESSES
@@ -1768,7 +1759,6 @@
         /*
          * If the endpoint caps the first response, try common pagination
          * styles to gather more unique records, stopping at 1,000.
-         * Exact results depend on the API's supported pagination.
          */
         const strategies = [
           page => ({ limit: MINER_PAGE_SIZE, page }),
