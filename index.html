@@ -600,6 +600,7 @@
       min-height: 105px;
       gap: 10px;
       padding: 11px;
+      overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 10px;
       background: var(--surface);
@@ -609,10 +610,10 @@
 
     .project-card::after {
       position: absolute;
-      top: -29px;
-      right: -25px;
-      width: 68px;
-      height: 68px;
+      top: 4px;
+      right: 4px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: color-mix(in srgb,var(--card-accent,var(--blue)) 8%,transparent);
       content: "";
@@ -626,7 +627,7 @@
       box-shadow: var(--shadow);
     }
 
-    .project-card:hover::after { transform: scale(1.6); }
+    .project-card:hover::after { transform: scale(1.2); }
 
     @keyframes card-in {
       from { opacity: 0; transform: translateY(6px); }
@@ -682,6 +683,8 @@
     }
 
     .project-link {
+      position: relative;
+      z-index: 2;
       flex: 0 0 auto;
       color: var(--muted);
       font-size: 12px;
@@ -1542,6 +1545,7 @@
 
   <script>
     "use strict";
+
         const figures = [
   { href: "https://wallet.bitcoin.com", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com", detail: "Wallets", description: "Easy-to-use mobile wallet for BCH and other chains.", categories: ["Wallets"] },
   { href: "https://electroncash.org", src: "https://i.postimg.cc/GtChXFrN/electroncash.png", caption: "Electron Cash", detail: "Wallets", description: "BCH wallet with CashFusion privacy and CashTokens support.", categories: ["Wallets"] },
