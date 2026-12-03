@@ -746,7 +746,7 @@
 
     .lower-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 12px;
       margin-top: 16px;
     }
@@ -760,10 +760,6 @@
       border-radius: 12px;
       background: var(--surface);
       box-shadow: var(--shadow);
-    }
-
-    .tool-card.calc-card {
-      background: linear-gradient(145deg,var(--surface),var(--blue-soft));
     }
 
     .tool-card.support-card {
@@ -805,66 +801,6 @@
     }
 
     .support-card .tool-card-icon { color: #00a97e; }
-
-    .calc-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-
-    .field label {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--muted);
-      font: 8px "DM Mono",monospace;
-    }
-
-    .field input {
-      width: 100%;
-      min-height: 34px;
-      padding: 7px 8px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 10px;
-    }
-
-    .calc-results {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .calc-result {
-      min-width: 0;
-      padding: 7px;
-      border: 1px solid color-mix(in srgb,var(--line) 65%,transparent);
-      border-radius: 6px;
-      background: color-mix(in srgb,var(--surface) 80%,transparent);
-    }
-
-    .calc-result span {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--muted);
-      font: 7px "DM Mono",monospace;
-    }
-
-    .calc-result strong {
-      display: block;
-      overflow-wrap: anywhere;
-      color: var(--blue);
-      font: 600 11px "Manrope",sans-serif;
-    }
-
-    .rate-status {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 8px;
-      line-height: 1.4;
-    }
 
     .support-description {
       margin: 0 0 13px;
@@ -1206,6 +1142,70 @@
       color: var(--danger);
     }
 
+    /* Token calculator popup */
+    .calculator-dialog { width: min(100%,490px); }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font: 8px "DM Mono",monospace;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 9px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11px;
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .calc-result {
+      min-width: 0;
+      padding: 9px;
+      border: 1px solid color-mix(in srgb,var(--line) 65%,transparent);
+      border-radius: 7px;
+      background: color-mix(in srgb,var(--surface) 80%,transparent);
+    }
+
+    .calc-result span {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font: 7px "DM Mono",monospace;
+    }
+
+    .calc-result strong {
+      display: block;
+      overflow-wrap: anywhere;
+      color: var(--blue);
+      font: 600 12px "Manrope",sans-serif;
+    }
+
+    .rate-status {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 8px;
+      line-height: 1.5;
+    }
+
     #backTop {
       position: fixed;
       right: 18px;
@@ -1291,7 +1291,7 @@
       .brand { font-size: 14px; }
       .header-button { padding: 0 7px; font-size: 8px; }
       .hero-cta { min-height: 36px; padding: 0 9px; font-size: 9px; }
-      .calc-results { grid-template-columns: 1fr; }
+      .calc-inputs,.calc-results { grid-template-columns: 1fr; }
       .calc-result {
         display: flex;
         align-items: center;
@@ -1376,10 +1376,10 @@
             <span class="quick-arrow" aria-hidden="true">↗</span>
           </a>
 
-          <button class="quick-action" id="quickCalculator" type="button">
+          <button class="quick-action" id="quickCalculator" type="button" aria-haspopup="dialog">
             <span class="quick-icon" aria-hidden="true">◎</span>
             <span class="quick-text"><strong>Calculate token value</strong><small>Estimate a market cap in BCH</small></span>
-            <span class="quick-arrow" aria-hidden="true">↓</span>
+            <span class="quick-arrow" aria-hidden="true">↗</span>
           </button>
 
           <div class="network-footer">
@@ -1422,34 +1422,6 @@
       </section>
 
       <section class="lower-grid" aria-label="BCH tools">
-        <article class="tool-card calc-card" id="calculator">
-          <div class="tool-card-head">
-            <div>
-              <h2>Token market cap</h2>
-              <p>Quick estimate in sats, BCH, and USD.</p>
-            </div>
-            <span class="tool-card-icon" aria-hidden="true">◎</span>
-          </div>
-
-          <div class="calc-inputs">
-            <div class="field">
-              <label for="tokenPrice">PRICE PER TOKEN · SATS</label>
-              <input id="tokenPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="100">
-            </div>
-            <div class="field">
-              <label for="tokenQuantity">TOKEN SUPPLY</label>
-              <input id="tokenQuantity" type="number" min="0" step="any" inputmode="decimal" placeholder="1000000">
-            </div>
-          </div>
-
-          <div class="calc-results" aria-live="polite">
-            <div class="calc-result"><span>MARKET CAP · SATS</span><strong id="outSats">Ꞩ0.00</strong></div>
-            <div class="calc-result"><span>MARKET CAP · BCH</span><strong id="outBch">Ƀ0.00</strong></div>
-            <div class="calc-result"><span>MARKET CAP · USD</span><strong id="outUsd">Unavailable</strong></div>
-          </div>
-          <p class="rate-status" id="rateStatus" role="status">Loading BCH/USD rate…</p>
-        </article>
-
         <article class="tool-card support-card">
           <div class="tool-card-head">
             <div>
@@ -1460,7 +1432,7 @@
           </div>
 
           <p class="support-description">Build a ready-to-use Electron Cash payment list from solo pool operator addresses. Choose how many addresses and the amount to send.</p>
-          <button class="support-open" id="openSupport" type="button">Create a payment list <span aria-hidden="true">→</span></button>
+          <button class="support-open" id="openSupport" type="button" aria-haspopup="dialog">Create a payment list <span aria-hidden="true">→</span></button>
         </article>
       </section>
     </main>
@@ -1537,6 +1509,37 @@
             <button class="tool-button" id="minerCopy" type="button" disabled>Copy list</button>
           </div>
         </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="overlay" id="calculatorOverlay" aria-hidden="true">
+    <section class="dialog calculator-dialog" role="dialog" aria-modal="true" aria-labelledby="calculatorTitle" tabindex="-1">
+      <button class="close-button" type="button" aria-label="Close">×</button>
+      <header class="dialog-header">
+        <h2 id="calculatorTitle">Calculate token value</h2>
+        <p>Estimate token market capitalization in sats, BCH, and USD.</p>
+      </header>
+      <div class="dialog-body">
+        <p class="tool-help">Enter the price per token in satoshis and the token supply to calculate an estimated market cap.</p>
+
+        <div class="calc-inputs">
+          <div class="field">
+            <label for="tokenPrice">PRICE PER TOKEN · SATS</label>
+            <input id="tokenPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="100">
+          </div>
+          <div class="field">
+            <label for="tokenQuantity">TOKEN SUPPLY</label>
+            <input id="tokenQuantity" type="number" min="0" step="any" inputmode="decimal" placeholder="1000000">
+          </div>
+        </div>
+
+        <div class="calc-results" aria-live="polite">
+          <div class="calc-result"><span>MARKET CAP · SATS</span><strong id="outSats">Ꞩ0.00</strong></div>
+          <div class="calc-result"><span>MARKET CAP · BCH</span><strong id="outBch">Ƀ0.00</strong></div>
+          <div class="calc-result"><span>MARKET CAP · USD</span><strong id="outUsd">Unavailable</strong></div>
+        </div>
+        <p class="rate-status" id="rateStatus" role="status">Loading BCH/USD rate…</p>
       </div>
     </section>
   </div>
@@ -2215,11 +2218,6 @@
       });
     });
 
-    $("#quickCalculator").addEventListener("click", () => {
-      $("#calculator").scrollIntoView({ behavior: "smooth", block: "center" });
-      window.setTimeout(() => $("#tokenPrice").focus({ preventScroll: true }), 450);
-    });
-
     function openOverlay(id, trigger) {
       const overlay = document.getElementById(id);
       overlay.dataset.triggerId = trigger.id;
@@ -2250,6 +2248,11 @@
 
     $("#heroSupport").addEventListener("click", event => {
       openOverlay("supportOverlay", event.currentTarget);
+    });
+
+    $("#quickCalculator").addEventListener("click", event => {
+      openOverlay("calculatorOverlay", event.currentTarget);
+      window.setTimeout(() => $("#tokenPrice").focus({ preventScroll: true }), 0);
     });
 
     document.querySelectorAll(".overlay").forEach(overlay => {
