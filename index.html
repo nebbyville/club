@@ -1046,6 +1046,27 @@
       font: 9px "DM Mono",monospace;
     }
 
+    .miner-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 0 0 12px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--page);
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.5;
+      cursor: pointer;
+    }
+
+    .miner-option input {
+      flex: 0 0 auto;
+      margin: 1px 0 0;
+      accent-color: var(--blue);
+    }
+
     .miner-controls {
       display: grid;
       grid-template-columns: repeat(5,1fr);
@@ -1142,7 +1163,6 @@
       color: var(--danger);
     }
 
-    /* Token calculator popup */
     .calculator-dialog { width: min(100%,490px); }
 
     .calc-inputs {
@@ -1484,6 +1504,14 @@
           </div>
         </div>
 
+        <label class="miner-option" for="cashTokensAware">
+          <input id="cashTokensAware" type="checkbox">
+          <span>
+            Convert addresses to CashTokens-aware CashAddr format.
+            The destination and address type are preserved.
+          </span>
+        </label>
+
         <div class="tool-heading">
           <strong>Addresses to include</strong>
           <span>Choose batch size</span>
@@ -1548,7 +1576,6 @@
 
   <script>
     "use strict";
-
         const figures = [
   { href: "https://wallet.bitcoin.com", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com", detail: "Wallets", description: "Easy-to-use mobile wallet for BCH and other chains.", categories: ["Wallets"] },
   { href: "https://electroncash.org", src: "https://i.postimg.cc/GtChXFrN/electroncash.png", caption: "Electron Cash", detail: "Wallets", description: "BCH wallet with CashFusion privacy and CashTokens support.", categories: ["Wallets"] },
@@ -2554,6 +2581,185 @@
       return extractRecords(await response.json());
     }
 
+    /*
+     * CashAddr encoder/decoder.
+     * CashTokens-aware P2PKH and P2SH addresses use type values 2 and 3,
+     * while ordinary P2PKH and P2SH addresses use type values 0 and 1.
+     * Version size bits and the 20-byte hash are preserved.
+     */
+    const CASHADDR_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+    const CASHADDR_PREFIX = "bitcoincash";
+    const CASHADDR_GENERATORS = [
+      0x98f2bc8e61n,
+      0x79b76d99e2n,
+      0xf33e5fb3c4n,
+      0xae2eabe2a8n,
+      0x1e4f43e470n
+    ];
+    const CASHADDR_MASK_40 = 0xffffffffffn;
+
+    function cashaddrPolymod(values) {
+      let checksum = 1n;
+
+      for (const value of values) {
+        const top = checksum >> 35n;
+        checksum = ((checksum & 0x07ffffffffn) << 5n) ^ BigInt(value);
+
+        for (let i = 0; i < CASHADDR_GENERATORS.length; i++) {
+          if ((top >> BigInt(i)) & 1n) {
+            checksum ^= CASHADDR_GENERATORS[i];
+          }
+        }
+      }
+
+      return checksum ^ 1n;
+    }
+
+    function cashaddrPrefixExpand(prefix) {
+      return [...prefix].map(char => char.charCodeAt(0) & 31).concat([0]);
+    }
+
+    function convertBits(data, fromBits, toBits, pad) {
+      let accumulator = 0;
+      let bits = 0;
+      const result = [];
+      const maxValue = (1 << toBits) - 1;
+      const maxAccumulator = (1 << (fromBits + toBits - 1)) - 1;
+
+      for (const value of data) {
+        if (value < 0 || (value >> fromBits) !== 0) {
+          throw new Error("Invalid CashAddr data.");
+        }
+
+        accumulator = ((accumulator << fromBits) | value) & maxAccumulator;
+        bits += fromBits;
+
+        while (bits >= toBits) {
+          bits -= toBits;
+          result.push((accumulator >> bits) & maxValue);
+        }
+      }
+
+      if (pad) {
+        if (bits) result.push((accumulator << (toBits - bits)) & maxValue);
+      } else if (
+        bits >= fromBits ||
+        ((accumulator << (toBits - bits)) & maxValue) !== 0
+      ) {
+        throw new Error("Invalid CashAddr padding.");
+      }
+
+      return result;
+    }
+
+    function decodeCashAddr(address) {
+      const input = String(address).trim();
+
+      if (!input) throw new Error("Address is empty.");
+
+      if (input !== input.toLowerCase() && input !== input.toUpperCase()) {
+        throw new Error("CashAddr must not mix uppercase and lowercase.");
+      }
+
+      const normalized = input.toLowerCase();
+      const separator = normalized.lastIndexOf(":");
+      const prefix = separator === -1
+        ? CASHADDR_PREFIX
+        : normalized.slice(0, separator);
+      const encoded = separator === -1
+        ? normalized
+        : normalized.slice(separator + 1);
+
+      if (prefix !== CASHADDR_PREFIX) {
+        throw new Error(`Not a ${CASHADDR_PREFIX}: address.`);
+      }
+
+      if (!encoded || encoded.includes(":")) {
+        throw new Error("Malformed CashAddr.");
+      }
+
+      const values = [];
+
+      for (const char of encoded) {
+        const value = CASHADDR_CHARSET.indexOf(char);
+        if (value === -1) throw new Error("CashAddr contains an invalid character.");
+        values.push(value);
+      }
+
+      if (values.length < 8) throw new Error("CashAddr checksum is missing.");
+
+      const checksumInput = [
+        ...cashaddrPrefixExpand(prefix),
+        ...values
+      ];
+
+      if (cashaddrPolymod(checksumInput) !== 0n) {
+        throw new Error("CashAddr checksum is invalid.");
+      }
+
+      const payload = convertBits(values.slice(0, -8), 5, 8, false);
+
+      if (payload.length < 1) throw new Error("CashAddr payload is empty.");
+
+      const version = payload[0];
+      const hash = payload.slice(1);
+      const type = version >> 3;
+      const sizeCode = version & 7;
+      const hashSizes = [20, 24, 28, 32, 40, 48, 56, 64];
+
+      if (hash.length !== hashSizes[sizeCode]) {
+        throw new Error("CashAddr hash size does not match its version.");
+      }
+
+      if (type > 3) {
+        throw new Error("Unsupported CashAddr address type.");
+      }
+
+      return { prefix, version, type, sizeCode, hash };
+    }
+
+    function encodeCashAddr(prefix, payload) {
+      const data = convertBits(payload, 8, 5, true);
+      const checksumValues = [
+        ...cashaddrPrefixExpand(prefix),
+        ...data,
+        0, 0, 0, 0, 0, 0, 0, 0
+      ];
+      const checksum = cashaddrPolymod(checksumValues);
+      const checksumSymbols = [];
+
+      for (let i = 0; i < 8; i++) {
+        const shift = BigInt(5 * (7 - i));
+        checksumSymbols.push(
+          Number((checksum >> shift) & 31n)
+        );
+      }
+
+      const symbols = [...data, ...checksumSymbols];
+      return `${prefix}:${symbols.map(value => CASHADDR_CHARSET[value]).join("")}`;
+    }
+
+    function toCashTokensAwareAddress(address) {
+      const decoded = decodeCashAddr(address);
+
+      // CashTokens-aware address types are token versions of P2PKH/P2SH.
+      // Type 2 corresponds to ordinary P2PKH type 0; type 3 to P2SH type 1.
+      if (decoded.type === 2 || decoded.type === 3) {
+        return `${CASHADDR_PREFIX}:${String(address).trim().toLowerCase().split(":").pop()}`;
+      }
+
+      if (decoded.type !== 0 && decoded.type !== 1) {
+        throw new Error("Only BCH P2PKH and P2SH addresses can be converted.");
+      }
+
+      const tokenType = decoded.type + 2;
+      const tokenVersion = (tokenType << 3) | decoded.sizeCode;
+      return encodeCashAddr(
+        CASHADDR_PREFIX,
+        [tokenVersion, ...decoded.hash]
+      );
+    }
+
     async function loadMinerAddresses(targetCount) {
       const target = Math.min(
         MINER_MAX_ADDRESSES,
@@ -2638,16 +2844,39 @@
 
         if (loadId !== minerLoadId) return;
 
-        const chosen = shuffle([...addressMap.values()]).slice(0, target);
-        output.value = chosen.map(address => `${address}, ${amount}`).join("\n");
-        copyButton.disabled = chosen.length === 0;
-        status.textContent = chosen.length
-          ? `${chosen.length} addresses selected · ${amount} BCH each`
-          : "No addresses were returned.";
+        const selected = shuffle([...addressMap.values()]).slice(0, target);
+        const convertToTokens = $("#cashTokensAware").checked;
+
+        // Convert the entire chosen batch before producing output. If any
+        // selected address is malformed, reject the batch rather than emit a
+        // mixed or incomplete payment list.
+        const paymentRows = selected.map(address => {
+          const outputAddress = convertToTokens
+            ? toCashTokensAwareAddress(address)
+            : address;
+
+          return `${outputAddress}, ${amount}`;
+        });
+
+        output.value = paymentRows.join("\n");
+        copyButton.disabled = paymentRows.length === 0;
+
+        if (!paymentRows.length) {
+          status.textContent = "No addresses were returned.";
+        } else if (convertToTokens) {
+          status.textContent =
+            `${paymentRows.length} CashTokens-aware addresses selected · ${amount} BCH each`;
+        } else {
+          status.textContent =
+            `${paymentRows.length} addresses selected · ${amount} BCH each`;
+        }
       } catch (error) {
         if (loadId === minerLoadId) {
-          console.error("Could not load operator addresses:", error);
-          status.textContent = "Could not load addresses. Please try again.";
+          console.error("Could not load or convert operator addresses:", error);
+          output.value = "";
+          copyButton.disabled = true;
+          status.textContent =
+            `Could not create payment list: ${error.message || "Please try again."}`;
         }
       } finally {
         if (loadId === minerLoadId) {
@@ -2660,14 +2889,24 @@
       button.addEventListener("click", () => loadMinerAddresses(button.dataset.count));
     });
 
-    $("#minerAmount").addEventListener("input", () => {
-      if (!$("#minerOutput").value) return;
-
+    function invalidateMinerList(message) {
       minerLoadId++;
       $("#minerOutput").value = "";
-      $("#minerStatus").textContent = "Amount changed. Choose a batch size again.";
       $("#minerCopy").disabled = true;
-      document.querySelectorAll(".miner-size").forEach(button => { button.disabled = false; });
+      $("#minerStatus").textContent = message;
+      document.querySelectorAll(".miner-size").forEach(button => {
+        button.disabled = false;
+      });
+    }
+
+    $("#minerAmount").addEventListener("input", () => {
+      if (!$("#minerOutput").value) return;
+      invalidateMinerList("Amount changed. Choose a batch size again.");
+    });
+
+    $("#cashTokensAware").addEventListener("change", () => {
+      if (!$("#minerOutput").value) return;
+      invalidateMinerList("Address format changed. Choose a batch size again.");
     });
 
     $("#minerCopy").addEventListener("click", async () => {
@@ -2690,9 +2929,12 @@
       minerLoadId++;
       $("#minerOutput").value = "";
       $("#minerAmount").value = "0.0001";
+      $("#cashTokensAware").checked = false;
       $("#minerStatus").textContent = "Choose a batch size to begin.";
       $("#minerCopy").disabled = true;
-      document.querySelectorAll(".miner-size").forEach(button => { button.disabled = false; });
+      document.querySelectorAll(".miner-size").forEach(button => {
+        button.disabled = false;
+      });
     });
 
     window.addEventListener("online", () => {
@@ -2709,10 +2951,7 @@
     });
 
     buildFilters();
-
-    // Shuffle once on initial render so the ecosystem order varies by page load.
     renderCards(shuffle(figures));
-
     updateCalculator();
     loadAddressCount();
     loadBchUsdRate();
