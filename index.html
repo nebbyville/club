@@ -1772,7 +1772,7 @@
   description:
     "Token stewardship for independent operators. Holders fund the infrastructure they believe in.",
   categories: ["CashTokens"],
-  activetoken: true
+  activetokenTag: true
 },
 {
   href: "https://nfts.bch.guru/purchase",
@@ -1782,7 +1782,7 @@
   description:
     "BCH Guru tokens are unique, limited-edition, computer-generated artwork.",
   categories: ["CashTokens"],
-  activetoken: true
+  activetokenTag: true
 },
 {
   href: "https://app.cauldron.quest/swap/d9ab24ed15a7846cc3d9e004aa5cb976860f13dac1ead05784ee4f4622af96ea",
@@ -1792,7 +1792,7 @@
   description:
     "FURU tokens are the official free-play tokens for the BCH Guru predictions platform.",
   categories: ["CashTokens"],
-  activetoken: true
+  activetokenTag: true
 },
 {
   href: "https://app.cauldron.quest/swap/7cb1787c32ad10ffc21bbf543c4514984e1f6593f7a0f9b9487af51a824fc37a",
@@ -1802,7 +1802,7 @@
   description:
     "Community token tied to Minty AI sponsorship revenue.",
   categories: ["CashTokens"],
-  activetoken: true
+  activetokenTag: true
 },
   { href: "https://trade.zano.org/dex/trading/773", src: "https://i.postimg.cc/NFvgWbx2/bitcoincash.png", caption: "BCHX", detail: "Confidential Asset", description: "BCHX is a Confidential Asset representing Wrapped Bitcoin Cash on the Zano blockchain.", categories: ["Wrapped BCH"] },
   { href: "https://cashmint.cash/collection/64d3417379b7a1d0da3a06f8df84debd2925ec793f2856e420b574ba6ea45a7c", src: "https://i.postimg.cc/wvw4TS6r/Chromatic-Taijitu.gif", caption: "ChromaticTaijitu", detail: "CashTokens", description: "Own this collectible, unlock whitelist access, typically on the 1st.", categories: ["CashTokens"] },
@@ -2161,12 +2161,12 @@
           tags.append(detailTag);
         }
 
-        if (item.activetokenTag === true) {
-          const activetokenTag = document.createElement("span");
-          activetokenTag.className = "tag active-token";
-          activetokenTag.textContent = "Active Token";
-          tags.append(activetokenTag);
-        }
+if (item.activetokenTag === true) {
+  const activeTokenTag = document.createElement("span");
+  activeTokenTag.className = "tag activetoken";
+  activeTokenTag.textContent = "Active Token";
+  tags.append(activeTokenTag);
+}
 
         main.append(titleRow, description, tags);
         card.append(logo, main);
