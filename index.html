@@ -721,7 +721,7 @@
       overflow-wrap: anywhere;
     }
 
-    .tag.apy {
+    .tag.hold-to-earn {
       background: var(--mint-soft);
       color: color-mix(in srgb,var(--mint) 75%,var(--ink));
     }
@@ -1576,6 +1576,7 @@
 
   <script>
     "use strict";
+
         const figures = [
   { href: "https://wallet.bitcoin.com", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com", detail: "Wallets", description: "Easy-to-use mobile wallet for BCH and other chains.", categories: ["Wallets"] },
   { href: "https://electroncash.org", src: "https://i.postimg.cc/GtChXFrN/electroncash.png", caption: "Electron Cash", detail: "Wallets", description: "BCH wallet with CashFusion privacy and CashTokens support.", categories: ["Wallets"] },
@@ -2160,11 +2161,11 @@
           tags.append(detailTag);
         }
 
-        if (item.apy != null && normalizeText(item.apy)) {
-          const apyTag = document.createElement("span");
-          apyTag.className = "tag apy";
-          apyTag.textContent = `APY ${normalizeText(item.apy)}`;
-          tags.append(apyTag);
+        if (item.holdToEarn === true) {
+          const holdToEarnTag = document.createElement("span");
+          holdToEarnTag.className = "tag hold-to-earn";
+          holdToEarnTag.textContent = "Hold to Earn";
+          tags.append(holdToEarnTag);
         }
 
         main.append(titleRow, description, tags);
@@ -2582,7 +2583,7 @@
      * CashAddr encoder/decoder.
      * CashTokens-aware P2PKH and P2SH addresses use type values 2 and 3,
      * while ordinary P2PKH and P2SH addresses use type values 0 and 1.
-     * Version size bits and the 20-byte hash are preserved.
+     * Version size bits and hash are preserved.
      */
     const CASHADDR_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
     const CASHADDR_PREFIX = "bitcoincash";
@@ -2593,7 +2594,6 @@
       0xae2eabe2a8n,
       0x1e4f43e470n
     ];
-    const CASHADDR_MASK_40 = 0xffffffffffn;
 
     function cashaddrPolymod(values) {
       let checksum = 1n;
@@ -2727,9 +2727,7 @@
 
       for (let i = 0; i < 8; i++) {
         const shift = BigInt(5 * (7 - i));
-        checksumSymbols.push(
-          Number((checksum >> shift) & 31n)
-        );
+        checksumSymbols.push(Number((checksum >> shift) & 31n));
       }
 
       const symbols = [...data, ...checksumSymbols];
@@ -2739,8 +2737,6 @@
     function toCashTokensAwareAddress(address) {
       const decoded = decodeCashAddr(address);
 
-      // CashTokens-aware address types are token versions of P2PKH/P2SH.
-      // Type 2 corresponds to ordinary P2PKH type 0; type 3 to P2SH type 1.
       if (decoded.type === 2 || decoded.type === 3) {
         return `${CASHADDR_PREFIX}:${String(address).trim().toLowerCase().split(":").pop()}`;
       }
@@ -2844,9 +2840,6 @@
         const selected = shuffle([...addressMap.values()]).slice(0, target);
         const convertToTokens = $("#cashTokensAware").checked;
 
-        // Convert the entire chosen batch before producing output. If any
-        // selected address is malformed, reject the batch rather than emit a
-        // mixed or incomplete payment list.
         const paymentRows = selected.map(address => {
           const outputAddress = convertToTokens
             ? toCashTokensAwareAddress(address)
