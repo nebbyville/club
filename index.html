@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8faff">
-  <meta name="description" content="Find wallets, services, tools, and projects in the Bitcoin Cash ecosystem.">
+  <meta name="description" content="Explore Bitcoin Cash wallets, services, apps, places to spend BCH, and community resources.">
   <title>Nebbyville — Your BCH starting point</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -701,9 +701,6 @@
       color: var(--muted);
       font-size: 9px;
       line-height: 1.45;
-      -webkit-box-orient: initial;
-      -webkit-line-clamp: unset;
-      line-clamp: unset;
     }
 
     .project-tags {
@@ -1370,7 +1367,7 @@
           <div>
             <p class="eyebrow">A friendly guide to Bitcoin Cash</p>
             <h1 id="heroTitle">Your next<br>move starts<br>with <span>BCH.</span></h1>
-            <p class="hero-description">Find a wallet, explore useful tools, discover projects, or support the people keeping the network running.</p>
+            <p class="hero-description">Discover BCH wallets, exchanges, DeFi, tools, merchants, games, builders, and community resources.</p>
             <div class="hero-links">
               <a class="hero-cta primary" href="#directory">Explore the ecosystem <span aria-hidden="true">↓</span></a>
               <button class="hero-cta" id="heroSupport" type="button">Support solo operators <span aria-hidden="true">↗</span></button>
@@ -1384,15 +1381,15 @@
             <span>YOUR BCH TOOLKIT</span>
           </div>
 
-          <a class="quick-action" href="#directory" data-quick-category="Wallets">
+          <a class="quick-action" href="#directory" data-quick-category="Wallets & Security">
             <span class="quick-icon" aria-hidden="true">◈</span>
             <span class="quick-text"><strong>Find a wallet</strong><small>Choose where to keep your BCH</small></span>
             <span class="quick-arrow" aria-hidden="true">↗</span>
           </a>
 
-          <a class="quick-action" href="#directory" data-quick-category="Exchanges">
+          <a class="quick-action" href="#directory" data-quick-category="Buy, Sell & Swap">
             <span class="quick-icon" aria-hidden="true">↔</span>
-            <span class="quick-text"><strong>Buy or exchange</strong><small>Explore exchanges and services</small></span>
+            <span class="quick-text"><strong>Buy or exchange</strong><small>Explore places to buy and trade BCH</small></span>
             <span class="quick-arrow" aria-hidden="true">↗</span>
           </a>
 
@@ -1415,7 +1412,7 @@
             <p class="section-kicker">Explore</p>
             <h2 id="directoryTitle">What are you looking for?</h2>
           </div>
-          <p>Search all projects, or choose a category. Everything in one place.</p>
+          <p>Browse wallets, markets, DeFi, merchants, games, development tools, and community resources.</p>
         </div>
 
         <div class="directory-box">
@@ -1425,7 +1422,7 @@
                 <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/>
                 <path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
               </svg>
-              <input id="search" type="search" placeholder="Search wallets, games, exchanges…" aria-label="Search projects">
+              <input id="search" type="search" placeholder="Search wallets, exchanges, merchants, tools…" aria-label="Search projects">
             </div>
             <span class="result-count" id="count" aria-live="polite"></span>
           </div>
@@ -1433,7 +1430,7 @@
           <nav class="filter-row" id="filters" aria-label="Filter by category"></nav>
 
           <div class="results-topline">
-            <h3>Projects and services</h3>
+            <h3>Places, projects, and services</h3>
             <span class="results-hint">Select a category or search by name</span>
           </div>
 
@@ -1577,362 +1574,364 @@
   <script>
     "use strict";
 
-        const figures = [
-  { href: "https://wallet.bitcoin.com", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com", detail: "Wallets", description: "Easy-to-use mobile wallet for BCH and other chains.", categories: ["Wallets"] },
-  { href: "https://electroncash.org", src: "https://i.postimg.cc/GtChXFrN/electroncash.png", caption: "Electron Cash", detail: "Wallets", description: "BCH wallet with CashFusion privacy and CashTokens support.", categories: ["Wallets"] },
-  { href: "https://rewards.paytaca.com/referral?code=RP-MKKRDW-267", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca", detail: "Wallets", description: "BCH wallet for mobile and browser, with CashTokens support.", categories: ["Wallets"] },
-  { href: "https://selene.cash", src: "https://i.postimg.cc/MHSK97qJ/selene.png", caption: "Selene", detail: "Wallets", description: "Lightweight BCH wallet with native CashTokens support.", categories: ["Wallets"] },
-  { href: "https://cashonize.com", src: "https://i.postimg.cc/Qt5dg4Gs/cashonize.png", caption: "Cashonize", detail: "Wallets", description: "Developer-friendly browser wallet for CashTokens.", categories: ["Wallets"] },
-  { href: "https://stackwallet.com", src: "https://i.postimg.cc/wMpTwXgp/stack.png", caption: "Stack Wallet", detail: "Wallets", description: "Open-source, privacy-focused wallet supporting BCH.", categories: ["Wallets"] },
-  { href: "https://cakewallet.com/", src: "https://i.postimg.cc/NMTj8Jqt/cakewallet.png", caption: "Cake Wallet", detail: "Wallets", description: "Privacy-focused multi-coin wallet with built-in swaps.", categories: ["Wallets"] },
-  { href: "https://stamps.cash/", src: "https://i.postimg.cc/mks2mYBG/stamps.png", caption: "Stamps.Cash", detail: "Wallets", description: "Create and gift reclaimable BCH paper wallets.", categories: ["Wallets"] },
-  { href: "https://cashaddress.org/", src: "https://i.postimg.cc/rmWwGnXk/cashaddress.png", caption: "CashAddress.org", detail: "Wallets", description: "Generate BCH paper wallets in your browser.", categories: ["Wallets"] },
-  { href: "https://paperwallet.bitcoin.com/cashwallet", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com Paper Wallet", detail: "Wallets", description: "Generate printable BCH wallets offline.", categories: ["Wallets"] },
-  { href: "https://paperwallet.paytaca.com/", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca Paper Wallet", detail: "Wallets", description: "Generate printable BCH wallets offline.", categories: ["Wallets"] },
-  { href: "https://flowee.org/products/pay/", src: "https://i.postimg.cc/yxHYLmBG/Flowee-Pay.png", caption: "Flowee Pay", detail: "Wallets", description: "Simple BCH wallet for everyday payments.", categories: ["Wallets"] },
-  { href: "https://www.optnlabs.com/wallet", src: "https://i.postimg.cc/Bb0QmTsk/optn.png", caption: "OPTN Wallet", detail: "Wallets", description: "Open-source BCH wallet with CashTokens support.", categories: ["Wallets"] },
-  { href: "https://moca.app/wallet", src: "https://i.postimg.cc/BZNqFvJJ/moca.png", caption: "Moca Wallet", detail: "Wallets", description: "Open-source wallet for BCH and other major chains.", categories: ["Wallets"] },
-  { href: "https://onekey.so/", src: "https://i.postimg.cc/yNPz82QV/onekey.jpg", caption: "OneKey Wallet", detail: "Wallets", description: "Open-source hardware and software wallet for BCH.", categories: ["Wallets"] },
-  { href: "https://tangem.com/en/", src: "https://i.postimg.cc/RC8xh7Rw/Tangem.png", caption: "Tangem Wallet", detail: "Wallets", description: "Battery-free NFC hardware wallet supporting BCH.", categories: ["Wallets"] },
-  { href: "https://www.safepal.com/", src: "https://i.postimg.cc/6QzDXnq5/safepal.png", caption: "Safepal Wallet", detail: "Wallets", description: "BCH wallet available on mobile and hardware.", categories: ["Wallets"] },
-  { href: "https://www.coolwallet.io/", src: "https://i.postimg.cc/Bv6GtMdB/coolwallet.jpg", caption: "Cool Wallet", detail: "Wallets", description: "EAL6+ secure card-style hardware wallet supporting BCH.", categories: ["Wallets"] },
-  { href: "https://secuxtech.com/", src: "https://i.postimg.cc/Y2gB44yX/secux.jpg", caption: "SecuX Wallet", detail: "Wallets", description: "Hardware wallets with BCH support and secure elements.", categories: ["Wallets"] },
-  { href: "https://seedcash.cash/", src: "https://i.postimg.cc/9Xysm6D3/seedcash.jpg", caption: "SeedCash", detail: "Wallets", description: "DIY air-gapped BCH wallet; currently in development.", categories: ["Wallets"] },
+const figures = [
+  { href: "https://wallet.bitcoin.com", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com", detail: "Wallets & Security", description: "Easy-to-use mobile wallet for BCH and other chains.", categories: ["Wallets & Security"] },
+  { href: "https://electroncash.org", src: "https://i.postimg.cc/GtChXFrN/electroncash.png", caption: "Electron Cash", detail: "Wallets & Security", description: "BCH wallet with CashFusion privacy and CashTokens support.", categories: ["Wallets & Security"] },
+  { href: "https://rewards.paytaca.com/referral?code=RP-MKKRDW-267", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca", detail: "Wallets & Security", description: "BCH wallet for mobile and browser, with CashTokens support.", categories: ["Wallets & Security"] },
+  { href: "https://selene.cash", src: "https://i.postimg.cc/MHSK97qJ/selene.png", caption: "Selene", detail: "Wallets & Security", description: "Lightweight BCH wallet with native CashTokens support.", categories: ["Wallets & Security"] },
+  { href: "https://cashonize.com", src: "https://i.postimg.cc/Qt5dg4Gs/cashonize.png", caption: "Cashonize", detail: "Wallets & Security", description: "Developer-friendly browser wallet for CashTokens.", categories: ["Wallets & Security"] },
+  { href: "https://stackwallet.com", src: "https://i.postimg.cc/wMpTwXgp/stack.png", caption: "Stack Wallet", detail: "Wallets & Security", description: "Open-source, privacy-focused wallet supporting BCH.", categories: ["Wallets & Security"] },
+  { href: "https://cakewallet.com/", src: "https://i.postimg.cc/NMTj8Jqt/cakewallet.png", caption: "Cake Wallet", detail: "Wallets & Security", description: "Privacy-focused multi-coin wallet with built-in swaps.", categories: ["Wallets & Security"] },
+  { href: "https://stamps.cash/", src: "https://i.postimg.cc/mks2mYBG/stamps.png", caption: "Stamps.Cash", detail: "Wallets & Security", description: "Create and gift reclaimable BCH paper wallets.", categories: ["Wallets & Security"] },
+  { href: "https://cashaddress.org/", src: "https://i.postimg.cc/rmWwGnXk/cashaddress.png", caption: "CashAddress.org", detail: "Wallets & Security", description: "Generate BCH paper wallets in your browser.", categories: ["Wallets & Security"] },
+  { href: "https://paperwallet.bitcoin.com/cashwallet", src: "https://i.postimg.cc/j5NS6g0r/bcom-logo.png", caption: "Bitcoin.com Paper Wallet", detail: "Wallets & Security", description: "Generate printable BCH wallets offline.", categories: ["Wallets & Security"] },
+  { href: "https://paperwallet.paytaca.com/", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca Paper Wallet", detail: "Wallets & Security", description: "Generate printable BCH wallets offline.", categories: ["Wallets & Security"] },
+  { href: "https://flowee.org/products/pay/", src: "https://i.postimg.cc/yxHYLmBG/Flowee-Pay.png", caption: "Flowee Pay", detail: "Wallets & Security", description: "Simple BCH wallet for everyday payments.", categories: ["Wallets & Security"] },
+  { href: "https://www.optnlabs.com/wallet", src: "https://i.postimg.cc/Bb0QmTsk/optn.png", caption: "OPTN Wallet", detail: "Wallets & Security", description: "Open-source BCH wallet with CashTokens support.", categories: ["Wallets & Security"] },
+  { href: "https://moca.app/wallet", src: "https://i.postimg.cc/BZNqFvJJ/moca.png", caption: "Moca Wallet", detail: "Wallets & Security", description: "Open-source wallet for BCH and other major chains.", categories: ["Wallets & Security"] },
+  { href: "https://onekey.so/", src: "https://i.postimg.cc/yNPz82QV/onekey.jpg", caption: "OneKey Wallet", detail: "Wallets & Security", description: "Open-source hardware and software wallet for BCH.", categories: ["Wallets & Security"] },
+  { href: "https://tangem.com/en/", src: "https://i.postimg.cc/RC8xh7Rw/Tangem.png", caption: "Tangem Wallet", detail: "Wallets & Security", description: "Battery-free NFC hardware wallet supporting BCH.", categories: ["Wallets & Security"] },
+  { href: "https://www.safepal.com/", src: "https://i.postimg.cc/6QzDXnq5/safepal.png", caption: "Safepal Wallet", detail: "Wallets & Security", description: "BCH wallet available on mobile and hardware.", categories: ["Wallets & Security"] },
+  { href: "https://www.coolwallet.io/", src: "https://i.postimg.cc/Bv6GtMdB/coolwallet.jpg", caption: "Cool Wallet", detail: "Wallets & Security", description: "EAL6+ secure card-style hardware wallet supporting BCH.", categories: ["Wallets & Security"] },
+  { href: "https://secuxtech.com/", src: "https://i.postimg.cc/Y2gB44yX/secux.jpg", caption: "SecuX Wallet", detail: "Wallets & Security", description: "Hardware wallets with BCH support and secure elements.", categories: ["Wallets & Security"] },
+  { href: "https://seedcash.cash/", src: "https://i.postimg.cc/9Xysm6D3/seedcash.jpg", caption: "SeedCash", detail: "Wallets & Security", description: "DIY air-gapped BCH wallet; currently in development.", categories: ["Wallets & Security"] },
 
-  { href: "https://defillama.com/", src: "https://i.postimg.cc/hvvyzTCc/defillama.png", caption: "DefiLlama", detail: "DeFi", description: "DefiLlama is the largest TVL aggregator for DeFi (Decentralized Finance).", categories: ["DeFi"] },
-  { href: "https://www.wizardswap.io/", src: "https://i.postimg.cc/Vk75Q0wL/wizardswap.jpg", caption: "Wizard Swap", detail: "DEX", description: "Fast and secure non-custodial cryptocurrency.", categories: ["DEX"] },
-  { href: "https://www.binance.com/en", src: "https://i.postimg.cc/mgr0vrHm/binance.jpg", caption: "Binance", detail: "Exchanges", description: "Major exchange with BCH trading.", categories: ["Exchanges"] },
-  { href: "https://coinbase.com", src: "https://i.postimg.cc/cHch1Ryy/coinbase.png", caption: "Coinbase", detail: "Exchanges", description: "US-regulated exchange with BCH and USD funding.", categories: ["Exchanges"] },
-  { href: "https://www.kraken.com/", src: "https://i.postimg.cc/sg9cykkS/kraken.jpg", caption: "Kraken", detail: "Exchanges", description: "Established exchange with BCH, USD, and EUR markets.", categories: ["Exchanges"] },
-  { href: "https://k33.com/", src: "https://i.postimg.cc/28Y2hCNB/k33.png", caption: "K33", detail: "Exchanges", description: "Bitcoin trading, research, and institutional services.", categories: ["Exchanges"] },
-  { href: "https://changelly.com/", src: "https://i.postimg.cc/KYC5z25T/changelly.jpg", caption: "Changelly", detail: "Exchanges", description: "Instant BCH swaps with 500+ cryptocurrencies.", categories: ["Exchanges"] },
-  { href: "https://sideshift.ai/a/", src: "https://i.postimg.cc/Jz5n0ccG/sideshift.png", caption: "SideShift.ai", detail: "Exchanges", description: "Account-free, no-KYC crypto swaps, including BCH.", categories: ["Exchanges"] },
-  { href: "https://okx.com", src: "https://i.postimg.cc/tChRvtcL/okx.jpg", caption: "OKX", detail: "Exchanges", description: "Major exchange offering BCH spot and futures trading.", categories: ["Exchanges"] },
-  { href: "https://max.maicoin.com/", src: "https://i.postimg.cc/YSY33Zbt/max.jpg", caption: "MAX", detail: "Exchanges", description: "Taiwan-regulated exchange with a TWD-to-BCH on-ramp.", categories: ["Exchanges"] },
-  { href: "https://exchange.xrex.io/", src: "https://i.postimg.cc/k4hBtXKs/xrex.jpg", caption: "XREX", detail: "Exchanges", description: "Taiwan-based exchange with BCH trading and fiat access.", categories: ["Exchanges"] },
-  { href: "https://bitcoinvn.io/", src: "https://i.postimg.cc/43cZs6Qq/bitcoinvn.jpg", caption: "BitcoinVN", detail: "Exchanges", description: "Vietnamese exchange supporting BCH and 100+ assets.", categories: ["Exchanges"] },
-  { href: "https://www.coins.ph/", src: "https://i.postimg.cc/VvMRp9nt/coinsph.jpg", caption: "Coins.ph", detail: "Exchanges", description: "Philippines-based crypto exchange with fiat access.", categories: ["Exchanges"] },
-  { href: "https://www.bitkub.com/", src: "https://i.postimg.cc/50Wjpw9M/bitkub.jpg", caption: "Bitkub", detail: "Exchanges", description: "Thai-regulated exchange with BCH and baht deposits.", categories: ["Exchanges"] },
-  { href: "https://anyhedge.com", src: "https://i.postimg.cc/rFZm76yG/anyhedge.jpg", caption: "AnyHedge", detail: "DeFi", description: "Hedge BCH price risk with on-chain contracts.", categories: ["DeFi"] },
-  { href: "https://cauldron.quest", src: "https://i.postimg.cc/L4JGsFGy/cauldron.png", caption: "Cauldron", detail: "DEX", description: "BCH decentralized exchange powered by CashTokens.", categories: ["DEX"] },
-  { href: "https://axeswap.net/", src: "https://i.postimg.cc/xdYWR8D0/axeswap.webp", caption: "AxeSwap", detail: "DEX", description: "Atomic swaps between BCH and Monero.", categories: ["DEX"] },
-  { href: "https://basicswapdex.com/", src: "https://i.postimg.cc/dVRfLF7h/basicswap.jpg", caption: "BasicSwap", detail: "DEX", description: "Cross-chain atomic swaps with no accounts or middlemen.", categories: ["DEX"] },
-  { href: "https://thorchain.org/", src: "https://i.postimg.cc/8C5x335R/thorchain.png", caption: "THORChain", detail: "DEX", description: "Swap native BCH for other assets without wrapped tokens.", categories: ["DEX"] },
-  { href: "https://bch.intentsprotocol.xyz/", src: "https://i.postimg.cc/tCqk2674/bchintents.jpg", caption: "BCH Intents Protocol", detail: "DeFi", description: "Permissionless BCH intents and atomic execution.", categories: ["DeFi"] },
-  { href: "https://testnet.polyester.com/", src: "https://i.postimg.cc/BQbDjBXx/polyester.png", caption: "Polyester", detail: "DEX", description: "Cross-chain order-book DEX; currently in testnet.", categories: ["DEX"] },
-  { href: "https://www.moria.money/", src: "https://i.postimg.cc/LXvYXJRn/moria.jpg", caption: "Moria Protocol", detail: "DeFi", description: "Mint the BCH-backed MUSD stablecoin.", categories: ["DeFi"] },
-  { href: "https://www.paryonusd.com/", src: "https://i.postimg.cc/j2mjwN1q/paryon.jpg", caption: "ParyonUSD", detail: "DeFi", description: "Mint the BCH-backed PUSD stablecoin.", categories: ["DeFi"] },
-  { href: "https://github.com/paytaca/stablehedge-paper", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "StableHedge", detail: "DeFi", description: "Proposal for an AnyHedge-backed, USD-pegged token.", categories: ["DeFi"] },
-  { href: "https://futurebitcoin.cash/", src: "https://i.postimg.cc/xjJNYT76/FBCH.jpg", caption: "Future Bitcoin Cash (FBCH)", detail: "DeFi", description: "Swap BCH for tokens redeemable at a set block height.", categories: ["DeFi"] },
-  { href: "https://badgers.cash/", src: "https://i.postimg.cc/PJYqDNnq/badgers.jpg", caption: "Badgers.cash", detail: "DeFi", description: "Lock BCH to earn CashTokens and NFT receipts.", categories: ["DeFi"] },
+  { href: "https://defillama.com/", src: "https://i.postimg.cc/hvvyzTCc/defillama.png", caption: "DefiLlama", detail: "Explore & Track", description: "DefiLlama is the largest TVL aggregator for DeFi (Decentralized Finance).", categories: ["Explore & Track"] },
+  { href: "https://www.wizardswap.io/", src: "https://i.postimg.cc/Vk75Q0wL/wizardswap.jpg", caption: "Wizard Swap", detail: "Buy, Sell & Swap", description: "Fast and secure non-custodial cryptocurrency.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://www.binance.com/en", src: "https://i.postimg.cc/mgr0vrHm/binance.jpg", caption: "Binance", detail: "Buy, Sell & Swap", description: "Major exchange with BCH trading.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://coinbase.com", src: "https://i.postimg.cc/cHch1Ryy/coinbase.png", caption: "Coinbase", detail: "Buy, Sell & Swap", description: "US-regulated exchange with BCH and USD funding.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://www.kraken.com/", src: "https://i.postimg.cc/sg9cykkS/kraken.jpg", caption: "Kraken", detail: "Buy, Sell & Swap", description: "Established exchange with BCH, USD, and EUR markets.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://k33.com/", src: "https://i.postimg.cc/28Y2hCNB/k33.png", caption: "K33", detail: "Buy, Sell & Swap", description: "Bitcoin trading, research, and institutional services.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://changelly.com/", src: "https://i.postimg.cc/KYC5z25T/changelly.jpg", caption: "Changelly", detail: "Buy, Sell & Swap", description: "Instant BCH swaps with 500+ cryptocurrencies.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://sideshift.ai/a/", src: "https://i.postimg.cc/Jz5n0ccG/sideshift.png", caption: "SideShift.ai", detail: "Buy, Sell & Swap", description: "Account-free, no-KYC crypto swaps, including BCH.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://okx.com", src: "https://i.postimg.cc/tChRvtcL/okx.jpg", caption: "OKX", detail: "Buy, Sell & Swap", description: "Major exchange offering BCH spot and futures trading.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://max.maicoin.com/", src: "https://i.postimg.cc/YSY33Zbt/max.jpg", caption: "MAX", detail: "Buy, Sell & Swap", description: "Taiwan-regulated exchange with a TWD-to-BCH on-ramp.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://exchange.xrex.io/", src: "https://i.postimg.cc/k4hBtXKs/xrex.jpg", caption: "XREX", detail: "Buy, Sell & Swap", description: "Taiwan-based exchange with BCH trading and fiat access.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://bitcoinvn.io/", src: "https://i.postimg.cc/43cZs6Qq/bitcoinvn.jpg", caption: "BitcoinVN", detail: "Buy, Sell & Swap", description: "Vietnamese exchange supporting BCH and 100+ assets.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://www.coins.ph/", src: "https://i.postimg.cc/VvMRp9nt/coinsph.jpg", caption: "Coins.ph", detail: "Buy, Sell & Swap", description: "Philippines-based crypto exchange with fiat access.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://www.bitkub.com/", src: "https://i.postimg.cc/50Wjpw9M/bitkub.jpg", caption: "Bitkub", detail: "Buy, Sell & Swap", description: "Thai-regulated exchange with BCH and baht deposits.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://anyhedge.com", src: "https://i.postimg.cc/rFZm76yG/anyhedge.jpg", caption: "AnyHedge", detail: "DeFi & CashTokens", description: "Hedge BCH price risk with on-chain contracts.", categories: ["DeFi & CashTokens"] },
+  { href: "https://cauldron.quest", src: "https://i.postimg.cc/L4JGsFGy/cauldron.png", caption: "Cauldron", detail: "DeFi & CashTokens", description: "BCH decentralized exchange powered by CashTokens.", categories: ["DeFi & CashTokens"] },
+  { href: "https://axeswap.net/", src: "https://i.postimg.cc/xdYWR8D0/axeswap.webp", caption: "AxeSwap", detail: "Buy, Sell & Swap", description: "Atomic swaps between BCH and Monero.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://basicswapdex.com/", src: "https://i.postimg.cc/dVRfLF7h/basicswap.jpg", caption: "BasicSwap", detail: "Buy, Sell & Swap", description: "Cross-chain atomic swaps with no accounts or middlemen.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://thorchain.org/", src: "https://i.postimg.cc/8C5x335R/thorchain.png", caption: "THORChain", detail: "Buy, Sell & Swap", description: "Swap native BCH for other assets without wrapped tokens.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://bch.intentsprotocol.xyz/", src: "https://i.postimg.cc/tCqk2674/bchintents.jpg", caption: "BCH Intents Protocol", detail: "DeFi & CashTokens", description: "Permissionless BCH intents and atomic execution.", categories: ["DeFi & CashTokens"] },
+  { href: "https://testnet.polyester.com/", src: "https://i.postimg.cc/BQbDjBXx/polyester.png", caption: "Polyester", detail: "Buy, Sell & Swap", description: "Cross-chain order-book DEX; currently in testnet.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://www.moria.money/", src: "https://i.postimg.cc/LXvYXJRn/moria.jpg", caption: "Moria Protocol", detail: "DeFi & CashTokens", description: "Mint the BCH-backed MUSD stablecoin.", categories: ["DeFi & CashTokens"] },
+  { href: "https://www.paryonusd.com/", src: "https://i.postimg.cc/j2mjwN1q/paryon.jpg", caption: "ParyonUSD", detail: "DeFi & CashTokens", description: "Mint the BCH-backed PUSD stablecoin.", categories: ["DeFi & CashTokens"] },
+  { href: "https://github.com/paytaca/stablehedge-paper", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "StableHedge", detail: "DeFi & CashTokens", description: "Proposal for an AnyHedge-backed, USD-pegged token.", categories: ["DeFi & CashTokens"] },
+  { href: "https://futurebitcoin.cash/", src: "https://i.postimg.cc/xjJNYT76/FBCH.jpg", caption: "Future Bitcoin Cash (FBCH)", detail: "DeFi & CashTokens", description: "Swap BCH for tokens redeemable at a set block height.", categories: ["DeFi & CashTokens"] },
+  { href: "https://badgers.cash/", src: "https://i.postimg.cc/PJYqDNnq/badgers.jpg", caption: "Badgers.cash", detail: "DeFi & CashTokens", description: "Lock BCH to earn CashTokens and NFT receipts.", categories: ["DeFi & CashTokens"] },
 
-  { href: "https://www.redbubble.com/i/mug/Jungle-Guru-by-dwnlives/169503332/7yqg", src: "https://i.postimg.cc/XNTSqptv/gurumugjungle.png", caption: "Jungle Guru Mug", detail: "Community", description: "BCH Guru Fan Merch.", categories: ["Community"] },
-  { href: "https://www.redbubble.com/i/mug/Party-Guru-by-dwnlives/169504252/7yqg", src: "https://i.postimg.cc/66DJqyF9/gurumugparty.png", caption: "Party Guru Mug", detail: "Community", description: "BCH Guru Fan Merch.", categories: ["Community"] },
-  { href: "https://xo.cash/", src: "https://www.google.com/s2/favicons?domain=xo.cash&sz=128", caption: "XO Wallet", detail: "Wallets", description: "Next-generation BCH wallet in development.", categories: ["Wallets"] },
-  { href: "https://opalwallet.cash/", src: "https://www.google.com/s2/favicons?domain=opalwallet.cash&sz=128", caption: "Opal Wallet", detail: "Wallets", description: "Open-source, non-custodial BCH wallet in development.", categories: ["Wallets"] },
-  { href: "https://www.flowguard.cash/", src: "https://www.google.com/s2/favicons?domain=flowguard.cash&sz=128", caption: "FlowGuard", detail: "DeFi", description: "BCH tools for treasuries, payments, vesting, and governance.", categories: ["DeFi"] },
-  { href: "https://lendr.cash/", src: "https://www.google.com/s2/favicons?domain=lendr.cash&sz=128", caption: "Lendr.cash", detail: "DeFi", description: "On-chain BCH lending protocol in development.", categories: ["DeFi"] },
-  { href: "https://app.bch.guru/#/events", src: "https://i.postimg.cc/bNQsz9J4/gurulogo.png", caption: "BCH Guru Events", detail: "Gaming", description: "On-chain event prediction market in development.", categories: ["Gaming"] },
-  { href: "https://clownmundo.com/", src: "https://www.google.com/s2/favicons?domain=clownmundo.com&sz=128", caption: "ClownMundo", detail: "Gaming", description: "Create and bet on BCH prediction markets without an account.", categories: ["Gaming"] },
-  { href: "https://flipstarter.cash/", src: "https://www.google.com/s2/favicons?domain=flipstarter.cash&sz=128", caption: "Flipstarter", detail: "Community", description: "Decentralized fundraising for BCH projects.", categories: ["Community"] },
-  { href: "https://fundme.cash/", src: "https://www.google.com/s2/favicons?domain=fundme.cash&sz=128", caption: "FundMe.cash", detail: "Community", description: "Crowdfund BCH projects and creators.", categories: ["Community"] },
-  { href: "https://poweredby.cash/en/", src: "https://www.google.com/s2/favicons?domain=poweredby.cash&sz=128", caption: "PoweredBy.cash", detail: "Community", description: "Recurring support platform for creators, in development.", categories: ["Community"] },
-  { href: "https://www.codetoinspire.org/donate-crypto", src: "https://www.google.com/s2/favicons?domain=codetoinspire.org&sz=128", caption: "Code to Inspire", detail: "Community", description: "Afghan women's coding nonprofit accepting BCH donations.", categories: ["Community"] },
-  { href: "https://thegivingblock.com/donate/", src: "https://www.google.com/s2/favicons?domain=thegivingblock.com&sz=128", caption: "The Giving Block", detail: "Community", description: "Donate crypto to hundreds of nonprofits.", categories: ["Community"] },
-  { href: "https://folding.cash", src: "https://www.google.com/s2/favicons?domain=folding.cash&sz=128", caption: "Folding.cash", detail: "Community", description: "Support scientific computing with BCH donations.", categories: ["Community"] },
-  { href: "https://satoshidice.com/", src: "https://www.google.com/s2/favicons?domain=satoshidice.com&sz=128", caption: "SatoshiDice", detail: "Gaming", description: "Classic on-chain BCH dice and casino games.", categories: ["Gaming"] },
-  { href: "https://bch.games/play/bchtothemoon", src: "https://www.google.com/s2/favicons?domain=bch.games&sz=128", caption: "BCH.games", detail: "Gaming", description: "Play instant games using BCH.", categories: ["Gaming"] },
-  { href: "https://lowrake.poker/?ref=xjukgz67", src: "https://www.google.com/s2/favicons?domain=lowrake.poker&sz=128", caption: "LowRake Poker", detail: "Gaming", description: "BCH poker with low rake and provably fair shuffles.", categories: ["Gaming"] },
-  { href: "https://blockchain.poker/?a=1KBCH", src: "https://www.google.com/s2/favicons?domain=blockchain.poker&sz=128", caption: "Blockchain Poker", detail: "Gaming", description: "BCH poker with a free faucet and provably fair games.", categories: ["Gaming"] },
-  { href: "https://basepoker.com/r/GMR346", src: "https://www.google.com/s2/favicons?domain=basepoker.com&sz=128", caption: "Basepoker", detail: "Gaming", description: "Online poker and table games with BCH.", categories: ["Gaming"] },
-  { href: "https://bitcoincashgloballotto.com/?ref=39ba74d590161b3579c96876b94b9071", src: "https://www.google.com/s2/favicons?domain=bitcoincashgloballotto.com&sz=128", caption: "BitcoinCash GlobalLotto", detail: "Gaming", description: "BCH lottery with transparent on-chain draws.", categories: ["Gaming"] },
-  { href: "https://stg.globalluckycash.com/", src: "https://www.google.com/s2/favicons?domain=globalluckycash.com&sz=128", caption: "Global Lucky Cash", detail: "Gaming", description: "Decentralized BCH lottery in development.", categories: ["Gaming"] },
+  { href: "https://www.redbubble.com/i/mug/Jungle-Guru-by-dwnlives/169503332/7yqg", src: "https://i.postimg.cc/XNTSqptv/gurumugjungle.png", caption: "Jungle Guru Mug", detail: "Spend & Accept BCH", description: "BCH Guru Fan Merch.", categories: ["Spend & Accept BCH"] },
+  { href: "https://www.redbubble.com/i/mug/Party-Guru-by-dwnlives/169504252/7yqg", src: "https://i.postimg.cc/66DJqyF9/gurumugparty.png", caption: "Party Guru Mug", detail: "Spend & Accept BCH", description: "BCH Guru Fan Merch.", categories: ["Spend & Accept BCH"] },
+  { href: "https://xo.cash/", src: "https://www.google.com/s2/favicons?domain=xo.cash&sz=128", caption: "XO Wallet", detail: "Wallets & Security", description: "Next-generation BCH wallet in development.", categories: ["Wallets & Security"] },
+  { href: "https://opalwallet.cash/", src: "https://www.google.com/s2/favicons?domain=opalwallet.cash&sz=128", caption: "Opal Wallet", detail: "Wallets & Security", description: "Open-source, non-custodial BCH wallet in development.", categories: ["Wallets & Security"] },
+  { href: "https://www.flowguard.cash/", src: "https://www.google.com/s2/favicons?domain=flowguard.cash&sz=128", caption: "FlowGuard", detail: "DeFi & CashTokens", description: "BCH tools for treasuries, payments, vesting, and governance.", categories: ["DeFi & CashTokens"] },
+  { href: "https://lendr.cash/", src: "https://www.google.com/s2/favicons?domain=lendr.cash&sz=128", caption: "Lendr.cash", detail: "DeFi & CashTokens", description: "On-chain BCH lending protocol in development.", categories: ["DeFi & CashTokens"] },
+  { href: "https://app.bch.guru/#/events", src: "https://i.postimg.cc/bNQsz9J4/gurulogo.png", caption: "BCH Guru Events", detail: "Games & Gambling", description: "On-chain event prediction market in development.", categories: ["Games & Gambling"] },
+  { href: "https://clownmundo.com/", src: "https://www.google.com/s2/favicons?domain=clownmundo.com&sz=128", caption: "ClownMundo", detail: "Games & Gambling", description: "Create and bet on BCH prediction markets without an account.", categories: ["Games & Gambling"] },
+  { href: "https://flipstarter.cash/", src: "https://www.google.com/s2/favicons?domain=flipstarter.cash&sz=128", caption: "Flipstarter", detail: "Learn & Connect", description: "Decentralized fundraising for BCH projects.", categories: ["Learn & Connect"] },
+  { href: "https://fundme.cash/", src: "https://www.google.com/s2/favicons?domain=fundme.cash&sz=128", caption: "FundMe.cash", detail: "Learn & Connect", description: "Crowdfund BCH projects and creators.", categories: ["Learn & Connect"] },
+  { href: "https://poweredby.cash/en/", src: "https://www.google.com/s2/favicons?domain=poweredby.cash&sz=128", caption: "PoweredBy.cash", detail: "Learn & Connect", description: "Recurring support platform for creators, in development.", categories: ["Learn & Connect"] },
+  { href: "https://www.codetoinspire.org/donate-crypto", src: "https://www.google.com/s2/favicons?domain=codetoinspire.org&sz=128", caption: "Code to Inspire", detail: "Spend & Accept BCH", description: "Afghan women's coding nonprofit accepting BCH donations.", categories: ["Spend & Accept BCH"] },
+  { href: "https://thegivingblock.com/donate/", src: "https://www.google.com/s2/favicons?domain=thegivingblock.com&sz=128", caption: "The Giving Block", detail: "Spend & Accept BCH", description: "Donate crypto to hundreds of nonprofits.", categories: ["Spend & Accept BCH"] },
+  { href: "https://folding.cash", src: "https://www.google.com/s2/favicons?domain=folding.cash&sz=128", caption: "Folding.cash", detail: "Learn & Connect", description: "Support scientific computing with BCH donations.", categories: ["Learn & Connect"] },
+  { href: "https://satoshidice.com/", src: "https://www.google.com/s2/favicons?domain=satoshidice.com&sz=128", caption: "SatoshiDice", detail: "Games & Gambling", description: "Classic on-chain BCH dice and casino games.", categories: ["Games & Gambling"] },
+  { href: "https://bch.games/play/bchtothemoon", src: "https://www.google.com/s2/favicons?domain=bch.games&sz=128", caption: "BCH.games", detail: "Games & Gambling", description: "Play instant games using BCH.", categories: ["Games & Gambling"] },
+  { href: "https://lowrake.poker/?ref=xjukgz67", src: "https://www.google.com/s2/favicons?domain=lowrake.poker&sz=128", caption: "LowRake Poker", detail: "Games & Gambling", description: "BCH poker with low rake and provably fair shuffles.", categories: ["Games & Gambling"] },
+  { href: "https://blockchain.poker/?a=1KBCH", src: "https://www.google.com/s2/favicons?domain=blockchain.poker&sz=128", caption: "Blockchain Poker", detail: "Games & Gambling", description: "BCH poker with a free faucet and provably fair games.", categories: ["Games & Gambling"] },
+  { href: "https://basepoker.com/r/GMR346", src: "https://www.google.com/s2/favicons?domain=basepoker.com&sz=128", caption: "Basepoker", detail: "Games & Gambling", description: "Online poker and table games with BCH.", categories: ["Games & Gambling"] },
+  { href: "https://bitcoincashgloballotto.com/?ref=39ba74d590161b3579c96876b94b9071", src: "https://www.google.com/s2/favicons?domain=bitcoincashgloballotto.com&sz=128", caption: "BitcoinCash GlobalLotto", detail: "Games & Gambling", description: "BCH lottery with transparent on-chain draws.", categories: ["Games & Gambling"] },
+  { href: "https://stg.globalluckycash.com/", src: "https://www.google.com/s2/favicons?domain=globalluckycash.com&sz=128", caption: "Global Lucky Cash", detail: "Games & Gambling", description: "Decentralized BCH lottery in development.", categories: ["Games & Gambling"] },
 
-  { href: "https://bitcart.ai/", src: "https://www.google.com/s2/favicons?domain=bitcart.ai&sz=128", caption: "Bitcart", detail: "Merchants", description: "Self-hosted crypto payments sent directly to your wallet.", categories: ["Merchants"] },
-  { href: "https://bitpay.com", src: "https://www.google.com/s2/favicons?domain=bitpay.com&sz=128", caption: "BitPay", detail: "Merchants", description: "Crypto payment processing with BCH support.", categories: ["Merchants"] },
-  { href: "https://paymenthub.paytaca.com/", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca Payment Hub", detail: "Merchants", description: "Create invoices and receive BCH non-custodially.", categories: ["Merchants"] },
-  { href: "https://prompt.cash", src: "https://www.google.com/s2/favicons?domain=prompt.cash&sz=128", caption: "Prompt.cash", detail: "Merchants", description: "Create one-time or recurring BCH payment links.", categories: ["Merchants"] },
-  { href: "https://truenode.xyz/", src: "https://www.google.com/s2/favicons?domain=truenode.xyz&sz=128", caption: "True Node", detail: "Merchants", description: "Taiwan-based hardware wallet retailer accepting BCH.", categories: ["Merchants"] },
-  { href: "https://btc-wine.com/", src: "https://www.google.com/s2/favicons?domain=btc-wine.com&sz=128", caption: "BTC Wine", detail: "Merchants", description: "Shop French wines with BCH and other cryptocurrencies.", categories: ["Merchants"] },
-  { href: "https://all-in-ape.com/", src: "https://www.google.com/s2/favicons?domain=all-in-ape.com&sz=128", caption: "All IN APE", detail: "Merchants", description: "Taiwan crypto hardware store accepting BCH.", categories: ["Merchants"] },
-  { href: "https://www.newegg.com/", src: "https://www.google.com/s2/favicons?domain=newegg.com&sz=128", caption: "Newegg", detail: "Merchants", description: "Shop electronics and computer hardware with BCH.", categories: ["Merchants"] },
-  { href: "https://gc-yukizaki.com/en", src: "https://www.google.com/s2/favicons?domain=gc-yukizaki.com&sz=128", caption: "Yukizaki", detail: "Merchants", description: "Japanese luxury watches and jewelry; BCH accepted.", categories: ["Merchants"] },
-  { href: "https://commercialkitchenstop.com/", src: "https://www.google.com/s2/favicons?domain=commercialkitchenstop.com&sz=128", caption: "Commercial Kitchen Stop", detail: "Merchants", description: "Kitchen equipment and design services accepting BCH.", categories: ["Merchants"] },
-  { href: "https://www.keys4coins.com/", src: "https://www.google.com/s2/favicons?domain=keys4coins.com&sz=128", caption: "Keys4Coins", detail: "Merchants", description: "Buy game keys and gift cards with BCH.", categories: ["Merchants"] },
-  { href: "https://stealths.net/", src: "https://i.postimg.cc/L8xnMqph/stealths.png", caption: "Stealths.net", detail: "Merchants", description: "Buy prepaid cards and gift cards with BCH.", categories: ["Merchants"] },
-  { href: "https://www.coinsbee.com/", src: "https://www.google.com/s2/favicons?domain=coinsbee.com&sz=128", caption: "CoinsBee", detail: "Merchants", description: "Buy gift cards and mobile top-ups with BCH.", categories: ["Merchants"] },
-  { href: "https://cryptocornershop.com/", src: "https://www.google.com/s2/favicons?domain=cryptocornershop.com&sz=128", caption: "Crypto Corner Shop", detail: "Merchants", description: "Shop physical and digital goods with BCH and other crypto.", categories: ["Merchants"] },
-  { href: "https://mobazha.org/", src: "https://www.google.com/s2/favicons?domain=mobazha.org&sz=128", caption: "Mobazha", detail: "Merchants", description: "Open-source P2P marketplace with BCH payments.", categories: ["Merchants"] },
-  { href: "https://bchbazaar.com/", src: "https://www.google.com/s2/favicons?domain=bchbazaar.com&sz=128", caption: "BCHBazaar", detail: "Merchants", description: "P2P classifieds with CashScript escrow.", categories: ["Merchants"] },
-  { href: "https://www.bitgree.com/", src: "https://www.google.com/s2/favicons?domain=bitgree.com&sz=128", caption: "Bitgree", detail: "Merchants", description: "Buy products from major retailers using BCH.", categories: ["Merchants"] },
-  { href: "https://www.travala.com/", src: "https://www.google.com/s2/favicons?domain=travala.com&sz=128", caption: "Travala", detail: "Merchants", description: "Book hotels, flights, and tours with BCH.", categories: ["Merchants"] },
-  { href: "https://workhippo.app/", src: "https://www.google.com/s2/favicons?domain=workhippo.app&sz=128", caption: "WorkHippo", detail: "Merchants", description: "Freelance marketplace with milestone-based BCH stablecoin payments.", categories: ["Merchants"] },
-  { href: "https://www.dance.cash/", src: "https://www.google.com/s2/favicons?domain=dance.cash&sz=128", caption: "Dance.cash", detail: "Merchants", description: "Book dance events and accept BCH or fiat.", categories: ["Merchants"] },
-  { href: "https://tipb.ch/", src: "https://www.google.com/s2/favicons?domain=tipb.ch&sz=128", caption: "tipb.ch", detail: "Merchants", description: "Turn BCH addresses into short, shareable links.", categories: ["Merchants"] },
-  { href: "https://map.paytaca.com", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca Map", detail: "Merchants", description: "Find merchants that accept BCH worldwide.", categories: ["Merchants"] },
-  { href: "https://map.bitcoin.com/", src: "https://www.google.com/s2/favicons?domain=bitcoin.com&sz=128", caption: "Bitcoin.com Maps", detail: "Merchants", description: "Find nearby businesses accepting crypto.", categories: ["Merchants"] },
-  { href: "https://mapa.bcharg.com/", src: "https://www.google.com/s2/favicons?domain=bcharg.com&sz=128", caption: "Mapa BCH Argentina", detail: "Merchants", description: "Map of BCH-accepting businesses across Argentina.", categories: ["Merchants"] },
-  { href: "https://1kbch.com/map", src: "https://www.google.com/s2/favicons?domain=1kbch.com&sz=128", caption: "1KBCH Map", detail: "Merchants", description: "Discover and review BCH merchants worldwide.", categories: ["Merchants"] },
-  { href: "https://www.coinhero.hk/", src: "https://www.google.com/s2/favicons?domain=coinhero.hk&sz=128", caption: "CoinHero ATM", detail: "Merchants", description: "Hong Kong crypto ATM supporting BCH purchases.", categories: ["Merchants"] },
-  { href: "https://fastbtcatm.ca/", src: "https://www.google.com/s2/favicons?domain=fastbtcatm.ca&sz=128", caption: "FastBTC ATM", detail: "Merchants", description: "Buy BCH and other crypto at Canadian ATMs.", categories: ["Merchants"] },
-  { href: "https://bitcoinvn.io/otc/", src: "https://www.google.com/s2/favicons?domain=bitcoinvn.io&sz=128", caption: "BitcoinVN OTC", detail: "Merchants", description: "Vietnamese OTC desk with BCH available on request.", categories: ["Merchants"] },
-  { href: "https://www.funshell.io/", src: "https://www.google.com/s2/favicons?domain=funshell.io&sz=128", caption: "Funshell 方貝", detail: "Merchants", description: "Hong Kong crypto OTC shop accepting BCH.", categories: ["Merchants"] },
-  { href: "https://www.paytaca.com/applications/pos", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca POS", detail: "Merchants", description: "BCH point-of-sale app for small merchants.", categories: ["Merchants"] },
-  { href: "https://pos.paytaca.com/", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca POS (Web)", detail: "Merchants", description: "Accept BCH in your browser with no app install.", categories: ["Merchants"] },
-  { href: "https://moca.app/moca-pos", src: "https://www.google.com/s2/favicons?domain=moca.app&sz=128", caption: "Moca POS", detail: "Merchants", description: "Open-source point-of-sale system supporting BCH.", categories: ["Merchants"] },
-  { href: "https://www.bitcoin.com/bitcoin-cash-register/", src: "https://www.google.com/s2/favicons?domain=bitcoin.com&sz=128", caption: "Bitcoin Cash Register", detail: "Merchants", description: "Add BCH payments to your website.", categories: ["Merchants"] },
-  { href: "https://bchpay.cash/", src: "https://www.google.com/s2/favicons?domain=bchpay.cash&sz=128", caption: "BCHPay.cash", detail: "Merchants", description: "Accept BCH in-store or online.", categories: ["Merchants"] },
+  { href: "https://bitcart.ai/", src: "https://www.google.com/s2/favicons?domain=bitcart.ai&sz=128", caption: "Bitcart", detail: "Spend & Accept BCH", description: "Self-hosted crypto payments sent directly to your wallet.", categories: ["Spend & Accept BCH"] },
+  { href: "https://bitpay.com", src: "https://www.google.com/s2/favicons?domain=bitpay.com&sz=128", caption: "BitPay", detail: "Spend & Accept BCH", description: "Crypto payment processing with BCH support.", categories: ["Spend & Accept BCH"] },
+  { href: "https://paymenthub.paytaca.com/", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca Payment Hub", detail: "Spend & Accept BCH", description: "Create invoices and receive BCH non-custodially.", categories: ["Spend & Accept BCH"] },
+  { href: "https://prompt.cash", src: "https://www.google.com/s2/favicons?domain=prompt.cash&sz=128", caption: "Prompt.cash", detail: "Spend & Accept BCH", description: "Create one-time or recurring BCH payment links.", categories: ["Spend & Accept BCH"] },
+  { href: "https://truenode.xyz/", src: "https://www.google.com/s2/favicons?domain=truenode.xyz&sz=128", caption: "True Node", detail: "Spend & Accept BCH", description: "Taiwan-based hardware wallet retailer accepting BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://btc-wine.com/", src: "https://www.google.com/s2/favicons?domain=btc-wine.com&sz=128", caption: "BTC Wine", detail: "Spend & Accept BCH", description: "Shop French wines with BCH and other cryptocurrencies.", categories: ["Spend & Accept BCH"] },
+  { href: "https://all-in-ape.com/", src: "https://www.google.com/s2/favicons?domain=all-in-ape.com&sz=128", caption: "All IN APE", detail: "Spend & Accept BCH", description: "Taiwan crypto hardware store accepting BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://www.newegg.com/", src: "https://www.google.com/s2/favicons?domain=newegg.com&sz=128", caption: "Newegg", detail: "Spend & Accept BCH", description: "Shop electronics and computer hardware with BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://gc-yukizaki.com/en", src: "https://www.google.com/s2/favicons?domain=gc-yukizaki.com&sz=128", caption: "Yukizaki", detail: "Spend & Accept BCH", description: "Japanese luxury watches and jewelry; BCH accepted.", categories: ["Spend & Accept BCH"] },
+  { href: "https://commercialkitchenstop.com/", src: "https://www.google.com/s2/favicons?domain=commercialkitchenstop.com&sz=128", caption: "Commercial Kitchen Stop", detail: "Spend & Accept BCH", description: "Kitchen equipment and design services accepting BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://www.keys4coins.com/", src: "https://www.google.com/s2/favicons?domain=keys4coins.com&sz=128", caption: "Keys4Coins", detail: "Spend & Accept BCH", description: "Buy game keys and gift cards with BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://stealths.net/", src: "https://i.postimg.cc/L8xnMqph/stealths.png", caption: "Stealths.net", detail: "Spend & Accept BCH", description: "Buy prepaid cards and gift cards with BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://www.coinsbee.com/", src: "https://www.google.com/s2/favicons?domain=coinsbee.com&sz=128", caption: "CoinsBee", detail: "Spend & Accept BCH", description: "Buy gift cards and mobile top-ups with BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://cryptocornershop.com/", src: "https://www.google.com/s2/favicons?domain=cryptocornershop.com&sz=128", caption: "Crypto Corner Shop", detail: "Spend & Accept BCH", description: "Shop physical and digital goods with BCH and other crypto.", categories: ["Spend & Accept BCH"] },
+  { href: "https://mobazha.org/", src: "https://www.google.com/s2/favicons?domain=mobazha.org&sz=128", caption: "Mobazha", detail: "Spend & Accept BCH", description: "Open-source P2P marketplace with BCH payments.", categories: ["Spend & Accept BCH"] },
+  { href: "https://bchbazaar.com/", src: "https://www.google.com/s2/favicons?domain=bchbazaar.com&sz=128", caption: "BCHBazaar", detail: "Spend & Accept BCH", description: "P2P classifieds with CashScript escrow.", categories: ["Spend & Accept BCH"] },
+  { href: "https://www.bitgree.com/", src: "https://www.google.com/s2/favicons?domain=bitgree.com&sz=128", caption: "Bitgree", detail: "Spend & Accept BCH", description: "Buy products from major retailers using BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://www.travala.com/", src: "https://www.google.com/s2/favicons?domain=travala.com&sz=128", caption: "Travala", detail: "Spend & Accept BCH", description: "Book hotels, flights, and tours with BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://workhippo.app/", src: "https://www.google.com/s2/favicons?domain=workhippo.app&sz=128", caption: "WorkHippo", detail: "Spend & Accept BCH", description: "Freelance marketplace with milestone-based BCH stablecoin payments.", categories: ["Spend & Accept BCH"] },
+  { href: "https://www.dance.cash/", src: "https://www.google.com/s2/favicons?domain=dance.cash&sz=128", caption: "Dance.cash", detail: "Spend & Accept BCH", description: "Book dance events and accept BCH or fiat.", categories: ["Spend & Accept BCH"] },
+  { href: "https://tipb.ch/", src: "https://www.google.com/s2/favicons?domain=tipb.ch&sz=128", caption: "tipb.ch", detail: "Spend & Accept BCH", description: "Turn BCH addresses into short, shareable links.", categories: ["Spend & Accept BCH"] },
+  { href: "https://map.paytaca.com", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca Map", detail: "Spend & Accept BCH", description: "Find merchants that accept BCH worldwide.", categories: ["Spend & Accept BCH"] },
+  { href: "https://map.bitcoin.com/", src: "https://www.google.com/s2/favicons?domain=bitcoin.com&sz=128", caption: "Bitcoin.com Maps", detail: "Spend & Accept BCH", description: "Find nearby businesses accepting crypto.", categories: ["Spend & Accept BCH"] },
+  { href: "https://mapa.bcharg.com/", src: "https://www.google.com/s2/favicons?domain=bcharg.com&sz=128", caption: "Mapa BCH Argentina", detail: "Spend & Accept BCH", description: "Map of BCH-accepting businesses across Argentina.", categories: ["Spend & Accept BCH"] },
+  { href: "https://1kbch.com/map", src: "https://www.google.com/s2/favicons?domain=1kbch.com&sz=128", caption: "1KBCH Map", detail: "Spend & Accept BCH", description: "Discover and review BCH merchants worldwide.", categories: ["Spend & Accept BCH"] },
+  { href: "https://www.coinhero.hk/", src: "https://www.google.com/s2/favicons?domain=coinhero.hk&sz=128", caption: "CoinHero ATM", detail: "Buy, Sell & Swap", description: "Hong Kong crypto ATM supporting BCH purchases.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://fastbtcatm.ca/", src: "https://www.google.com/s2/favicons?domain=fastbtcatm.ca&sz=128", caption: "FastBTC ATM", detail: "Buy, Sell & Swap", description: "Buy BCH and other crypto at Canadian ATMs.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://bitcoinvn.io/otc/", src: "https://www.google.com/s2/favicons?domain=bitcoinvn.io&sz=128", caption: "BitcoinVN OTC", detail: "Buy, Sell & Swap", description: "Vietnamese OTC desk with BCH available on request.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://www.funshell.io/", src: "https://www.google.com/s2/favicons?domain=funshell.io&sz=128", caption: "Funshell 方貝", detail: "Buy, Sell & Swap", description: "Hong Kong crypto OTC shop accepting BCH.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://www.paytaca.com/applications/pos", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca POS", detail: "Spend & Accept BCH", description: "BCH point-of-sale app for small merchants.", categories: ["Spend & Accept BCH"] },
+  { href: "https://pos.paytaca.com/", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca POS (Web)", detail: "Spend & Accept BCH", description: "Accept BCH in your browser with no app install.", categories: ["Spend & Accept BCH"] },
+  { href: "https://moca.app/moca-pos", src: "https://www.google.com/s2/favicons?domain=moca.app&sz=128", caption: "Moca POS", detail: "Spend & Accept BCH", description: "Open-source point-of-sale system supporting BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://www.bitcoin.com/bitcoin-cash-register/", src: "https://www.google.com/s2/favicons?domain=bitcoin.com&sz=128", caption: "Bitcoin Cash Register", detail: "Spend & Accept BCH", description: "Add BCH payments to your website.", categories: ["Spend & Accept BCH"] },
+  { href: "https://bchpay.cash/", src: "https://www.google.com/s2/favicons?domain=bchpay.cash&sz=128", caption: "BCHPay.cash", detail: "Spend & Accept BCH", description: "Accept BCH in-store or online.", categories: ["Spend & Accept BCH"] },
 
-  { href: "https://bchexplorer.cash/", src: "https://www.google.com/s2/favicons?domain=bchexplorer.cash&sz=128", caption: "BCH Explorer", detail: "Explorer", description: "Explore BCH blocks, transactions, mempool, and CashTokens.", categories: ["Explorer"] },
-  { href: "https://blockbook.bch.zelcore.io/", src: "https://www.google.com/s2/favicons?domain=zelcore.io&sz=128", caption: "Zelcore BCH Blockbook", detail: "Explorer", description: "Look up BCH addresses and transactions via API.", categories: ["Explorer"] },
-  { href: "https://blockbook.pat.mn/", src: "https://www.google.com/s2/favicons?domain=pat.mn&sz=128", caption: "Blockbook (pat fork)", detail: "Explorer", description: "Explore BCH addresses, transactions, and CashTokens.", categories: ["Explorer"] },
-  { href: "https://bchblockexplorer.com/", src: "https://www.google.com/s2/favicons?domain=bchblockexplorer.com&sz=128", caption: "BCH Block Explorer (NOWNodes)", detail: "Explorer", description: "Browse BCH blocks, addresses, and mempool activity.", categories: ["Explorer"] },
-  { href: "https://blockchair.com/bitcoin-cash", src: "https://www.google.com/s2/favicons?domain=blockchair.com&sz=128", caption: "Blockchair Explorer", detail: "Explorer", description: "Explore BCH data, statistics, and privacy tools.", categories: ["Explorer"] },
-  { href: "https://explorer.bch.ninja/", src: "https://www.google.com/s2/favicons?domain=bch.ninja&sz=128", caption: "BCH Ninja Explorer", detail: "Explorer", description: "Track BCH hashrate, difficulty, and mempool activity.", categories: ["Explorer"] },
-  { href: "https://3xpl.com/bitcoin-cash", src: "https://www.google.com/s2/favicons?domain=3xpl.com&sz=128", caption: "3xpl Explorer", detail: "Explorer", description: "Browse BCH on an ad-free, multi-chain explorer.", categories: ["Explorer"] },
-  { href: "https://cashflow.dev/", src: "https://www.google.com/s2/favicons?domain=cashflow.dev&sz=128", caption: "Cashflow", detail: "Explorer", description: "Visualize BCH transactions and fund flows.", categories: ["Explorer"] },
-  { href: "https://cash.coin.dance", src: "https://www.google.com/s2/favicons?domain=coin.dance&sz=128", caption: "Coin.dance", detail: "Explorer", description: "View BCH node, version, and block-signaling data.", categories: ["Explorer"] },
-  { href: "https://buyhodlsell.com/tx-watch", src: "https://www.google.com/s2/favicons?domain=buyhodlsell.com&sz=128", caption: "TX Watch", detail: "Explorer", description: "Monitor BCH transactions and mempool activity.", categories: ["Explorer"] },
-  { href: "https://explorer.selene.cash/", src: "https://www.google.com/s2/favicons?domain=selene.cash&sz=128", caption: "Selene Explorer", detail: "Explorer", description: "Explore BCH blocks, tokens, and market data.", categories: ["Explorer"] },
-  { href: "https://blockexplorer.cash/", src: "https://www.google.com/s2/favicons?domain=blockexplorer.cash&sz=128", caption: "BlockExplorer.cash", detail: "Explorer", description: "Explore BCH mainnet, testnets, and CashTokens.", categories: ["Explorer"] },
-  { href: "https://aquarium.cash/", src: "https://www.google.com/s2/favicons?domain=aquarium.cash&sz=128", caption: "BCH Transaction Aquarium", detail: "Explorer", description: "Watch pending BCH transactions appear as fish.", categories: ["Explorer"] },
-  { href: "https://node.galt.cash/", src: "https://www.google.com/s2/favicons?domain=galt.cash&sz=128", caption: "Galt Node Stats", detail: "Explorer", description: "Monitor BCH node health, peers, and mempool.", categories: ["Explorer"] },
-  { href: "https://explore.cash/", src: "https://www.google.com/s2/favicons?domain=explore.cash&sz=128", caption: "BCHD Explorer", detail: "Explorer", description: "Explore BCH blocks and transactions via BCHD.", categories: ["Explorer"] },
-  { href: "https://buyhodlsell.com/token-watch", src: "https://www.google.com/s2/favicons?domain=buyhodlsell.com&sz=128", caption: "Token Watch", detail: "Explorer", description: "Track BCH CashTokens and NFTs.", categories: ["Explorer"] },
-  { href: "https://bch.blockonomics.co/", src: "https://www.google.com/s2/favicons?domain=blockonomics.co&sz=128", caption: "Blockonomics", detail: "Explorer", description: "Look up BCH addresses, balances, and blocks.", categories: ["Explorer"] },
-  { href: "https://www.bitrequest.io/", src: "https://www.google.com/s2/favicons?domain=bitrequest.io&sz=128", caption: "Bitrequest", detail: "Merchants", description: "Create non-custodial crypto payment requests.", categories: ["Merchants"] },
-  { href: "https://rabbitexplorer.com/", src: "https://www.google.com/s2/favicons?domain=rabbitexplorer.com&sz=128", caption: "Rabbit Explorer", detail: "Explorer", description: "Browse BCH blocks and transactions.", categories: ["Explorer"] },
-  { href: "https://tokenexplorer.cash/", src: "https://www.google.com/s2/favicons?domain=tokenexplorer.cash&sz=128", caption: "Token Explorer", detail: "Explorer", description: "Look up CashToken metadata by token ID.", categories: ["Explorer"] },
-  { href: "https://explorer.salemkode.com/", src: "https://www.google.com/s2/favicons?domain=salemkode.com&sz=128", caption: "SalemKode BCH Explorer", detail: "Explorer", description: "Browse BCH blocks and transactions.", categories: ["Explorer"] },
-  { href: "https://www.oklink.com/bch", src: "https://www.google.com/s2/favicons?domain=oklink.com&sz=128", caption: "OKLink BCH Explorer", detail: "Explorer", description: "Explore BCH transactions and network statistics.", categories: ["Explorer"] },
-  { href: "https://txcity.io/v/bch-btc", src: "https://i.postimg.cc/tRvm0vTy/txcity.png", caption: "TxCity", detail: "Explorer", description: "Watch pending BCH transactions animate in a city.", categories: ["Explorer"] },
-  { href: "https://explorer.moca.app/", src: "https://www.google.com/s2/favicons?domain=moca.app&sz=128", caption: "Moca Explorer", detail: "Explorer", description: "Open-source explorer for BCH and other chains.", categories: ["Explorer"] },
-  { href: "https://bch.tokenview.io/", src: "https://i.postimg.cc/d1WNS9W5/tokenview.jpg", caption: "Tokenview BCH Explorer", detail: "Explorer", description: "Browse BCH blocks, addresses, and analytics.", categories: ["Explorer"] },
+  { href: "https://bchexplorer.cash/", src: "https://www.google.com/s2/favicons?domain=bchexplorer.cash&sz=128", caption: "BCH Explorer", detail: "Explore & Track", description: "Explore BCH blocks, transactions, mempool, and CashTokens.", categories: ["Explore & Track"] },
+  { href: "https://blockbook.bch.zelcore.io/", src: "https://www.google.com/s2/favicons?domain=zelcore.io&sz=128", caption: "Zelcore BCH Blockbook", detail: "Explore & Track", description: "Look up BCH addresses and transactions via API.", categories: ["Explore & Track"] },
+  { href: "https://blockbook.pat.mn/", src: "https://www.google.com/s2/favicons?domain=pat.mn&sz=128", caption: "Blockbook (pat fork)", detail: "Explore & Track", description: "Explore BCH addresses, transactions, and CashTokens.", categories: ["Explore & Track"] },
+  { href: "https://bchblockexplorer.com/", src: "https://www.google.com/s2/favicons?domain=bchblockexplorer.com&sz=128", caption: "BCH Block Explorer (NOWNodes)", detail: "Explore & Track", description: "Browse BCH blocks, addresses, and mempool activity.", categories: ["Explore & Track"] },
+  { href: "https://blockchair.com/bitcoin-cash", src: "https://www.google.com/s2/favicons?domain=blockchair.com&sz=128", caption: "Blockchair Explorer", detail: "Explore & Track", description: "Explore BCH data, statistics, and privacy tools.", categories: ["Explore & Track"] },
+  { href: "https://explorer.bch.ninja/", src: "https://www.google.com/s2/favicons?domain=bch.ninja&sz=128", caption: "BCH Ninja Explorer", detail: "Explore & Track", description: "Track BCH hashrate, difficulty, and mempool activity.", categories: ["Explore & Track"] },
+  { href: "https://3xpl.com/bitcoin-cash", src: "https://www.google.com/s2/favicons?domain=3xpl.com&sz=128", caption: "3xpl Explorer", detail: "Explore & Track", description: "Browse BCH on an ad-free, multi-chain explorer.", categories: ["Explore & Track"] },
+  { href: "https://cashflow.dev/", src: "https://www.google.com/s2/favicons?domain=cashflow.dev&sz=128", caption: "Cashflow", detail: "Explore & Track", description: "Visualize BCH transactions and fund flows.", categories: ["Explore & Track"] },
+  { href: "https://cash.coin.dance", src: "https://www.google.com/s2/favicons?domain=coin.dance&sz=128", caption: "Coin.dance", detail: "Explore & Track", description: "View BCH node, version, and block-signaling data.", categories: ["Explore & Track"] },
+  { href: "https://buyhodlsell.com/tx-watch", src: "https://www.google.com/s2/favicons?domain=buyhodlsell.com&sz=128", caption: "TX Watch", detail: "Explore & Track", description: "Monitor BCH transactions and mempool activity.", categories: ["Explore & Track"] },
+  { href: "https://explorer.selene.cash/", src: "https://www.google.com/s2/favicons?domain=selene.cash&sz=128", caption: "Selene Explorer", detail: "Explore & Track", description: "Explore BCH blocks, tokens, and market data.", categories: ["Explore & Track"] },
+  { href: "https://blockexplorer.cash/", src: "https://www.google.com/s2/favicons?domain=blockexplorer.cash&sz=128", caption: "BlockExplorer.cash", detail: "Explore & Track", description: "Explore BCH mainnet, testnets, and CashTokens.", categories: ["Explore & Track"] },
+  { href: "https://aquarium.cash/", src: "https://www.google.com/s2/favicons?domain=aquarium.cash&sz=128", caption: "BCH Transaction Aquarium", detail: "Explore & Track", description: "Watch pending BCH transactions appear as fish.", categories: ["Explore & Track"] },
+  { href: "https://node.galt.cash/", src: "https://www.google.com/s2/favicons?domain=galt.cash&sz=128", caption: "Galt Node Stats", detail: "Explore & Track", description: "Monitor BCH node health, peers, and mempool.", categories: ["Explore & Track"] },
+  { href: "https://explore.cash/", src: "https://www.google.com/s2/favicons?domain=explore.cash&sz=128", caption: "BCHD Explorer", detail: "Explore & Track", description: "Explore BCH blocks and transactions via BCHD.", categories: ["Explore & Track"] },
+  { href: "https://buyhodlsell.com/token-watch", src: "https://www.google.com/s2/favicons?domain=buyhodlsell.com&sz=128", caption: "Token Watch", detail: "Explore & Track", description: "Track BCH CashTokens and NFTs.", categories: ["Explore & Track"] },
+  { href: "https://bch.blockonomics.co/", src: "https://www.google.com/s2/favicons?domain=blockonomics.co&sz=128", caption: "Blockonomics", detail: "Explore & Track", description: "Look up BCH addresses, balances, and blocks.", categories: ["Explore & Track"] },
+  { href: "https://www.bitrequest.io/", src: "https://www.google.com/s2/favicons?domain=bitrequest.io&sz=128", caption: "Bitrequest", detail: "Spend & Accept BCH", description: "Create non-custodial crypto payment requests.", categories: ["Spend & Accept BCH"] },
+  { href: "https://rabbitexplorer.com/", src: "https://www.google.com/s2/favicons?domain=rabbitexplorer.com&sz=128", caption: "Rabbit Explorer", detail: "Explore & Track", description: "Browse BCH blocks and transactions.", categories: ["Explore & Track"] },
+  { href: "https://tokenexplorer.cash/", src: "https://www.google.com/s2/favicons?domain=tokenexplorer.cash&sz=128", caption: "Token Explorer", detail: "Explore & Track", description: "Look up CashToken metadata by token ID.", categories: ["Explore & Track"] },
+  { href: "https://explorer.salemkode.com/", src: "https://www.google.com/s2/favicons?domain=salemkode.com&sz=128", caption: "SalemKode BCH Explorer", detail: "Explore & Track", description: "Browse BCH blocks and transactions.", categories: ["Explore & Track"] },
+  { href: "https://www.oklink.com/bch", src: "https://www.google.com/s2/favicons?domain=oklink.com&sz=128", caption: "OKLink BCH Explorer", detail: "Explore & Track", description: "Explore BCH transactions and network statistics.", categories: ["Explore & Track"] },
+  { href: "https://txcity.io/v/bch-btc", src: "https://i.postimg.cc/tRvm0vTy/txcity.png", caption: "TxCity", detail: "Explore & Track", description: "Watch pending BCH transactions animate in a city.", categories: ["Explore & Track"] },
+  { href: "https://explorer.moca.app/", src: "https://www.google.com/s2/favicons?domain=moca.app&sz=128", caption: "Moca Explorer", detail: "Explore & Track", description: "Open-source explorer for BCH and other chains.", categories: ["Explore & Track"] },
+  { href: "https://bch.tokenview.io/", src: "https://i.postimg.cc/d1WNS9W5/tokenview.jpg", caption: "Tokenview BCH Explorer", detail: "Explore & Track", description: "Browse BCH blocks, addresses, and analytics.", categories: ["Explore & Track"] },
 
-  { href: "https://cashscript.org", src: "https://www.google.com/s2/favicons?domain=cashscript.org&sz=128", caption: "CashScript", detail: "Developer tools", description: "Write BCH smart contracts with Solidity-like syntax.", categories: ["Developer tools"] },
-  { href: "https://solidcash.org/", src: "https://www.google.com/s2/favicons?domain=solidcash.org&sz=128", caption: "SolidCash", detail: "Developer tools", description: "Build BCH contracts with a typed SDK and debugging tools.", categories: ["Developer tools"] },
-  { href: "https://playground.cashscript.org/", src: "https://www.google.com/s2/favicons?domain=cashscript.org&sz=128", caption: "CashScript Playground", detail: "Developer tools", description: "Write and test BCH contracts in your browser.", categories: ["Developer tools"] },
-  { href: "https://stack.xo.cash/", src: "https://www.google.com/s2/favicons?domain=xo.cash&sz=128", caption: "XO Stack", detail: "Developer tools", description: "Framework for building BCH smart applications.", categories: ["Developer tools"] },
-  { href: "https://stack.xo.cash/playground.html", src: "https://www.google.com/s2/favicons?domain=xo.cash&sz=128", caption: "XO Stack Playground", detail: "Developer tools", description: "Try XO Stack code directly in your browser.", categories: ["Developer tools"] },
-  { href: "https://cashconnect.developers.cash/playground.html", src: "https://www.google.com/s2/favicons?domain=developers.cash&sz=128", caption: "CashConnect Playground", detail: "Developer tools", description: "Test BCH wallet connections in your browser.", categories: ["Developer tools"] },
-  { href: "https://bitcoincashstandards.org/", src: "https://www.google.com/s2/favicons?domain=bitcoincashstandards.org&sz=128", caption: "Bitcoin Cash Standards", detail: "Developer tools", description: "Browse BCH technical standards and protocols.", categories: ["Developer tools"] },
-  { href: "https://mainnet.cash", src: "https://www.google.com/s2/favicons?domain=mainnet.cash&sz=128", caption: "Mainnet.cash", detail: "Developer tools", description: "Simple BCH developer SDK for JavaScript, REST, and WASM.", categories: ["Developer tools"] },
-  { href: "https://github.com/SeedlessBCH/signatures.cash", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "Seedless BCH", detail: "Developer tools", description: "Demo for verifying secp256r1 signatures on BCH.", categories: ["Developer tools"] },
-  { href: "https://libauth.org", src: "https://www.google.com/s2/favicons?domain=libauth.org&sz=128", caption: "Libauth", detail: "Developer tools", description: "Lightweight JavaScript tools for BCH and Bitauth.", categories: ["Developer tools"] },
-  { href: "https://ide.bitauth.com/", src: "https://www.google.com/s2/favicons?domain=bitauth.com&sz=128", caption: "Bitauth IDE", detail: "Developer tools", description: "Build, test, and debug BCH scripts in your browser.", categories: ["Developer tools"] },
-  { href: "https://github.com/bitauth/bitauth-cli", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "Bitauth CLI", detail: "Developer tools", description: "Compile and test BCH scripts from the command line.", categories: ["Developer tools"] },
-  { href: "https://cashstack.info/", src: "https://www.google.com/s2/favicons?domain=cashstack.info&sz=128", caption: "CashStack", detail: "Developer tools", description: "Layered JavaScript framework for BCH apps.", categories: ["Developer tools"] },
-  { href: "https://jump.layer1.cash/", src: "https://www.google.com/s2/favicons?domain=layer1.cash&sz=128", caption: "Jump (Layer1.cash)", detail: "Developer tools", description: "Convert Solidity contracts to CashScript.", categories: ["Developer tools"] },
-  { href: "https://gitlab.com/electrum-cash", src: "https://www.google.com/s2/favicons?domain=gitlab.com&sz=128", caption: "Electrum-cash", detail: "Developer tools", description: "JavaScript libraries for connecting to Electrum servers.", categories: ["Developer tools"] },
-  { href: "https://pybitcash.github.io/bitcash/", src: "https://www.google.com/s2/favicons?domain=github.io&sz=128", caption: "Bitcash", detail: "Developer tools", description: "Python library for sending BCH transactions.", categories: ["Developer tools"] },
-  { href: "https://walletconnect.com/", src: "https://www.google.com/s2/favicons?domain=walletconnect.com&sz=128", caption: "WalletConnect", detail: "Developer tools", description: "Connect apps to wallets through an encrypted session.", categories: ["Developer tools"] },
-  { href: "https://cashconnect.developers.cash/", src: "https://www.google.com/s2/favicons?domain=developers.cash&sz=128", caption: "CashConnect", detail: "Developer tools", description: "Connect BCH wallets to decentralized apps.", categories: ["Developer tools"] },
-  { href: "https://docs.riftenlabs.com/wizardconnect/", src: "https://www.google.com/s2/favicons?domain=riftenlabs.com&sz=128", caption: "WizardConnect", detail: "Developer tools", description: "Connect dapps to wallets through an encrypted relay.", categories: ["Developer tools"] },
-  { href: "https://github.com/david-shattuck/BitcoinCashClient", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "BitcoinCashClient", detail: "Developer tools", description: "C# library for creating and sending BCH transactions.", categories: ["Developer tools"] },
-  { href: "https://github.com/sickpig/bch-rpc-explorer", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "BCH RPC Explorer", detail: "Developer tools", description: "Self-hosted explorer for your BCH node.", categories: ["Developer tools"] },
-  { href: "https://www.bch-1.org/", src: "https://www.google.com/s2/favicons?domain=bch-1.org&sz=128", caption: "BCH-1 Hackcelerator", detail: "Community", description: "Funding and support for promising BCH projects.", categories: ["Community"] },
-  { href: "https://bchblaze.cash/2025", src: "https://www.google.com/s2/favicons?domain=bchblaze.cash&sz=128", caption: "BCH Blaze", detail: "Community", description: "Hackathon for BCH developers and upgrade features.", categories: ["Community"] },
-  { href: "https://issues.cash/", src: "https://www.google.com/s2/favicons?domain=issues.cash&sz=128", caption: "Issues.cash", detail: "Developer tools", description: "Find BCH development tasks and earn rewards.", categories: ["Developer tools"] },
-  { href: "https://www.sighash.xyz/", src: "https://www.google.com/s2/favicons?domain=sighash.xyz&sz=128", caption: "SIGHASH Labs", detail: "Developer tools", description: "Security audits for BCH smart contracts and CashTokens.", categories: ["Developer tools"] },
-  { href: "https://lifestonelabs.com/", src: "https://www.google.com/s2/favicons?domain=lifestonelabs.com&sz=128", caption: "Lifestone Labs", detail: "Developer tools", description: "Audits for CashScript and CashTokens contracts.", categories: ["Developer tools"] },
-  { href: "https://github.com/paytaca/paytaca-cli", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "Paytaca CLI", detail: "Developer tools", description: "Automate Paytaca wallet tasks and BCH payments.", categories: ["Developer tools"] },
-  { href: "https://oracles.cash/", src: "https://www.google.com/s2/favicons?domain=oracles.cash&sz=128", caption: "Oracles.cash", detail: "Developer tools", description: "Monitor BCH price oracles and relay nodes.", categories: ["Developer tools"] },
-  { href: "https://gitlab.com/riftenlabs/moria/oracle-contract", src: "https://www.google.com/s2/favicons?domain=gitlab.com&sz=128", caption: "D3lphi Oracle", detail: "Developer tools", description: "On-chain BCH price feed for smart contracts.", categories: ["Developer tools"] },
-  { href: "https://otr.cash/", src: "https://www.google.com/s2/favicons?domain=otr.cash&sz=128", caption: "OpenTokenRegistry", detail: "CashTokens", description: "Community registry for CashToken names, icons, and tickers.", categories: ["CashTokens"] },
-  { href: "https://bcmr-generator.app/", src: "https://www.google.com/s2/favicons?domain=bcmr-generator.app&sz=128", caption: "BCMR Generator", detail: "CashTokens", description: "Create metadata files for CashToken names and icons.", categories: ["CashTokens"] },
-  { href: "https://generalprotocols.com/", src: "https://www.google.com/s2/favicons?domain=generalprotocols.com&sz=128", caption: "General Protocols", detail: "Projects", description: "Builds open-source BCH DeFi and AnyHedge.", categories: ["Projects"] },
-  { href: "https://www.riftenlabs.com/", src: "https://www.google.com/s2/favicons?domain=riftenlabs.com&sz=128", caption: "Riften Labs", detail: "Projects", description: "BCH research team behind Cauldron and Moria.", categories: ["Projects"] },
-  { href: "https://www.optnlabs.com/", src: "https://www.google.com/s2/favicons?domain=optnlabs.com&sz=128", caption: "OPTN Labs", detail: "Projects", description: "Builds BCH wallets, token tools, and infrastructure.", categories: ["Projects"] },
-  { href: "https://biorlabs.com/", src: "https://www.google.com/s2/favicons?domain=biorlabs.com&sz=128", caption: "Biorlabs", detail: "Projects", description: "Builds self-custody wallets and BCH DeFi tools.", categories: ["Projects"] },
-  { href: "https://gemwallet.com/", src: "https://www.google.com/s2/favicons?domain=gemwallet.com&sz=128", caption: "Gem Wallet", detail: "Wallets", description: "Open-source multi-coin wallet supporting BCH and other chains.", categories: ["Wallets"] },
-  { href: "https://bchforge.org/en/", src: "https://www.google.com/s2/favicons?domain=bchforge.org&sz=128", caption: "BCH Forge", detail: "Projects", description: "Builds open-source BCH tools and infrastructure.", categories: ["Projects"] },
-  { href: "https://58opals.com/", src: "https://www.google.com/s2/favicons?domain=58opals.com&sz=128", caption: "58 Opals", detail: "Projects", description: "Team building open-source BCH wallet software.", categories: ["Projects"] },
-  { href: "https://nexops.cash/", src: "https://www.google.com/s2/favicons?domain=nexops.cash&sz=128", caption: "NexOps", detail: "Developer tools", description: "Create and deploy audited CashScript contracts.", categories: ["Developer tools"] },
-  { href: "https://vox.cash/", src: "https://www.google.com/s2/favicons?domain=vox.cash&sz=128", caption: "Vox.cash", detail: "DeFi", description: "Small on-chain BCH finance apps built with CashScript.", categories: ["DeFi"] },
-  { href: "https://account.getblock.io/sign-in?ref=YTQ5MjRlYWQtZjg4MC01MGE1LWI4NTktMjJlYjg3ZDkyNmQy", src: "https://www.google.com/s2/favicons?domain=getblock.io&sz=128", caption: "GetBlock", detail: "Infrastructure", description: "Access BCH node APIs without running your own node.", categories: ["Infrastructure"] },
-  { href: "https://fullstack.cash/", src: "https://www.google.com/s2/favicons?domain=fullstack.cash&sz=128", caption: "FullStack.cash", detail: "Infrastructure", description: "BCH APIs, address queries, and node services.", categories: ["Infrastructure"] },
-  { href: "https://watchtower.cash/", src: "https://www.google.com/s2/favicons?domain=watchtower.cash&sz=128", caption: "WatchTower.cash", detail: "Infrastructure", description: "BCH APIs, transaction monitoring, and DeFi tools.", categories: ["Infrastructure"] },
-  { href: "https://bcmr.paytaca.com/", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "BCMR Paytaca", detail: "CashTokens", description: "Token metadata API for BCH wallets and explorers.", categories: ["CashTokens"] },
-  { href: "https://paytaca.ai", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca AI", detail: "Developer tools", description: "Open-source AI inference platform with BCH and LIFT payments.", categories: ["Developer tools"] },
-  { href: "https://linkincash.cc/r/VHTZJZ3G", src: "https://www.google.com/s2/favicons?domain=linkincash.cc&sz=128", caption: "LinkinCash", detail: "Projects", description: "URL shortener and image sharing with BCH payments.", categories: ["Projects"] },
-  { href: "https://www.verifier.cash/", src: "https://www.google.com/s2/favicons?domain=verifier.cash&sz=128", caption: "Verifier.cash", detail: "Developer tools", description: "Benchmark zero-knowledge proof verification on BCH.", categories: ["Developer tools"] },
-  { href: "https://tbch.googol.cash/", src: "https://www.google.com/s2/favicons?domain=googol.cash&sz=128", caption: "tBCH Testnet Faucet", detail: "Developer tools", description: "Request free testnet BCH for development.", categories: ["Developer tools"] },
-  { href: "https://www.bcashalyst.xyz/", src: "https://www.google.com/s2/favicons?domain=bcashalyst.xyz&sz=128", caption: "Bitcoin Cashalyst", detail: "Developer tools", description: "Complete BCH ecosystem bounties for rewards.", categories: ["Developer tools"] },
-  { href: "https://vm.cash/opcodes", src: "https://www.google.com/s2/favicons?domain=vm.cash&sz=128", caption: "CashVM Opcodes", detail: "Developer tools", description: "Reference for BCH virtual machine opcodes.", categories: ["Developer tools"] },
-  { href: "https://blog.bitjson.com/quantumroot/", src: "https://www.google.com/s2/favicons?domain=bitjson.com&sz=128", caption: "Quantumroot", detail: "Developer tools", description: "Design for quantum-resistant BCH vault contracts.", categories: ["Developer tools"] },
-  { href: "https://bitcann.org/", src: "https://www.google.com/s2/favicons?domain=bitcann.org&sz=128", caption: "Bitcann Protocol", detail: "Developer tools", description: "Build domains, identities, and social apps on BCH.", categories: ["Developer tools"] },
-  { href: "https://dropship.cash/", src: "https://www.google.com/s2/favicons?domain=dropship.cash&sz=128", caption: "Dropship.Cash", detail: "CashTokens", description: "Airdrop BCH or CashTokens to NFT holders.", categories: ["CashTokens"] },
-  { href: "https://documentation.cash/", src: "https://www.google.com/s2/favicons?domain=documentation.cash&sz=128", caption: "Documentation.cash", detail: "Developer tools", description: "Technical specifications for the BCH protocol.", categories: ["Developer tools"] },
-  { href: "https://developers.cash/", src: "https://www.google.com/s2/favicons?domain=developers.cash&sz=128", caption: "Developers.Cash", detail: "Developer tools", description: "Community directory of BCH developer resources.", categories: ["Developer tools"] },
-{
-  href: "https://app.cauldron.quest/swap/b364e5e924bfd8570f8ab4b528bd69bf403f1ae915453b2ef578530d9fb39403",
-  src: "https://i.postimg.cc/28rFds1b/SOLO.jpg",
-  caption: "SOLO",
-  detail: "CashTokens",
-  description:
-    "Token stewardship for independent operators. Holders fund the infrastructure they believe in.",
-  categories: ["CashTokens"],
-  activetokenTag: true
-},
-{
-  href: "https://nfts.bch.guru/purchase",
-  src: "https://i.postimg.cc/15Qbg29W/BCHGuru-NFTs.gif",
-  caption: "BCH Guru NFTs",
-  detail: "CashTokens",
-  description:
-    "BCH Guru tokens are unique, limited-edition, computer-generated artwork.",
-  categories: ["CashTokens"],
-  activetokenTag: true
-},
-{
-  href: "https://app.cauldron.quest/swap/d9ab24ed15a7846cc3d9e004aa5cb976860f13dac1ead05784ee4f4622af96ea",
-  src: "https://i.postimg.cc/fRF9xwBZ/FURU.png",
-  caption: "FURU",
-  detail: "CashTokens",
-  description:
-    "FURU tokens are the official free-play tokens for the BCH Guru predictions platform.",
-  categories: ["CashTokens"],
-  activetokenTag: true
-},
-{
-  href: "https://app.cauldron.quest/swap/7cb1787c32ad10ffc21bbf543c4514984e1f6593f7a0f9b9487af51a824fc37a",
-  src: "https://i.postimg.cc/ht43jGXy/MINTY.png",
-  caption: "MINTY",
-  detail: "CashTokens",
-  description:
-    "Community token tied to Minty AI sponsorship revenue.",
-  categories: ["CashTokens"],
-  activetokenTag: true
-},
-  { href: "https://trade.zano.org/dex/trading/773", src: "https://i.postimg.cc/NFvgWbx2/bitcoincash.png", caption: "BCHX", detail: "Confidential Asset", description: "BCHX is a Confidential Asset representing Wrapped Bitcoin Cash on the Zano blockchain.", categories: ["Wrapped BCH"] },
-  { href: "https://cashmint.cash/collection/64d3417379b7a1d0da3a06f8df84debd2925ec793f2856e420b574ba6ea45a7c", src: "https://i.postimg.cc/wvw4TS6r/Chromatic-Taijitu.gif", caption: "ChromaticTaijitu", detail: "CashTokens", description: "Own this collectible, unlock whitelist access, typically on the 1st.", categories: ["CashTokens"] },
-  { href: "https://tapswap.cash", src: "https://www.google.com/s2/favicons?domain=tapswap.cash&sz=128", caption: "TapSwap", detail: "CashTokens", description: "Trade BCH-based CashTokens and NFTs.", categories: ["CashTokens"] },
-  { href: "https://cashmint.cash/", src: "https://www.google.com/s2/favicons?domain=cashmint.cash&sz=128", caption: "CashMint", detail: "CashTokens", description: "Mint and showcase CashTokens NFTs.", categories: ["CashTokens"] },
-  { href: "https://www.paytaca.com/token", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca LIFT", detail: "CashTokens", description: "Paytaca ecosystem token for features and governance.", categories: ["CashTokens"] },
-  { href: "https://nwb.cash/", src: "https://www.google.com/s2/favicons?domain=nwb.cash&sz=128", caption: "NWB", detail: "CashTokens", description: "CashTokens meme coin traded on Cauldron DEX.", categories: ["CashTokens"] },
-  { href: "https://wrapped.cash/", src: "https://www.google.com/s2/favicons?domain=wrapped.cash&sz=128", caption: "WBCH (wrapped.cash)", detail: "CashTokens", description: "Wrap BCH as a CashToken at a 1:1 ratio.", categories: ["Wrapped BCH"] },
-  { href: "https://res.cash/", src: "https://www.google.com/s2/favicons?domain=res.cash&sz=128", caption: "RES", detail: "CashTokens", description: "Real-estate-backed CashToken with issuer-managed redemption.", categories: ["CashTokens"] },
-  { href: "https://cashtokens.studio", src: "https://i.postimg.cc/zvvtbKx9/cash-Token-Studio.png", caption: "CashTokens Studio", detail: "CashTokens", description: "Create fungible tokens and NFTs without code.", categories: ["CashTokens"] },
-  { href: "https://bch.guru/", src: "https://i.postimg.cc/bNQsz9J4/gurulogo.png", caption: "BCH Guru", detail: "Gaming", description: "On-chain BCH prediction game and CashTokens NFT collection.", categories: ["Gaming"] },
-  { href: "https://qube.cash/", src: "https://www.google.com/s2/favicons?domain=qube.cash&sz=128", caption: "Qubes", detail: "CashTokens", description: "Use CashToken NFTs to carry AI memory between models.", categories: ["CashTokens"] },
-  { href: "https://www.tokenburner.cash/", src: "https://www.google.com/s2/favicons?domain=tokenburner.cash&sz=128", caption: "Token Burner", detail: "CashTokens", description: "Permanently destroy BCH tokens or NFTs.", categories: ["CashTokens"] },
-  { href: "https://chaingraph.cash/", src: "https://www.google.com/s2/favicons?domain=chaingraph.cash&sz=128", caption: "Chaingraph", detail: "Infrastructure", description: "BCH blockchain indexer with a GraphQL API.", categories: ["Infrastructure"] },
-  { href: "https://unspent.cash/", src: "https://i.postimg.cc/NGCPhCMB/unspent.png", caption: "Unspent.cash", detail: "Projects", description: "Create perpetual contracts.", categories: ["Projects"] },
-  { href: "https://ninjas.cash/", src: "https://www.google.com/s2/favicons?domain=ninjas.cash&sz=128", caption: "Cash Ninjas", detail: "CashTokens", description: "BCH ninja NFT collection and open-source tools.", categories: ["CashTokens"] },
-  { href: "https://bitcatsheroes.club/", src: "https://www.google.com/s2/favicons?domain=bitcatsheroes.club&sz=128", caption: "BitCats Heroes Club", detail: "CashTokens", description: "10,000-piece CashTokens cat NFT collection.", categories: ["CashTokens"] },
-  { href: "https://reapers.cash/", src: "https://www.google.com/s2/favicons?domain=reapers.cash&sz=128", caption: "The Reapers", detail: "CashTokens", description: "BCH NFT collection migrated from SmartBCH.", categories: ["CashTokens"] },
-  { href: "https://pepi.cash/", src: "https://www.google.com/s2/favicons?domain=pepi.cash&sz=128", caption: "PEPI", detail: "CashTokens", description: "Hand-drawn frog NFT collection on CashTokens.", categories: ["CashTokens"] },
-  { href: "https://bchpump.cash/pump", src: "https://www.google.com/s2/favicons?domain=bchpump.cash&sz=128", caption: "BCH Pump", detail: "CashTokens", description: "Launch tokens permissionlessly on BCH.", categories: ["CashTokens"] },
-  { href: "https://stickers.cash/", src: "https://www.google.com/s2/favicons?domain=stickers.cash&sz=128", caption: "Stickers.cash", detail: "CashTokens", description: "Create and trade BCH sticker NFTs.", categories: ["CashTokens"] },
+  { href: "https://cashscript.org", src: "https://www.google.com/s2/favicons?domain=cashscript.org&sz=128", caption: "CashScript", detail: "Build & Run BCH", description: "Write BCH smart contracts with Solidity-like syntax.", categories: ["Build & Run BCH"] },
+  { href: "https://solidcash.org/", src: "https://www.google.com/s2/favicons?domain=solidcash.org&sz=128", caption: "SolidCash", detail: "Build & Run BCH", description: "Build BCH contracts with a typed SDK and debugging tools.", categories: ["Build & Run BCH"] },
+  { href: "https://playground.cashscript.org/", src: "https://www.google.com/s2/favicons?domain=cashscript.org&sz=128", caption: "CashScript Playground", detail: "Build & Run BCH", description: "Write and test BCH contracts in your browser.", categories: ["Build & Run BCH"] },
+  { href: "https://stack.xo.cash/", src: "https://www.google.com/s2/favicons?domain=xo.cash&sz=128", caption: "XO Stack", detail: "Build & Run BCH", description: "Framework for building BCH smart applications.", categories: ["Build & Run BCH"] },
+  { href: "https://stack.xo.cash/playground.html", src: "https://www.google.com/s2/favicons?domain=xo.cash&sz=128", caption: "XO Stack Playground", detail: "Build & Run BCH", description: "Try XO Stack code directly in your browser.", categories: ["Build & Run BCH"] },
+  { href: "https://cashconnect.developers.cash/playground.html", src: "https://www.google.com/s2/favicons?domain=developers.cash&sz=128", caption: "CashConnect Playground", detail: "Build & Run BCH", description: "Test BCH wallet connections in your browser.", categories: ["Build & Run BCH"] },
+  { href: "https://bitcoincashstandards.org/", src: "https://www.google.com/s2/favicons?domain=bitcoincashstandards.org&sz=128", caption: "Bitcoin Cash Standards", detail: "Build & Run BCH", description: "Browse BCH technical standards and protocols.", categories: ["Build & Run BCH"] },
+  { href: "https://mainnet.cash", src: "https://www.google.com/s2/favicons?domain=mainnet.cash&sz=128", caption: "Mainnet.cash", detail: "Build & Run BCH", description: "Simple BCH developer SDK for JavaScript, REST, and WASM.", categories: ["Build & Run BCH"] },
+  { href: "https://github.com/SeedlessBCH/signatures.cash", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "Seedless BCH", detail: "Build & Run BCH", description: "Demo for verifying secp256r1 signatures on BCH.", categories: ["Build & Run BCH"] },
+  { href: "https://libauth.org", src: "https://www.google.com/s2/favicons?domain=libauth.org&sz=128", caption: "Libauth", detail: "Build & Run BCH", description: "Lightweight JavaScript tools for BCH and Bitauth.", categories: ["Build & Run BCH"] },
+  { href: "https://ide.bitauth.com/", src: "https://www.google.com/s2/favicons?domain=bitauth.com&sz=128", caption: "Bitauth IDE", detail: "Build & Run BCH", description: "Build, test, and debug BCH scripts in your browser.", categories: ["Build & Run BCH"] },
+  { href: "https://github.com/bitauth/bitauth-cli", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "Bitauth CLI", detail: "Build & Run BCH", description: "Compile and test BCH scripts from the command line.", categories: ["Build & Run BCH"] },
+  { href: "https://cashstack.info/", src: "https://www.google.com/s2/favicons?domain=cashstack.info&sz=128", caption: "CashStack", detail: "Build & Run BCH", description: "Layered JavaScript framework for BCH apps.", categories: ["Build & Run BCH"] },
+  { href: "https://jump.layer1.cash/", src: "https://www.google.com/s2/favicons?domain=layer1.cash&sz=128", caption: "Jump (Layer1.cash)", detail: "Build & Run BCH", description: "Convert Solidity contracts to CashScript.", categories: ["Build & Run BCH"] },
+  { href: "https://gitlab.com/electrum-cash", src: "https://www.google.com/s2/favicons?domain=gitlab.com&sz=128", caption: "Electrum-cash", detail: "Build & Run BCH", description: "JavaScript libraries for connecting to Electrum servers.", categories: ["Build & Run BCH"] },
+  { href: "https://pybitcash.github.io/bitcash/", src: "https://www.google.com/s2/favicons?domain=github.io&sz=128", caption: "Bitcash", detail: "Build & Run BCH", description: "Python library for sending BCH transactions.", categories: ["Build & Run BCH"] },
+  { href: "https://walletconnect.com/", src: "https://www.google.com/s2/favicons?domain=walletconnect.com&sz=128", caption: "WalletConnect", detail: "Build & Run BCH", description: "Connect apps to wallets through an encrypted session.", categories: ["Build & Run BCH"] },
+  { href: "https://cashconnect.developers.cash/", src: "https://www.google.com/s2/favicons?domain=developers.cash&sz=128", caption: "CashConnect", detail: "Build & Run BCH", description: "Connect BCH wallets to decentralized apps.", categories: ["Build & Run BCH"] },
+  { href: "https://docs.riftenlabs.com/wizardconnect/", src: "https://www.google.com/s2/favicons?domain=riftenlabs.com&sz=128", caption: "WizardConnect", detail: "Build & Run BCH", description: "Connect dapps to wallets through an encrypted relay.", categories: ["Build & Run BCH"] },
+  { href: "https://github.com/david-shattuck/BitcoinCashClient", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "BitcoinCashClient", detail: "Build & Run BCH", description: "C# library for creating and sending BCH transactions.", categories: ["Build & Run BCH"] },
+  { href: "https://github.com/sickpig/bch-rpc-explorer", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "BCH RPC Explorer", detail: "Build & Run BCH", description: "Self-hosted explorer for your BCH node.", categories: ["Build & Run BCH"] },
+  { href: "https://www.bch-1.org/", src: "https://www.google.com/s2/favicons?domain=bch-1.org&sz=128", caption: "BCH-1 Hackcelerator", detail: "Learn & Connect", description: "Funding and support for promising BCH projects.", categories: ["Learn & Connect"] },
+  { href: "https://bchblaze.cash/2025", src: "https://www.google.com/s2/favicons?domain=bchblaze.cash&sz=128", caption: "BCH Blaze", detail: "Learn & Connect", description: "Hackathon for BCH developers and upgrade features.", categories: ["Learn & Connect"] },
+  { href: "https://issues.cash/", src: "https://www.google.com/s2/favicons?domain=issues.cash&sz=128", caption: "Issues.cash", detail: "Build & Run BCH", description: "Find BCH development tasks and earn rewards.", categories: ["Build & Run BCH"] },
+  { href: "https://www.sighash.xyz/", src: "https://www.google.com/s2/favicons?domain=sighash.xyz&sz=128", caption: "SIGHASH Labs", detail: "Build & Run BCH", description: "Security audits for BCH smart contracts and CashTokens.", categories: ["Build & Run BCH"] },
+  { href: "https://lifestonelabs.com/", src: "https://www.google.com/s2/favicons?domain=lifestonelabs.com&sz=128", caption: "Lifestone Labs", detail: "Build & Run BCH", description: "Audits for CashScript and CashTokens contracts.", categories: ["Build & Run BCH"] },
+  { href: "https://github.com/paytaca/paytaca-cli", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "Paytaca CLI", detail: "Build & Run BCH", description: "Automate Paytaca wallet tasks and BCH payments.", categories: ["Build & Run BCH"] },
+  { href: "https://oracles.cash/", src: "https://www.google.com/s2/favicons?domain=oracles.cash&sz=128", caption: "Oracles.cash", detail: "Build & Run BCH", description: "Monitor BCH price oracles and relay nodes.", categories: ["Build & Run BCH"] },
+  { href: "https://gitlab.com/riftenlabs/moria/oracle-contract", src: "https://www.google.com/s2/favicons?domain=gitlab.com&sz=128", caption: "D3lphi Oracle", detail: "Build & Run BCH", description: "On-chain BCH price feed for smart contracts.", categories: ["Build & Run BCH"] },
+  { href: "https://otr.cash/", src: "https://www.google.com/s2/favicons?domain=otr.cash&sz=128", caption: "OpenTokenRegistry", detail: "DeFi & CashTokens", description: "Community registry for CashToken names, icons, and tickers.", categories: ["DeFi & CashTokens"] },
+  { href: "https://bcmr-generator.app/", src: "https://www.google.com/s2/favicons?domain=bcmr-generator.app&sz=128", caption: "BCMR Generator", detail: "DeFi & CashTokens", description: "Create metadata files for CashToken names and icons.", categories: ["DeFi & CashTokens"] },
+  { href: "https://generalprotocols.com/", src: "https://www.google.com/s2/favicons?domain=generalprotocols.com&sz=128", caption: "General Protocols", detail: "Build & Run BCH", description: "Builds open-source BCH DeFi and AnyHedge.", categories: ["Build & Run BCH"] },
+  { href: "https://www.riftenlabs.com/", src: "https://www.google.com/s2/favicons?domain=riftenlabs.com&sz=128", caption: "Riften Labs", detail: "Build & Run BCH", description: "BCH research team behind Cauldron and Moria.", categories: ["Build & Run BCH"] },
+  { href: "https://www.optnlabs.com/", src: "https://www.google.com/s2/favicons?domain=optnlabs.com&sz=128", caption: "OPTN Labs", detail: "Build & Run BCH", description: "Builds BCH wallets, token tools, and infrastructure.", categories: ["Build & Run BCH"] },
+  { href: "https://biorlabs.com/", src: "https://www.google.com/s2/favicons?domain=biorlabs.com&sz=128", caption: "Biorlabs", detail: "Build & Run BCH", description: "Builds self-custody wallets and BCH DeFi tools.", categories: ["Build & Run BCH"] },
+  { href: "https://gemwallet.com/", src: "https://www.google.com/s2/favicons?domain=gemwallet.com&sz=128", caption: "Gem Wallet", detail: "Wallets & Security", description: "Open-source multi-coin wallet supporting BCH and other chains.", categories: ["Wallets & Security"] },
+  { href: "https://bchforge.org/en/", src: "https://www.google.com/s2/favicons?domain=bchforge.org&sz=128", caption: "BCH Forge", detail: "Build & Run BCH", description: "Builds open-source BCH tools and infrastructure.", categories: ["Build & Run BCH"] },
+  { href: "https://58opals.com/", src: "https://www.google.com/s2/favicons?domain=58opals.com&sz=128", caption: "58 Opals", detail: "Build & Run BCH", description: "Team building open-source BCH wallet software.", categories: ["Build & Run BCH"] },
+  { href: "https://nexops.cash/", src: "https://www.google.com/s2/favicons?domain=nexops.cash&sz=128", caption: "NexOps", detail: "Build & Run BCH", description: "Create and deploy audited CashScript contracts.", categories: ["Build & Run BCH"] },
+  { href: "https://vox.cash/", src: "https://www.google.com/s2/favicons?domain=vox.cash&sz=128", caption: "Vox.cash", detail: "DeFi & CashTokens", description: "Small on-chain BCH finance apps built with CashScript.", categories: ["DeFi & CashTokens"] },
+  { href: "https://account.getblock.io/sign-in?ref=YTQ5MjRlYWQtZjg4MC01MGE1LWI4NTktMjJlYjg3ZDkyNmQy", src: "https://www.google.com/s2/favicons?domain=getblock.io&sz=128", caption: "GetBlock", detail: "Build & Run BCH", description: "Access BCH node APIs without running your own node.", categories: ["Build & Run BCH"] },
+  { href: "https://fullstack.cash/", src: "https://www.google.com/s2/favicons?domain=fullstack.cash&sz=128", caption: "FullStack.cash", detail: "Build & Run BCH", description: "BCH APIs, address queries, and node services.", categories: ["Build & Run BCH"] },
+  { href: "https://watchtower.cash/", src: "https://www.google.com/s2/favicons?domain=watchtower.cash&sz=128", caption: "WatchTower.cash", detail: "Build & Run BCH", description: "BCH APIs, transaction monitoring, and DeFi tools.", categories: ["Build & Run BCH"] },
+  { href: "https://bcmr.paytaca.com/", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "BCMR Paytaca", detail: "DeFi & CashTokens", description: "Token metadata API for BCH wallets and explorers.", categories: ["DeFi & CashTokens"] },
+  { href: "https://paytaca.ai", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca AI", detail: "Spend & Accept BCH", description: "Open-source AI inference platform with BCH and LIFT payments.", categories: ["Spend & Accept BCH"] },
+  { href: "https://linkincash.cc/r/VHTZJZ3G", src: "https://www.google.com/s2/favicons?domain=linkincash.cc&sz=128", caption: "LinkinCash", detail: "Spend & Accept BCH", description: "URL shortener and image sharing with BCH payments.", categories: ["Spend & Accept BCH"] },
+  { href: "https://www.verifier.cash/", src: "https://www.google.com/s2/favicons?domain=verifier.cash&sz=128", caption: "Verifier.cash", detail: "Build & Run BCH", description: "Benchmark zero-knowledge proof verification on BCH.", categories: ["Build & Run BCH"] },
+  { href: "https://tbch.googol.cash/", src: "https://www.google.com/s2/favicons?domain=googol.cash&sz=128", caption: "tBCH Testnet Faucet", detail: "Build & Run BCH", description: "Request free testnet BCH for development.", categories: ["Build & Run BCH"] },
+  { href: "https://www.bcashalyst.xyz/", src: "https://www.google.com/s2/favicons?domain=bcashalyst.xyz&sz=128", caption: "Bitcoin Cashalyst", detail: "Build & Run BCH", description: "Complete BCH ecosystem bounties for rewards.", categories: ["Build & Run BCH"] },
+  { href: "https://vm.cash/opcodes", src: "https://www.google.com/s2/favicons?domain=vm.cash&sz=128", caption: "CashVM Opcodes", detail: "Build & Run BCH", description: "Reference for BCH virtual machine opcodes.", categories: ["Build & Run BCH"] },
+  { href: "https://blog.bitjson.com/quantumroot/", src: "https://www.google.com/s2/favicons?domain=bitjson.com&sz=128", caption: "Quantumroot", detail: "Build & Run BCH", description: "Design for quantum-resistant BCH vault contracts.", categories: ["Build & Run BCH"] },
+  { href: "https://bitcann.org/", src: "https://www.google.com/s2/favicons?domain=bitcann.org&sz=128", caption: "Bitcann Protocol", detail: "Build & Run BCH", description: "Build domains, identities, and social apps on BCH.", categories: ["Build & Run BCH"] },
+  { href: "https://dropship.cash/", src: "https://www.google.com/s2/favicons?domain=dropship.cash&sz=128", caption: "Dropship.Cash", detail: "DeFi & CashTokens", description: "Airdrop BCH or CashTokens to NFT holders.", categories: ["DeFi & CashTokens"] },
+  { href: "https://documentation.cash/", src: "https://www.google.com/s2/favicons?domain=documentation.cash&sz=128", caption: "Documentation.cash", detail: "Build & Run BCH", description: "Technical specifications for the BCH protocol.", categories: ["Build & Run BCH"] },
+  { href: "https://developers.cash/", src: "https://www.google.com/s2/favicons?domain=developers.cash&sz=128", caption: "Developers.Cash", detail: "Build & Run BCH", description: "Community directory of BCH developer resources.", categories: ["Build & Run BCH"] },
 
-  { href: "https://nebbyville.github.io/club/", src: "https://i.postimg.cc/G3T4sHM8/Nebby.webp", caption: "Nebbyville", detail: "Community", description: "A community guide to Bitcoin Cash.", categories: ["Community"] },
-  { href: "https://bitcoincash.org", src: "https://www.google.com/s2/favicons?domain=bitcoincash.org&sz=128", caption: "BitcoinCash.org", detail: "Community", description: "BCH guides, specifications, and getting-started resources.", categories: ["Community"] },
-  { href: "https://cashtokens.org/", src: "https://www.google.com/s2/favicons?domain=cashtokens.org&sz=128", caption: "CashTokens.org", detail: "CashTokens", description: "Official guide to the BCH CashTokens protocol.", categories: ["CashTokens"] },
-  { href: "https://discover.cash/", src: "https://www.google.com/s2/favicons?domain=discover.cash&sz=128", caption: "Discover.cash", detail: "Community", description: "Explore apps, services, and tools built on BCH.", categories: ["Community"] },
-  { href: "https://bchwebring.com/", src: "https://www.google.com/s2/favicons?domain=bchwebring.com&sz=128", caption: "BCH Webring", detail: "Community", description: "Discover Bitcoin Cash websites through a shared link ring.", categories: ["Community"] },
-  { href: "https://bchfaq.com/", src: "https://www.google.com/s2/favicons?domain=bchfaq.com&sz=128", caption: "Bitcoin Cash FAQ", detail: "Community", description: "Answers to common Bitcoin Cash questions.", categories: ["Community"] },
-  { href: "https://minisatoshi.cash/", src: "https://www.google.com/s2/favicons?domain=minisatoshi.cash&sz=128", caption: "MiniSatoshi", detail: "Community", description: "Beginner-friendly BCH guides and resources.", categories: ["Community"] },
-  { href: "https://bitcoincashuniversity.com/", src: "https://www.google.com/s2/favicons?domain=bitcoincashuniversity.com&sz=128", caption: "Bitcoin Cash University", detail: "Community", description: "Learn BCH with video tutorials and guides.", categories: ["Community"] },
-  { href: "https://helpme.cash/", src: "https://www.google.com/s2/favicons?domain=helpme.cash&sz=128", caption: "HelpMe.cash", detail: "Community", description: "Directory of Bitcoin Cash ecosystem links.", categories: ["Community"] },
-  { href: "https://awesomebitcoin.cash/", src: "https://www.google.com/s2/favicons?domain=awesomebitcoin.cash&sz=128", caption: "Awesome Bitcoin Cash", detail: "Community", description: "Community-curated directory of BCH projects.", categories: ["Community"] },
-  { href: "https://cashcompass-bch.vercel.app/#", src: "https://www.google.com/s2/favicons?domain=vercel.app&sz=128", caption: "CashCompass", detail: "Community", description: "Explore BCH wallets, DeFi, tokens, and tools.", categories: ["Community"] },
-  { href: "https://www.bestbchwallets.com/", src: "https://www.google.com/s2/favicons?domain=bestbchwallets.com&sz=128", caption: "Best BCH Wallets", detail: "Community", description: "Compare BCH wallets and find one that suits you.", categories: ["Community"] },
-  { href: "https://grokipedia.com/page/Bitcoin_Cash", src: "https://www.google.com/s2/favicons?domain=grokipedia.com&sz=128", caption: "Grokipedia: Bitcoin Cash", detail: "Community", description: "Overview of BCH history, technology, and adoption.", categories: ["Community"] },
-  { href: "https://read.cash", src: "https://www.google.com/s2/favicons?domain=read.cash&sz=128", caption: "Read.cash", detail: "Community", description: "Publish content and receive BCH tips.", categories: ["Community"] },
-  { href: "https://topics.cash/", src: "https://www.google.com/s2/favicons?domain=topics.cash&sz=128", caption: "Topics.cash", detail: "Community", description: "Share content and earn BCH contributions.", categories: ["Community"] },
-  { href: "https://bchnostr.com", src: "https://i.postimg.cc/Cx84BqXy/bchnostr.png", caption: "BCHNostr", detail: "Community", description: "Decentralized social networking with BCH tipping.", categories: ["Community"] },
-  { href: "https://munia.cash/", src: "https://www.google.com/s2/favicons?domain=munia.cash&sz=128", caption: "Munia.cash", detail: "Community", description: "BCH community platform with tipping tools.", categories: ["Community"] },
-  { href: "https://proof.munia.cash/", src: "https://www.google.com/s2/favicons?domain=munia.cash&sz=128", caption: "Proof.cash", detail: "Community", description: "Anchor data fingerprints on BCH for verifiable proof.", categories: ["Community"] },
+  {
+    href: "https://app.cauldron.quest/swap/b364e5e924bfd8570f8ab4b528bd69bf403f1ae915453b2ef578530d9fb39403",
+    src: "https://i.postimg.cc/28rFds1b/SOLO.jpg",
+    caption: "SOLO",
+    detail: "DeFi & CashTokens",
+    description: "Token stewardship for independent operators. Holders fund the infrastructure they believe in.",
+    categories: ["DeFi & CashTokens"],
+    activetokenTag: true
+  },
+  {
+    href: "https://nfts.bch.guru/purchase",
+    src: "https://i.postimg.cc/15Qbg29W/BCHGuru-NFTs.gif",
+    caption: "BCH Guru NFTs",
+    detail: "DeFi & CashTokens",
+    description: "BCH Guru tokens are unique, limited-edition, computer-generated artwork.",
+    categories: ["DeFi & CashTokens"],
+    activetokenTag: true
+  },
+  {
+    href: "https://app.cauldron.quest/swap/d9ab24ed15a7846cc3d9e004aa5cb976860f13dac1ead05784ee4f4622af96ea",
+    src: "https://i.postimg.cc/fRF9xwBZ/FURU.png",
+    caption: "FURU",
+    detail: "DeFi & CashTokens",
+    description: "FURU tokens are the official free-play tokens for the BCH Guru predictions platform.",
+    categories: ["DeFi & CashTokens"],
+    activetokenTag: true
+  },
+  {
+    href: "https://app.cauldron.quest/swap/7cb1787c32ad10ffc21bbf543c4514984e1f6593f7a0f9b9487af51a824fc37a",
+    src: "https://i.postimg.cc/ht43jGXy/MINTY.png",
+    caption: "MINTY",
+    detail: "DeFi & CashTokens",
+    description: "Community token tied to Minty AI sponsorship revenue.",
+    categories: ["DeFi & CashTokens"],
+    activetokenTag: true
+  },
+  { href: "https://trade.zano.org/dex/trading/773", src: "https://i.postimg.cc/NFvgWbx2/bitcoincash.png", caption: "BCHX", detail: "DeFi & CashTokens", description: "BCHX is a Confidential Asset representing Wrapped Bitcoin Cash on the Zano blockchain.", categories: ["DeFi & CashTokens"] },
+  { href: "https://cashmint.cash/collection/64d3417379b7a1d0da3a06f8df84debd2925ec793f2856e420b574ba6ea45a7c", src: "https://i.postimg.cc/wvw4TS6r/Chromatic-Taijitu.gif", caption: "ChromaticTaijitu", detail: "DeFi & CashTokens", description: "Own this collectible, unlock whitelist access, typically on the 1st.", categories: ["DeFi & CashTokens"] },
+  { href: "https://tapswap.cash", src: "https://www.google.com/s2/favicons?domain=tapswap.cash&sz=128", caption: "TapSwap", detail: "DeFi & CashTokens", description: "Trade BCH-based CashTokens and NFTs.", categories: ["DeFi & CashTokens"] },
+  { href: "https://cashmint.cash/", src: "https://www.google.com/s2/favicons?domain=cashmint.cash&sz=128", caption: "CashMint", detail: "DeFi & CashTokens", description: "Mint and showcase CashTokens NFTs.", categories: ["DeFi & CashTokens"] },
+  { href: "https://www.paytaca.com/token", src: "https://i.postimg.cc/3NTJtX7s/paytaca.png", caption: "Paytaca LIFT", detail: "DeFi & CashTokens", description: "Paytaca ecosystem token for features and governance.", categories: ["DeFi & CashTokens"] },
+  { href: "https://nwb.cash/", src: "https://www.google.com/s2/favicons?domain=nwb.cash&sz=128", caption: "NWB", detail: "DeFi & CashTokens", description: "CashTokens meme coin traded on Cauldron DEX.", categories: ["DeFi & CashTokens"] },
+  { href: "https://wrapped.cash/", src: "https://www.google.com/s2/favicons?domain=wrapped.cash&sz=128", caption: "WBCH (wrapped.cash)", detail: "DeFi & CashTokens", description: "Wrap BCH as a CashToken at a 1:1 ratio.", categories: ["DeFi & CashTokens"] },
+  { href: "https://res.cash/", src: "https://www.google.com/s2/favicons?domain=res.cash&sz=128", caption: "RES", detail: "DeFi & CashTokens", description: "Real-estate-backed CashToken with issuer-managed redemption.", categories: ["DeFi & CashTokens"] },
+  { href: "https://cashtokens.studio", src: "https://i.postimg.cc/zvvtbKx9/cash-Token-Studio.png", caption: "CashTokens Studio", detail: "DeFi & CashTokens", description: "Create fungible tokens and NFTs without code.", categories: ["DeFi & CashTokens"] },
+  { href: "https://bch.guru/", src: "https://i.postimg.cc/bNQsz9J4/gurulogo.png", caption: "BCH Guru", detail: "Games & Gambling", description: "On-chain BCH prediction game and CashTokens NFT collection.", categories: ["Games & Gambling"] },
+  { href: "https://qube.cash/", src: "https://www.google.com/s2/favicons?domain=qube.cash&sz=128", caption: "Qubes", detail: "DeFi & CashTokens", description: "Use CashToken NFTs to carry AI memory between models.", categories: ["DeFi & CashTokens"] },
+  { href: "https://www.tokenburner.cash/", src: "https://www.google.com/s2/favicons?domain=tokenburner.cash&sz=128", caption: "Token Burner", detail: "DeFi & CashTokens", description: "Permanently destroy BCH tokens or NFTs.", categories: ["DeFi & CashTokens"] },
+  { href: "https://chaingraph.cash/", src: "https://www.google.com/s2/favicons?domain=chaingraph.cash&sz=128", caption: "Chaingraph", detail: "Build & Run BCH", description: "BCH blockchain indexer with a GraphQL API.", categories: ["Build & Run BCH"] },
+  { href: "https://unspent.cash/", src: "https://i.postimg.cc/NGCPhCMB/unspent.png", caption: "Unspent.cash", detail: "DeFi & CashTokens", description: "Create perpetual contracts.", categories: ["DeFi & CashTokens"] },
+  { href: "https://ninjas.cash/", src: "https://www.google.com/s2/favicons?domain=ninjas.cash&sz=128", caption: "Cash Ninjas", detail: "DeFi & CashTokens", description: "BCH ninja NFT collection and open-source tools.", categories: ["DeFi & CashTokens"] },
+  { href: "https://bitcatsheroes.club/", src: "https://www.google.com/s2/favicons?domain=bitcatsheroes.club&sz=128", caption: "BitCats Heroes Club", detail: "DeFi & CashTokens", description: "10,000-piece CashTokens cat NFT collection.", categories: ["DeFi & CashTokens"] },
+  { href: "https://reapers.cash/", src: "https://www.google.com/s2/favicons?domain=reapers.cash&sz=128", caption: "The Reapers", detail: "DeFi & CashTokens", description: "BCH NFT collection migrated from SmartBCH.", categories: ["DeFi & CashTokens"] },
+  { href: "https://pepi.cash/", src: "https://www.google.com/s2/favicons?domain=pepi.cash&sz=128", caption: "PEPI", detail: "DeFi & CashTokens", description: "Hand-drawn frog NFT collection on CashTokens.", categories: ["DeFi & CashTokens"] },
+  { href: "https://bchpump.cash/pump", src: "https://www.google.com/s2/favicons?domain=bchpump.cash&sz=128", caption: "BCH Pump", detail: "DeFi & CashTokens", description: "Launch tokens permissionlessly on BCH.", categories: ["DeFi & CashTokens"] },
+  { href: "https://stickers.cash/", src: "https://www.google.com/s2/favicons?domain=stickers.cash&sz=128", caption: "Stickers.cash", detail: "DeFi & CashTokens", description: "Create and trade BCH sticker NFTs.", categories: ["DeFi & CashTokens"] },
 
-  { href: "https://coinmarketcap.com/", src: "https://www.google.com/s2/favicons?domain=coinmarketcap.com&sz=128", caption: "CoinMarketCap", detail: "Other", description: "Track BCH price, market cap, and trading volume.", categories: ["Other"] },
-  { href: "https://www.coingecko.com/", src: "https://www.google.com/s2/favicons?domain=coingecko.com&sz=128", caption: "CoinGecko", detail: "Other", description: "View BCH prices, market depth, and exchange data.", categories: ["Other"] },
-  { href: "https://www.coinglass.com/", src: "https://www.google.com/s2/favicons?domain=coinglass.com&sz=128", caption: "Coinglass", detail: "Other", description: "Explore crypto derivatives, liquidations, and funding rates.", categories: ["Other"] },
-  { href: "https://tokenaut.cash/", src: "https://i.postimg.cc/7PtQvt6k/tokenaut.png", caption: "Tokenaut.cash", detail: "CashTokens", description: "Browse CashTokens DeFi and NFT projects.", categories: ["CashTokens"] },
-  { href: "https://fusionstats.redteam.cash/", src: "https://i.postimg.cc/pdVDHXR0/cashfusionstats.png", caption: "CashFusion Stats", detail: "Privacy", description: "Track CashFusion activity and BCH privacy metrics.", categories: ["Privacy"] },
-  { href: "https://atlas.bch-1.org/", src: "https://www.google.com/s2/favicons?domain=bch-1.org&sz=128", caption: "BCH-1 Atlas", detail: "Infrastructure", description: "Visualize BCH nodes, connections, and network health.", categories: ["Infrastructure"] },
-  { href: "https://jochen-hoenicke.de/queue/#BCH,1w,count", src: "https://www.google.com/s2/favicons?domain=jochen-hoenicke.de&sz=128", caption: "Johoe's Bitcoin Mempool Statistics", detail: "Explorer", description: "View BCH mempool transactions and fee rates.", categories: ["Explorer"] },
-  { href: "https://nano-gpt.com/invite/iFUNmtR4", src: "https://www.google.com/s2/favicons?domain=nano-gpt.com&sz=128", caption: "NanoGPT", detail: "Merchants", description: "Pay for access to multiple AI models with BCH.", categories: ["Merchants"] },
-  { href: "https://haveibeenpwned.com/", src: "https://www.google.com/s2/favicons?domain=haveibeenpwned.com&sz=128", caption: "Have I Been Pwned", detail: "Other", description: "Check whether your email appears in known data breaches.", categories: ["Other"] },
-  { href: "https://jogs.one/", src: "https://www.google.com/s2/favicons?domain=jogs.one&sz=128", caption: "JOGS.one", detail: "Other", description: "Open-access surgery journal accepting BCH payments.", categories: ["Other"] },
-  { href: "https://txlab.cash/", src: "https://www.google.com/s2/favicons?domain=txlab.cash&sz=128", caption: "txlab.cash", detail: "Developer tools", description: "Learn BCH and simulate transactions on mainnet or Chipnet.", categories: ["Developer tools"] },
-  { href: "https://mfi.ltd/", src: "https://www.google.com/s2/favicons?domain=mfi.ltd&sz=128", caption: "mF International Limited", detail: "Other", description: "Hong Kong financial group pursuing BCH treasury and mining.", categories: ["Other"] },
-  { href: "https://bitcoincashpodcast.com", src: "https://www.google.com/s2/favicons?domain=bitcoincashpodcast.com&sz=128", caption: "The Bitcoin Cash Podcast", detail: "Community", description: "Weekly conversations about BCH and its ecosystem.", categories: ["Community"] },
-  { href: "https://laeconomiap2p.com/", src: "https://www.google.com/s2/favicons?domain=laeconomiap2p.com&sz=128", caption: "La Economía P2P", detail: "Community", description: "Spanish-language podcast about BCH and P2P economics.", categories: ["Community"] },
-  { href: "https://www.youtube.com/@bchexplore", src: "https://www.google.com/s2/favicons?domain=youtube.com&sz=128", caption: "BCH Explore", detail: "Community", description: "Videos exploring peer-to-peer electronic cash.", categories: ["Community"] },
-  { href: "https://substack.com/@thebchbullet", src: "https://www.google.com/s2/favicons?domain=substack.com&sz=128", caption: "The BCH Bullet", detail: "Community", description: "Weekly roundup of Bitcoin Cash ecosystem news.", categories: ["Community"] },
-  { href: "https://cashfusion.org/", src: "https://i.postimg.cc/6pMQ048h/Cash-Fusion.png", caption: "CashFusion", detail: "Privacy", description: "Improve BCH transaction privacy by combining payments.", categories: ["Privacy"] },
-  { href: "https://cashshuffle.org/", src: "https://www.google.com/s2/favicons?domain=cashshuffle.org&sz=128", caption: "CashShuffle", detail: "Privacy", description: "Decentralized protocol for mixing BCH transactions.", categories: ["Privacy"] },
+  { href: "https://nebbyville.github.io/club/", src: "https://i.postimg.cc/G3T4sHM8/Nebby.webp", caption: "Nebbyville", detail: "Learn & Connect", description: "A community guide to Bitcoin Cash.", categories: ["Learn & Connect"] },
+  { href: "https://bitcoincash.org", src: "https://www.google.com/s2/favicons?domain=bitcoincash.org&sz=128", caption: "BitcoinCash.org", detail: "Learn & Connect", description: "BCH guides, specifications, and getting-started resources.", categories: ["Learn & Connect"] },
+  { href: "https://cashtokens.org/", src: "https://www.google.com/s2/favicons?domain=cashtokens.org&sz=128", caption: "CashTokens.org", detail: "DeFi & CashTokens", description: "Official guide to the BCH CashTokens protocol.", categories: ["DeFi & CashTokens"] },
+  { href: "https://discover.cash/", src: "https://www.google.com/s2/favicons?domain=discover.cash&sz=128", caption: "Discover.cash", detail: "Learn & Connect", description: "Explore apps, services, and tools built on BCH.", categories: ["Learn & Connect"] },
+  { href: "https://bchwebring.com/", src: "https://www.google.com/s2/favicons?domain=bchwebring.com&sz=128", caption: "BCH Webring", detail: "Learn & Connect", description: "Discover Bitcoin Cash websites through a shared link ring.", categories: ["Learn & Connect"] },
+  { href: "https://bchfaq.com/", src: "https://www.google.com/s2/favicons?domain=bchfaq.com&sz=128", caption: "Bitcoin Cash FAQ", detail: "Learn & Connect", description: "Answers to common Bitcoin Cash questions.", categories: ["Learn & Connect"] },
+  { href: "https://minisatoshi.cash/", src: "https://www.google.com/s2/favicons?domain=minisatoshi.cash&sz=128", caption: "MiniSatoshi", detail: "Learn & Connect", description: "Beginner-friendly BCH guides and resources.", categories: ["Learn & Connect"] },
+  { href: "https://bitcoincashuniversity.com/", src: "https://www.google.com/s2/favicons?domain=bitcoincashuniversity.com&sz=128", caption: "Bitcoin Cash University", detail: "Learn & Connect", description: "Learn BCH with video tutorials and guides.", categories: ["Learn & Connect"] },
+  { href: "https://helpme.cash/", src: "https://www.google.com/s2/favicons?domain=helpme.cash&sz=128", caption: "HelpMe.cash", detail: "Learn & Connect", description: "Directory of Bitcoin Cash ecosystem links.", categories: ["Learn & Connect"] },
+  { href: "https://awesomebitcoin.cash/", src: "https://www.google.com/s2/favicons?domain=awesomebitcoin.cash&sz=128", caption: "Awesome Bitcoin Cash", detail: "Learn & Connect", description: "Community-curated directory of BCH projects.", categories: ["Learn & Connect"] },
+  { href: "https://cashcompass-bch.vercel.app/#", src: "https://www.google.com/s2/favicons?domain=vercel.app&sz=128", caption: "CashCompass", detail: "Learn & Connect", description: "Explore BCH wallets, DeFi, tokens, and tools.", categories: ["Learn & Connect"] },
+  { href: "https://www.bestbchwallets.com/", src: "https://www.google.com/s2/favicons?domain=bestbchwallets.com&sz=128", caption: "Best BCH Wallets", detail: "Wallets & Security", description: "Compare BCH wallets and find one that suits you.", categories: ["Wallets & Security"] },
+  { href: "https://grokipedia.com/page/Bitcoin_Cash", src: "https://www.google.com/s2/favicons?domain=grokipedia.com&sz=128", caption: "Grokipedia: Bitcoin Cash", detail: "Learn & Connect", description: "Overview of BCH history, technology, and adoption.", categories: ["Learn & Connect"] },
+  { href: "https://read.cash", src: "https://www.google.com/s2/favicons?domain=read.cash&sz=128", caption: "Read.cash", detail: "Learn & Connect", description: "Publish content and receive BCH tips.", categories: ["Learn & Connect"] },
+  { href: "https://topics.cash/", src: "https://www.google.com/s2/favicons?domain=topics.cash&sz=128", caption: "Topics.cash", detail: "Learn & Connect", description: "Share content and earn BCH contributions.", categories: ["Learn & Connect"] },
+  { href: "https://bchnostr.com", src: "https://i.postimg.cc/Cx84BqXy/bchnostr.png", caption: "BCHNostr", detail: "Learn & Connect", description: "Decentralized social networking with BCH tipping.", categories: ["Learn & Connect"] },
+  { href: "https://munia.cash/", src: "https://www.google.com/s2/favicons?domain=munia.cash&sz=128", caption: "Munia.cash", detail: "Learn & Connect", description: "BCH community platform with tipping tools.", categories: ["Learn & Connect"] },
+  { href: "https://proof.munia.cash/", src: "https://www.google.com/s2/favicons?domain=munia.cash&sz=128", caption: "Proof.cash", detail: "Build & Run BCH", description: "Anchor data fingerprints on BCH for verifiable proof.", categories: ["Build & Run BCH"] },
 
-  { href: "https://lithosprotocol.org/", src: "https://i.postimg.cc/MTNDFGMN/LITHOS.jpg", caption: "LITHOS", detail: "Infrastructure", description: "Decentralized on-chain mining-pool protocol. Miners build their own blocks, prove work with NISPs, and get paid by smart contracts—no central operator. R&D for Bitcoin implementations.", categories: ["Infrastructure"] },
-  { href: "https://www.namecheap.com/", src: "https://www.google.com/s2/favicons?domain=namecheap.com&sz=128", caption: "Namecheap", detail: "Merchants", description: "Register domains and buy hosting with BCH.", categories: ["Merchants"] },
-  { href: "https://btcvps.com/", src: "https://www.google.com/s2/favicons?domain=btcvps.com&sz=128", caption: "BTCVPS", detail: "Infrastructure", description: "Privacy-focused VPS hosting accepting BCH.", categories: ["Infrastructure"] },
-  { href: "https://www.vultr.com/", src: "https://www.google.com/s2/favicons?domain=vultr.com&sz=128", caption: "Vultr", detail: "Infrastructure", description: "Global cloud VPS provider accepting BCH.", categories: ["Infrastructure"] },
-  { href: "https://mullvad.net/", src: "https://www.google.com/s2/favicons?domain=mullvad.net&sz=128", caption: "Mullvad VPN", detail: "Privacy", description: "Privacy-focused VPN accepting BCH.", categories: ["Privacy"] },
-  { href: "https://www.privateinternetaccess.com/", src: "https://www.google.com/s2/favicons?domain=privateinternetaccess.com&sz=128", caption: "PIA VPN", detail: "Privacy", description: "No-logs VPN service accepting BCH.", categories: ["Privacy"] },
-  { href: "https://bugs.cash/", src: "https://www.google.com/s2/favicons?domain=bugs.cash&sz=128", caption: "Bugs.cash", detail: "Gaming", description: "Multiplayer browser game with BCH wallet integration.", categories: ["Gaming"] },
-  { href: "https://purelypeer.cash/", src: "https://www.google.com/s2/favicons?domain=purelypeer.cash&sz=128", caption: "PurelyPeer", detail: "Gaming", description: "Find real-world BCH cashdrops with a non-custodial wallet.", categories: ["Gaming"] },
-  { href: "https://satoshi.txlab.cash/", src: "https://www.google.com/s2/favicons?domain=txlab.cash&sz=128", caption: "Satoshi's Coins", detail: "Gaming", description: "AI challenge game with an on-chain BCH prize pool.", categories: ["Gaming"] },
-  { href: "https://www.kepler22b.xyz/", src: "https://www.google.com/s2/favicons?domain=kepler22b.xyz&sz=128", caption: "Kepler-22b", detail: "Gaming", description: "BCH-connected colony-building game.", categories: ["Gaming"] },
-  { href: "https://trypaysats.xyz/", src: "https://www.google.com/s2/favicons?domain=trypaysats.xyz&sz=128", caption: "PaySats", detail: "Merchants", description: "Pay for African airtime, internet, and utilities with BCH.", categories: ["Merchants"] },
-  { href: "https://afifthofgaming.com/session/referral/c772edd5-b8cd-4e85-b11e-0e9ffb1fabf8", src: "https://www.google.com/s2/favicons?domain=afifthofgaming.com&sz=128", caption: "A Fifth of Gaming", detail: "Gaming", description: "Gaming tournaments, leaderboards, and communities.", categories: ["Gaming"] },
-  { href: "https://cauldronradar.cash/", src: "https://www.google.com/s2/favicons?domain=cauldronradar.cash&sz=128", caption: "Cauldron Radar", detail: "DeFi", description: "Track CashToken DeFi activity on BCH.", categories: ["DeFi"] },
-  { href: "https://www.consensus.cash/", src: "https://www.google.com/s2/favicons?domain=consensus.cash&sz=128", caption: "Consensus.cash", detail: "Community", description: "Track community views on BCH upgrades and proposals.", categories: ["Community"] },
-  { href: "https://www.coin-spectrum.com/", src: "https://www.google.com/s2/favicons?domain=coin-spectrum.com&sz=128", caption: "CoinSpectrum", detail: "Other", description: "Compare crypto market rankings, market caps, and hashrates.", categories: ["Other"] },
-  { href: "https://2miners.com/solo-bch-mining-pool", src: "https://www.google.com/s2/favicons?domain=2miners.com&sz=128", caption: "2Miners BCH Solo Pool", detail: "Infrastructure", description: "Mine BCH solo and keep the block reward.", categories: ["Infrastructure"] },
-  { href: "https://bch.solopool.org/", src: "https://www.google.com/s2/favicons?domain=solopool.org&sz=128", caption: "BCH Solo Pool", detail: "Infrastructure", description: "Solo mine BCH for a chance at the full block reward.", categories: ["Infrastructure"] },
-  { href: "https://bitcoincashnode.org/en/", src: "https://www.google.com/s2/favicons?domain=bitcoincashnode.org&sz=128", caption: "Bitcoin Cash Node (BCHN)", detail: "Infrastructure", description: "Open-source, miner-friendly BCH full node.", categories: ["Infrastructure"] },
-  { href: "https://fulcrumserver.org/", src: "https://www.google.com/s2/favicons?domain=fulcrumserver.org&sz=128", caption: "Fulcrum", detail: "Infrastructure", description: "Fast Electrum-compatible server for BCH and other chains.", categories: ["Infrastructure"] },
-  { href: "https://kth.cash/", src: "https://i.postimg.cc/x18d9jt0/knuth.jpg", caption: "Knuth", detail: "Infrastructure", description: "High-performance BCH node with multi-language libraries.", categories: ["Infrastructure"] },
-  { href: "https://bchd.cash/", src: "https://www.google.com/s2/favicons?domain=bchd.cash&sz=128", caption: "BCHD", detail: "Infrastructure", description: "Go-based BCH full node with indexing and gRPC API.", categories: ["Infrastructure"] },
-  { href: "https://flowee.org/", src: "https://www.google.com/s2/favicons?domain=flowee.org&sz=128", caption: "Flowee the Hub", detail: "Infrastructure", description: "BCH node with payment APIs, indexing, and testing tools.", categories: ["Infrastructure"] },
-  { href: "https://bitcoinverde.org/", src: "https://www.google.com/s2/favicons?domain=bitcoinverde.org&sz=128", caption: "Bitcoin Verde", detail: "Infrastructure", description: "Java-based BCH node, explorer, and developer library.", categories: ["Infrastructure"] },
-  { href: "https://github.com/PayButton/bchc", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "BCHC", detail: "Infrastructure", description: "High-performance BCH node and application indexer.", categories: ["Infrastructure"] },
+  { href: "https://coinmarketcap.com/", src: "https://www.google.com/s2/favicons?domain=coinmarketcap.com&sz=128", caption: "CoinMarketCap", detail: "Explore & Track", description: "Track BCH price, market cap, and trading volume.", categories: ["Explore & Track"] },
+  { href: "https://www.coingecko.com/", src: "https://www.google.com/s2/favicons?domain=coingecko.com&sz=128", caption: "CoinGecko", detail: "Explore & Track", description: "View BCH prices, market depth, and exchange data.", categories: ["Explore & Track"] },
+  { href: "https://www.coinglass.com/", src: "https://www.google.com/s2/favicons?domain=coinglass.com&sz=128", caption: "Coinglass", detail: "Explore & Track", description: "Explore crypto derivatives, liquidations, and funding rates.", categories: ["Explore & Track"] },
+  { href: "https://tokenaut.cash/", src: "https://i.postimg.cc/7PtQvt6k/tokenaut.png", caption: "Tokenaut.cash", detail: "DeFi & CashTokens", description: "Browse CashTokens DeFi and NFT projects.", categories: ["DeFi & CashTokens"] },
+  { href: "https://fusionstats.redteam.cash/", src: "https://i.postimg.cc/pdVDHXR0/cashfusionstats.png", caption: "CashFusion Stats", detail: "Wallets & Security", description: "Track CashFusion activity and BCH privacy metrics.", categories: ["Wallets & Security"] },
+  { href: "https://atlas.bch-1.org/", src: "https://www.google.com/s2/favicons?domain=bch-1.org&sz=128", caption: "BCH-1 Atlas", detail: "Build & Run BCH", description: "Visualize BCH nodes, connections, and network health.", categories: ["Build & Run BCH"] },
+  { href: "https://jochen-hoenicke.de/queue/#BCH,1w,count", src: "https://www.google.com/s2/favicons?domain=jochen-hoenicke.de&sz=128", caption: "Johoe's Bitcoin Mempool Statistics", detail: "Explore & Track", description: "View BCH mempool transactions and fee rates.", categories: ["Explore & Track"] },
+  { href: "https://nano-gpt.com/invite/iFUNmtR4", src: "https://www.google.com/s2/favicons?domain=nano-gpt.com&sz=128", caption: "NanoGPT", detail: "Spend & Accept BCH", description: "Pay for access to multiple AI models with BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://haveibeenpwned.com/", src: "https://www.google.com/s2/favicons?domain=haveibeenpwned.com&sz=128", caption: "Have I Been Pwned", detail: "Wallets & Security", description: "Check whether your email appears in known data breaches.", categories: ["Wallets & Security"] },
+  { href: "https://jogs.one/", src: "https://www.google.com/s2/favicons?domain=jogs.one&sz=128", caption: "JOGS.one", detail: "Learn & Connect", description: "Open-access surgery journal accepting BCH payments.", categories: ["Learn & Connect"] },
+  { href: "https://txlab.cash/", src: "https://www.google.com/s2/favicons?domain=txlab.cash&sz=128", caption: "txlab.cash", detail: "Build & Run BCH", description: "Learn BCH and simulate transactions on mainnet or Chipnet.", categories: ["Build & Run BCH"] },
+  { href: "https://mfi.ltd/", src: "https://www.google.com/s2/favicons?domain=mfi.ltd&sz=128", caption: "mF International Limited", detail: "Learn & Connect", description: "Hong Kong financial group pursuing BCH treasury and mining.", categories: ["Learn & Connect"] },
+  { href: "https://bitcoincashpodcast.com", src: "https://www.google.com/s2/favicons?domain=bitcoincashpodcast.com&sz=128", caption: "The Bitcoin Cash Podcast", detail: "Learn & Connect", description: "Weekly conversations about BCH and its ecosystem.", categories: ["Learn & Connect"] },
+  { href: "https://laeconomiap2p.com/", src: "https://www.google.com/s2/favicons?domain=laeconomiap2p.com&sz=128", caption: "La Economía P2P", detail: "Learn & Connect", description: "Spanish-language podcast about BCH and P2P economics.", categories: ["Learn & Connect"] },
+  { href: "https://www.youtube.com/@bchexplore", src: "https://www.google.com/s2/favicons?domain=youtube.com&sz=128", caption: "BCH Explore", detail: "Learn & Connect", description: "Videos exploring peer-to-peer electronic cash.", categories: ["Learn & Connect"] },
+  { href: "https://substack.com/@thebchbullet", src: "https://www.google.com/s2/favicons?domain=substack.com&sz=128", caption: "The BCH Bullet", detail: "Learn & Connect", description: "Weekly roundup of Bitcoin Cash ecosystem news.", categories: ["Learn & Connect"] },
+  { href: "https://cashfusion.org/", src: "https://i.postimg.cc/6pMQ048h/Cash-Fusion.png", caption: "CashFusion", detail: "Wallets & Security", description: "Improve BCH transaction privacy by combining payments.", categories: ["Wallets & Security"] },
+  { href: "https://cashshuffle.org/", src: "https://www.google.com/s2/favicons?domain=cashshuffle.org&sz=128", caption: "CashShuffle", detail: "Wallets & Security", description: "Decentralized protocol for mixing BCH transactions.", categories: ["Wallets & Security"] },
 
-  { href: "https://t.me/furuplay", src: "https://i.postimg.cc/3JPZQF0p/rockpaperscissors.jpg", caption: "Furu Play", detail: "Community", description: "Telegram group for FURU, Rock, Paper, Scissors.", categories: ["Community"] },        
-  { href: "https://bliss.cash/2026", src: "https://www.google.com/s2/favicons?domain=bliss.cash&sz=128", caption: "BCH Bliss", detail: "Community", description: "Annual Bitcoin Cash developer conference in Slovenia.", categories: ["Community"] },
-  { href: "https://www.cash3conf.com/", src: "https://www.google.com/s2/favicons?domain=cash3conf.com&sz=128", caption: "Cash 3.0 Conference", detail: "Community", description: "Paytaca-hosted conference on BCH adoption.", categories: ["Community"] },
-  { href: "https://www.bitcoincashargentina.com/", src: "https://www.google.com/s2/favicons?domain=bitcoincashargentina.com&sz=128", caption: "BCH Argentina", detail: "Community", description: "Argentine BCH community with events and meetups.", categories: ["Community"] },
-  { href: "https://bchcity.com/", src: "https://www.google.com/s2/favicons?domain=bchcity.com&sz=128", caption: "Bitcoin Cash City", detail: "Community", description: "North Queensland hub for real-world BCH payments.", categories: ["Community"] },
-  { href: "https://campusconnect-delta-henna.vercel.app/", src: "https://www.google.com/s2/favicons?domain=vercel.app&sz=128", caption: "BCH Campus Connect", detail: "Community", description: "Promotes BCH education and adoption on campuses.", categories: ["Community"] },
-  { href: "https://www.bchbuilders.online/", src: "https://www.google.com/s2/favicons?domain=bchbuilders.online&sz=128", caption: "BitcoinCash Nigeria", detail: "Community", description: "Nigerian community promoting BCH education and use.", categories: ["Community"] },
-  { href: "https://krepresent.com/", src: "https://i.postimg.cc/Cx7FWwvV/krepresent.jpg", caption: "K REPRESENT", detail: "Community", description: "Taiwan rap battle league accepting BCH payments.", categories: ["Community"] },
-  { href: "https://bitcoincashresearch.org/", src: "https://www.google.com/s2/favicons?domain=bitcoincashresearch.org&sz=128", caption: "Bitcoin Cash Research", detail: "Community", description: "Discuss BCH technical research and upgrades.", categories: ["Community"] },
-  { href: "https://forum.bitcoincash.tokyo/", src: "https://www.google.com/s2/favicons?domain=bitcoincash.tokyo&sz=128", caption: "Bitcoin Cash Tokyo Forum", detail: "Community", description: "Japanese and English BCH community forum.", categories: ["Community"] },
-  { href: "https://www.reddit.com/r/btc/", src: "https://i.postimg.cc/V6MWkZ0X/reddit.png", caption: "r/btc", detail: "Community", description: "Free-speech community focused on Bitcoin Cash.", categories: ["Community"] },
-  { href: "https://reddit.com/r/bitcoincash", src: "https://i.postimg.cc/V6MWkZ0X/reddit.png", caption: "r/Bitcoincash", detail: "Community", description: "Active Reddit community for BCH discussion.", categories: ["Community"] },
-  { href: "https://www.reddit.com/r/cashtokens/", src: "https://i.postimg.cc/V6MWkZ0X/reddit.png", caption: "r/cashtokens", detail: "Community", description: "Discuss CashTokens projects and development.", categories: ["Community"] },
-  { href: "https://www.ptt.cc/bbs/DigiCurrency/index.html", src: "https://www.google.com/s2/favicons?domain=ptt.cc&sz=128", caption: "DigiCurrency", detail: "Community", description: "Taiwanese forum for cryptocurrency discussion.", categories: ["Community"] },
-  { href: "https://t.me/bitcoincash", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "Bitcoin Cash (BCH)", detail: "Community", description: "Large English-language Bitcoin Cash Telegram group.", categories: ["Community"] },
-  { href: "https://memo.cash", src: "https://www.google.com/s2/favicons?domain=memo.cash&sz=128", caption: "Memo.cash", detail: "Community", description: "Post permanently on BCH's on-chain social platform.", categories: ["Community"] },
-  { href: "https://tipbot.cash/", src: "https://www.google.com/s2/favicons?domain=tipbot.cash&sz=128", caption: "BCH Tip Bot", detail: "Community", description: "Send and manage BCH tips on X.", categories: ["Community"] },
-  { href: "https://www.ptt.cc/bbs/Bitcoiners/index.html", src: "https://www.google.com/s2/favicons?domain=ptt.cc&sz=128", caption: "", detail: "Community", description: "Taiwanese forum for Bitcoin and BCH discussion.", categories: ["Community"] },
-  { href: "https://bquest.cash/", src: "https://www.google.com/s2/favicons?domain=bquest.cash&sz=128", caption: "BQuest.cash", detail: "Community", description: "BCH onboarding and rewards through social identities.", categories: ["Community"] },
-  { href: "https://t.me/bchbuilders", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "BCH Devs & Builders", detail: "Community", description: "Telegram group for BCH developers and builders.", categories: ["Community"] },
-  { href: "https://t.me/cashtoken_devs", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "CashToken Devs", detail: "Community", description: "Telegram group for CashTokens developers.", categories: ["Community"] },
-  { href: "https://t.me/BCHFreeForAll", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "BCH Free For All", detail: "Community", description: "Open Telegram discussion for all things BCH.", categories: ["Community"] },
-  { href: "https://t.me/bchpricechannel", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "BCH (Big Costco Hotdog) Price Talk", detail: "Community", description: "Telegram chat about BCH prices and markets.", categories: ["Community"] },
-  { href: "https://t.me/asicseerpool", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "AsicSeer Pool Software for BCH", detail: "Community", description: "Telegram group for AsicSeer mining pool users.", categories: ["Community"] },
-  { href: "https://t.me/bchdevsbuilders", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "BCH Innovator Squad v1.337.3", detail: "Community", description: "Telegram group for BCH builders and project discussion.", categories: ["Community"] },
+  { href: "https://lithosprotocol.org/", src: "https://i.postimg.cc/MTNDFGMN/LITHOS.jpg", caption: "LITHOS", detail: "Build & Run BCH", description: "Decentralized on-chain mining-pool protocol. Miners build their own blocks, prove work with NISPs, and get paid by smart contracts—no central operator. R&D for Bitcoin implementations.", categories: ["Build & Run BCH"] },
+  { href: "https://www.namecheap.com/", src: "https://www.google.com/s2/favicons?domain=namecheap.com&sz=128", caption: "Namecheap", detail: "Spend & Accept BCH", description: "Register domains and buy hosting with BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://btcvps.com/", src: "https://www.google.com/s2/favicons?domain=btcvps.com&sz=128", caption: "BTCVPS", detail: "Build & Run BCH", description: "Privacy-focused VPS hosting accepting BCH.", categories: ["Build & Run BCH"] },
+  { href: "https://www.vultr.com/", src: "https://www.google.com/s2/favicons?domain=vultr.com&sz=128", caption: "Vultr", detail: "Build & Run BCH", description: "Global cloud VPS provider accepting BCH.", categories: ["Build & Run BCH"] },
+  { href: "https://mullvad.net/", src: "https://www.google.com/s2/favicons?domain=mullvad.net&sz=128", caption: "Mullvad VPN", detail: "Wallets & Security", description: "Privacy-focused VPN accepting BCH.", categories: ["Wallets & Security"] },
+  { href: "https://www.privateinternetaccess.com/", src: "https://www.google.com/s2/favicons?domain=privateinternetaccess.com&sz=128", caption: "PIA VPN", detail: "Wallets & Security", description: "No-logs VPN service accepting BCH.", categories: ["Wallets & Security"] },
+  { href: "https://bugs.cash/", src: "https://www.google.com/s2/favicons?domain=bugs.cash&sz=128", caption: "Bugs.cash", detail: "Games & Gambling", description: "Multiplayer browser game with BCH wallet integration.", categories: ["Games & Gambling"] },
+  { href: "https://purelypeer.cash/", src: "https://www.google.com/s2/favicons?domain=purelypeer.cash&sz=128", caption: "PurelyPeer", detail: "Games & Gambling", description: "Find real-world BCH cashdrops with a non-custodial wallet.", categories: ["Games & Gambling"] },
+  { href: "https://satoshi.txlab.cash/", src: "https://www.google.com/s2/favicons?domain=txlab.cash&sz=128", caption: "Satoshi's Coins", detail: "Games & Gambling", description: "AI challenge game with an on-chain BCH prize pool.", categories: ["Games & Gambling"] },
+  { href: "https://www.kepler22b.xyz/", src: "https://www.google.com/s2/favicons?domain=kepler22b.xyz&sz=128", caption: "Kepler-22b", detail: "Games & Gambling", description: "BCH-connected colony-building game.", categories: ["Games & Gambling"] },
+  { href: "https://trypaysats.xyz/", src: "https://www.google.com/s2/favicons?domain=trypaysats.xyz&sz=128", caption: "PaySats", detail: "Spend & Accept BCH", description: "Pay for African airtime, internet, and utilities with BCH.", categories: ["Spend & Accept BCH"] },
+  { href: "https://afifthofgaming.com/session/referral/c772edd5-b8cd-4e85-b11e-0e9ffb1fabf8", src: "https://www.google.com/s2/favicons?domain=afifthofgaming.com&sz=128", caption: "A Fifth of Gaming", detail: "Games & Gambling", description: "Gaming tournaments, leaderboards, and communities.", categories: ["Games & Gambling"] },
+  { href: "https://cauldronradar.cash/", src: "https://www.google.com/s2/favicons?domain=cauldronradar.cash&sz=128", caption: "Cauldron Radar", detail: "DeFi & CashTokens", description: "Track CashToken DeFi activity on BCH.", categories: ["DeFi & CashTokens"] },
+  { href: "https://www.consensus.cash/", src: "https://www.google.com/s2/favicons?domain=consensus.cash&sz=128", caption: "Consensus.cash", detail: "Learn & Connect", description: "Track community views on BCH upgrades and proposals.", categories: ["Learn & Connect"] },
+  { href: "https://www.coin-spectrum.com/", src: "https://www.google.com/s2/favicons?domain=coin-spectrum.com&sz=128", caption: "CoinSpectrum", detail: "Explore & Track", description: "Compare crypto market rankings, market caps, and hashrates.", categories: ["Explore & Track"] },
+  { href: "https://2miners.com/solo-bch-mining-pool", src: "https://www.google.com/s2/favicons?domain=2miners.com&sz=128", caption: "2Miners BCH Solo Pool", detail: "Build & Run BCH", description: "Mine BCH solo and keep the block reward.", categories: ["Build & Run BCH"] },
+  { href: "https://bch.solopool.org/", src: "https://www.google.com/s2/favicons?domain=solopool.org&sz=128", caption: "BCH Solo Pool", detail: "Build & Run BCH", description: "Solo mine BCH for a chance at the full block reward.", categories: ["Build & Run BCH"] },
+  { href: "https://bitcoincashnode.org/en/", src: "https://www.google.com/s2/favicons?domain=bitcoincashnode.org&sz=128", caption: "Bitcoin Cash Node (BCHN)", detail: "Build & Run BCH", description: "Open-source, miner-friendly BCH full node.", categories: ["Build & Run BCH"] },
+  { href: "https://fulcrumserver.org/", src: "https://www.google.com/s2/favicons?domain=fulcrumserver.org&sz=128", caption: "Fulcrum", detail: "Build & Run BCH", description: "Fast Electrum-compatible server for BCH and other chains.", categories: ["Build & Run BCH"] },
+  { href: "https://kth.cash/", src: "https://i.postimg.cc/x18d9jt0/knuth.jpg", caption: "Knuth", detail: "Build & Run BCH", description: "High-performance BCH node with multi-language libraries.", categories: ["Build & Run BCH"] },
+  { href: "https://bchd.cash/", src: "https://www.google.com/s2/favicons?domain=bchd.cash&sz=128", caption: "BCHD", detail: "Build & Run BCH", description: "Go-based BCH full node with indexing and gRPC API.", categories: ["Build & Run BCH"] },
+  { href: "https://flowee.org/", src: "https://www.google.com/s2/favicons?domain=flowee.org&sz=128", caption: "Flowee the Hub", detail: "Build & Run BCH", description: "BCH node with payment APIs, indexing, and testing tools.", categories: ["Build & Run BCH"] },
+  { href: "https://bitcoinverde.org/", src: "https://www.google.com/s2/favicons?domain=bitcoinverde.org&sz=128", caption: "Bitcoin Verde", detail: "Build & Run BCH", description: "Java-based BCH node, explorer, and developer library.", categories: ["Build & Run BCH"] },
+  { href: "https://github.com/PayButton/bchc", src: "https://www.google.com/s2/favicons?domain=github.com&sz=128", caption: "BCHC", detail: "Build & Run BCH", description: "High-performance BCH node and application indexer.", categories: ["Build & Run BCH"] },
 
-  { href: "https://www.hijackingbitcoin.com", src: "https://i.postimg.cc/76YYYb3M/hijackingbtc.png", caption: "Hijacking Bitcoin", detail: "Community", description: "How insiders reshaped digital currency—and challenged its promise of freedom.", categories: ["Community"] },
-  { href: "https://whycryptocurrencies.com/", src: "https://www.google.com/s2/favicons?domain=whycryptocurrencies.com&sz=128", caption: "Why Cryptocurrencies?", detail: "Community", description: "Free book exploring cryptocurrency and BCH use cases.", categories: ["Community"] },
-  { href: "https://vultisig.com/", src: "https://www.google.com/s2/favicons?domain=vultisig.com&sz=128", caption: "Vultisig", detail: "Wallets", description: "Open-source, seedless multi-chain wallet supporting BCH.", categories: ["Wallets"] },
-  { href: "https://biorlabs.com/", src: "https://www.google.com/s2/favicons?domain=biorlabs.com&sz=128", caption: "BiorVault", detail: "Wallets", description: "Self-custody wallet with cross-chain swaps, DeFi, and CashTokens.", categories: ["Wallets"] },
-  { href: "https://agentmarket.cash/", src: "https://i.postimg.cc/J4tBxw6L/agentmarket.png", caption: "AgentMarket", detail: "Merchants", description: "BCH marketplace designed for AI agents.", categories: ["Merchants"] },
-  { href: "https://scibizinformatics.com/", src: "https://www.google.com/s2/favicons?domain=scibizinformatics.com&sz=128", caption: "SciBiz Informatics", detail: "Projects", description: "Technology company behind Paytaca and PurelyPeer.", categories: ["Projects"] },
-  { href: "https://letsexchange.io/?ref_id=5W3LbK9p0u1lTE15", src: "https://www.google.com/s2/favicons?domain=letsexchange.io&sz=128", caption: "LetsExchange", detail: "Exchanges", description: "Swap BCH with thousands of assets, without an account.", categories: ["Exchanges"] },
-  { href: "https://freedomnames.org/", src: "https://www.google.com/s2/favicons?domain=freedomnames.org&sz=128", caption: "Freedom Names", detail: "Projects", description: "Decentralized naming system with optional BCH ownership.", categories: ["Projects"] },
-  { href: "https://www.codevalley.com/", src: "https://www.google.com/s2/favicons?domain=codevalley.com&sz=128", caption: "Code Valley", detail: "Developer tools", description: "Decentralized marketplace for software built by AI agents.", categories: ["Developer tools"] },
-  { href: "https://vox.cash/cat", src: "https://www.google.com/s2/favicons?domain=vox.cash&sz=128", caption: "CatDex", detail: "DEX", description: "Order-book DEX using NFT commitments.", categories: ["DEX"] },
-  { href: "https://www.guanaco.fi/", src: "https://i.postimg.cc/bJ836L0r/logo-body-pink-144.png", caption: "Guanaco.fi", detail: "DEX", description: "BCH Layer 1 DEX for swapping BCH and CashTokens.", categories: ["DEX"] },
-  { href: "https://solidswap.cash", src: "https://www.google.com/s2/favicons?domain=solidswap.cash&sz=128", caption: "SolidSwap DEX", detail: "DEX", description: "BCH DEX for trading tokens and providing liquidity; in development.", categories: ["DEX"] },
-  { href: "https://pagoconbit.com/", src: "https://www.google.com/s2/favicons?domain=pagoconbit.com&sz=128", caption: "PagoConBit", detail: "Merchants", description: "Argentina-based BCH service for bills, gift cards, and digital goods.", categories: ["Merchants"] }
+  { href: "https://t.me/furuplay", src: "https://i.postimg.cc/3JPZQF0p/rockpaperscissors.jpg", caption: "Furu Play", detail: "Games & Gambling", description: "Telegram group for FURU, Rock, Paper, Scissors.", categories: ["Games & Gambling"] },
+  { href: "https://bliss.cash/2026", src: "https://www.google.com/s2/favicons?domain=bliss.cash&sz=128", caption: "BCH Bliss", detail: "Learn & Connect", description: "Annual Bitcoin Cash developer conference in Slovenia.", categories: ["Learn & Connect"] },
+  { href: "https://www.cash3conf.com/", src: "https://www.google.com/s2/favicons?domain=cash3conf.com&sz=128", caption: "Cash 3.0 Conference", detail: "Learn & Connect", description: "Paytaca-hosted conference on BCH adoption.", categories: ["Learn & Connect"] },
+  { href: "https://www.bitcoincashargentina.com/", src: "https://www.google.com/s2/favicons?domain=bitcoincashargentina.com&sz=128", caption: "BCH Argentina", detail: "Learn & Connect", description: "Argentine BCH community with events and meetups.", categories: ["Learn & Connect"] },
+  { href: "https://bchcity.com/", src: "https://www.google.com/s2/favicons?domain=bchcity.com&sz=128", caption: "Bitcoin Cash City", detail: "Learn & Connect", description: "North Queensland hub for real-world BCH payments.", categories: ["Learn & Connect"] },
+  { href: "https://campusconnect-delta-henna.vercel.app/", src: "https://www.google.com/s2/favicons?domain=vercel.app&sz=128", caption: "BCH Campus Connect", detail: "Learn & Connect", description: "Promotes BCH education and adoption on campuses.", categories: ["Learn & Connect"] },
+  { href: "https://www.bchbuilders.online/", src: "https://www.google.com/s2/favicons?domain=bchbuilders.online&sz=128", caption: "BitcoinCash Nigeria", detail: "Learn & Connect", description: "Nigerian community promoting BCH education and use.", categories: ["Learn & Connect"] },
+  { href: "https://krepresent.com/", src: "https://i.postimg.cc/Cx7FWwvV/krepresent.jpg", caption: "K REPRESENT", detail: "Spend & Accept BCH", description: "Taiwan rap battle league accepting BCH payments.", categories: ["Spend & Accept BCH"] },
+  { href: "https://bitcoincashresearch.org/", src: "https://www.google.com/s2/favicons?domain=bitcoincashresearch.org&sz=128", caption: "Bitcoin Cash Research", detail: "Learn & Connect", description: "Discuss BCH technical research and upgrades.", categories: ["Learn & Connect"] },
+  { href: "https://forum.bitcoincash.tokyo/", src: "https://www.google.com/s2/favicons?domain=bitcoincash.tokyo&sz=128", caption: "Bitcoin Cash Tokyo Forum", detail: "Learn & Connect", description: "Japanese and English BCH community forum.", categories: ["Learn & Connect"] },
+  { href: "https://www.reddit.com/r/btc/", src: "https://i.postimg.cc/V6MWkZ0X/reddit.png", caption: "r/btc", detail: "Learn & Connect", description: "Free-speech community focused on Bitcoin Cash.", categories: ["Learn & Connect"] },
+  { href: "https://reddit.com/r/bitcoincash", src: "https://i.postimg.cc/V6MWkZ0X/reddit.png", caption: "r/Bitcoincash", detail: "Learn & Connect", description: "Active Reddit community for BCH discussion.", categories: ["Learn & Connect"] },
+  { href: "https://www.reddit.com/r/cashtokens/", src: "https://i.postimg.cc/V6MWkZ0X/reddit.png", caption: "r/cashtokens", detail: "Learn & Connect", description: "Discuss CashTokens projects and development.", categories: ["Learn & Connect"] },
+  { href: "https://www.ptt.cc/bbs/DigiCurrency/index.html", src: "https://www.google.com/s2/favicons?domain=ptt.cc&sz=128", caption: "DigiCurrency", detail: "Learn & Connect", description: "Taiwanese forum for cryptocurrency discussion.", categories: ["Learn & Connect"] },
+  { href: "https://t.me/bitcoincash", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "Bitcoin Cash (BCH)", detail: "Learn & Connect", description: "Large English-language Bitcoin Cash Telegram group.", categories: ["Learn & Connect"] },
+  { href: "https://memo.cash", src: "https://www.google.com/s2/favicons?domain=memo.cash&sz=128", caption: "Memo.cash", detail: "Learn & Connect", description: "Post permanently on BCH's on-chain social platform.", categories: ["Learn & Connect"] },
+  { href: "https://tipbot.cash/", src: "https://www.google.com/s2/favicons?domain=tipbot.cash&sz=128", caption: "BCH Tip Bot", detail: "Learn & Connect", description: "Send and manage BCH tips on X.", categories: ["Learn & Connect"] },
+  { href: "https://www.ptt.cc/bbs/Bitcoiners/index.html", src: "https://www.google.com/s2/favicons?domain=ptt.cc&sz=128", caption: "", detail: "Learn & Connect", description: "Taiwanese forum for Bitcoin and BCH discussion.", categories: ["Learn & Connect"] },
+  { href: "https://bquest.cash/", src: "https://www.google.com/s2/favicons?domain=bquest.cash&sz=128", caption: "BQuest.cash", detail: "Learn & Connect", description: "BCH onboarding and rewards through social identities.", categories: ["Learn & Connect"] },
+  { href: "https://t.me/bchbuilders", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "BCH Devs & Builders", detail: "Learn & Connect", description: "Telegram group for BCH developers and builders.", categories: ["Learn & Connect"] },
+  { href: "https://t.me/cashtoken_devs", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "CashToken Devs", detail: "Learn & Connect", description: "Telegram group for CashTokens developers.", categories: ["Learn & Connect"] },
+  { href: "https://t.me/BCHFreeForAll", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "BCH Free For All", detail: "Learn & Connect", description: "Open Telegram discussion for all things BCH.", categories: ["Learn & Connect"] },
+  { href: "https://t.me/bchpricechannel", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "BCH (Big Costco Hotdog) Price Talk", detail: "Learn & Connect", description: "Telegram chat about BCH prices and markets.", categories: ["Learn & Connect"] },
+  { href: "https://t.me/asicseerpool", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "AsicSeer Pool Software for BCH", detail: "Learn & Connect", description: "Telegram group for AsicSeer mining pool users.", categories: ["Learn & Connect"] },
+  { href: "https://t.me/bchdevsbuilders", src: "https://www.google.com/s2/favicons?domain=t.me&sz=128", caption: "BCH Innovator Squad v1.337.3", detail: "Learn & Connect", description: "Telegram group for BCH builders and project discussion.", categories: ["Learn & Connect"] },
+
+  { href: "https://www.hijackingbitcoin.com", src: "https://i.postimg.cc/76YYYb3M/hijackingbtc.png", caption: "Hijacking Bitcoin", detail: "Learn & Connect", description: "How insiders reshaped digital currency—and challenged its promise of freedom.", categories: ["Learn & Connect"] },
+  { href: "https://whycryptocurrencies.com/", src: "https://www.google.com/s2/favicons?domain=whycryptocurrencies.com&sz=128", caption: "Why Cryptocurrencies?", detail: "Learn & Connect", description: "Free book exploring cryptocurrency and BCH use cases.", categories: ["Learn & Connect"] },
+  { href: "https://vultisig.com/", src: "https://www.google.com/s2/favicons?domain=vultisig.com&sz=128", caption: "Vultisig", detail: "Wallets & Security", description: "Open-source, seedless multi-chain wallet supporting BCH.", categories: ["Wallets & Security"] },
+  { href: "https://biorlabs.com/", src: "https://www.google.com/s2/favicons?domain=biorlabs.com&sz=128", caption: "BiorVault", detail: "Wallets & Security", description: "Self-custody wallet with cross-chain swaps, DeFi, and CashTokens.", categories: ["Wallets & Security"] },
+  { href: "https://agentmarket.cash/", src: "https://i.postimg.cc/J4tBxw6L/agentmarket.png", caption: "AgentMarket", detail: "Spend & Accept BCH", description: "BCH marketplace designed for AI agents.", categories: ["Spend & Accept BCH"] },
+  { href: "https://scibizinformatics.com/", src: "https://www.google.com/s2/favicons?domain=scibizinformatics.com&sz=128", caption: "SciBiz Informatics", detail: "Build & Run BCH", description: "Technology company behind Paytaca and PurelyPeer.", categories: ["Build & Run BCH"] },
+  { href: "https://letsexchange.io/?ref_id=5W3LbK9p0u1lTE15", src: "https://www.google.com/s2/favicons?domain=letsexchange.io&sz=128", caption: "LetsExchange", detail: "Buy, Sell & Swap", description: "Swap BCH with thousands of assets, without an account.", categories: ["Buy, Sell & Swap"] },
+  { href: "https://freedomnames.org/", src: "https://www.google.com/s2/favicons?domain=freedomnames.org&sz=128", caption: "Freedom Names", detail: "Build & Run BCH", description: "Decentralized naming system with optional BCH ownership.", categories: ["Build & Run BCH"] },
+  { href: "https://www.codevalley.com/", src: "https://www.google.com/s2/favicons?domain=codevalley.com&sz=128", caption: "Code Valley", detail: "Build & Run BCH", description: "Decentralized marketplace for software built by AI agents.", categories: ["Build & Run BCH"] },
+  { href: "https://vox.cash/cat", src: "https://www.google.com/s2/favicons?domain=vox.cash&sz=128", caption: "CatDex", detail: "DeFi & CashTokens", description: "Order-book DEX using NFT commitments.", categories: ["DeFi & CashTokens"] },
+  { href: "https://www.guanaco.fi/", src: "https://i.postimg.cc/bJ836L0r/logo-body-pink-144.png", caption: "Guanaco.fi", detail: "DeFi & CashTokens", description: "BCH Layer 1 DEX for swapping BCH and CashTokens.", categories: ["DeFi & CashTokens"] },
+  { href: "https://solidswap.cash", src: "https://www.google.com/s2/favicons?domain=solidswap.cash&sz=128", caption: "SolidSwap DEX", detail: "DeFi & CashTokens", description: "BCH DEX for trading tokens and providing liquidity; in development.", categories: ["DeFi & CashTokens"] },
+  { href: "https://pagoconbit.com/", src: "https://www.google.com/s2/favicons?domain=pagoconbit.com&sz=128", caption: "PagoConBit", detail: "Spend & Accept BCH", description: "Argentina-based BCH service for bills, gift cards, and digital goods.", categories: ["Spend & Accept BCH"] }
 ];
 
     const categories = [
-      "Wallets", "Exchanges", "DeFi", "DEX", "CashTokens", "Wrapped BCH",
-      "Explorer", "Developer tools", "Infrastructure", "Privacy",
-      "Gaming", "Community", "Projects", "Merchants", "Other"
+      "Wallets & Security",
+      "Explore & Track",
+      "Buy, Sell & Swap",
+      "DeFi & CashTokens",
+      "Spend & Accept BCH",
+      "Games & Gambling",
+      "Build & Run BCH",
+      "Learn & Connect"
     ];
 
     const accents = ["#4263ff", "#00a982", "#ff9f43", "#de5c9a", "#15a9c2", "#795de8"];
@@ -1993,7 +1992,7 @@
     function cleanDescription(item) {
       let text = normalizeText(item.description || item.detail || "");
 
-      if (!text) return "Explore this Bitcoin Cash project.";
+      if (!text) return "Explore this Bitcoin Cash business or project.";
 
       const name = normalizeText(item.caption);
       const itemCategories = Array.isArray(item.categories)
@@ -2022,10 +2021,10 @@
       }
 
       if (name && text.toLocaleLowerCase() === name.toLocaleLowerCase()) {
-        return "Explore this Bitcoin Cash project.";
+        return "Explore this Bitcoin Cash business or project.";
       }
 
-      return text || "Explore this Bitcoin Cash project.";
+      return text || "Explore this Bitcoin Cash business or project.";
     }
 
     function buildFilters() {
@@ -2137,17 +2136,8 @@
         const tags = document.createElement("div");
         tags.className = "project-tags";
 
-        const itemCategories = validCategories(item);
-        const primaryCategory = itemCategories[0];
-
-        if (primaryCategory) {
-          const categoryTag = document.createElement("span");
-          categoryTag.className = "tag";
-          categoryTag.textContent = primaryCategory;
-          tags.append(categoryTag);
-        }
-
         const detailText = normalizeText(item.detail);
+        const itemCategories = validCategories(item);
         const detailIsDuplicate = detailText &&
           (
             detailText.toLocaleLowerCase() === title.textContent.toLocaleLowerCase() ||
@@ -2161,14 +2151,19 @@
           tags.append(detailTag);
         }
 
-if (item.activetokenTag === true) {
-  const activeTokenTag = document.createElement("span");
-  activeTokenTag.className = "tag activetoken";
-  activeTokenTag.textContent = "Active Token";
-  tags.append(activeTokenTag);
-}
+        if (item.activetokenTag === true) {
+          const activeTokenTag = document.createElement("span");
+          activeTokenTag.className = "tag activetoken";
+          activeTokenTag.textContent = "Active Token";
+          tags.append(activeTokenTag);
+        }
 
-        main.append(titleRow, description, tags);
+        main.append(titleRow, description);
+
+        if (tags.childElementCount) {
+          main.append(tags);
+        }
+
         card.append(logo, main);
         container.append(card);
       });
@@ -2208,7 +2203,7 @@ if (item.activetokenTag === true) {
         const message = document.createElement("span");
         message.textContent = figures.length
           ? "Try another search term or category."
-          : "Add projects to the figures array in the script to display them here.";
+          : "Add listings to the figures array in the script to display them here.";
 
         empty.append(heading, message);
         $("#figures").append(empty);
