@@ -25,19 +25,16 @@
     :root {
       color-scheme: light;
       --page: #f8faff;
-      --surface: #ffffff;
+      --surface: #fff;
       --surface-alt: #f1f5ff;
       --ink: #17213a;
       --muted: #68738b;
       --line: #e1e7f2;
       --blue: #4263ff;
-      --blue-deep: #304ce1;
       --blue-soft: #edf0ff;
       --mint: #1bc99a;
       --mint-soft: #e7fbf4;
-      --orange: #ff9f43;
-      --pink: #ff668d;
-      --hero-ink: #ffffff;
+      --hero-ink: #fff;
       --shadow: 0 12px 34px rgba(42,68,150,.09);
       --shade: rgba(13,20,48,.65);
       --focus: #4263ff;
@@ -54,13 +51,10 @@
       --muted: #a5acc2;
       --line: #303750;
       --blue: #91a2ff;
-      --blue-deep: #afbbff;
       --blue-soft: #292f4e;
       --mint: #69e9c0;
       --mint-soft: #1b3d38;
-      --orange: #ffc274;
-      --pink: #ff90ac;
-      --hero-ink: #ffffff;
+      --hero-ink: #fff;
       --shadow: 0 12px 34px rgba(0,0,0,.22);
       --shade: rgba(3,5,16,.8);
       --focus: #aebaff;
@@ -70,10 +64,7 @@
 
     * { box-sizing: border-box; }
 
-    html {
-      min-width: 320px;
-      scroll-behavior: smooth;
-    }
+    html { min-width: 320px; scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -86,7 +77,6 @@
     }
 
     body.dialog-open { overflow: hidden; }
-
     button,input,textarea { font: inherit; }
     button { color: inherit; }
     a { color: inherit; }
@@ -133,11 +123,7 @@
       box-shadow: 0 0 0 3px color-mix(in srgb,var(--mint) 14%,transparent);
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .network-label {
       display: inline-flex;
@@ -178,17 +164,8 @@
       border-color: var(--blue);
     }
 
-    .theme-button {
-      width: 38px;
-      padding: 0;
-      color: var(--blue);
-    }
-
-    .theme-button svg {
-      width: 16px;
-      height: 16px;
-    }
-
+    .theme-button { width: 38px; padding: 0; color: var(--blue); }
+    .theme-button svg { width: 16px; height: 16px; }
     .sun-icon { display: none; }
     html[data-theme="dark"] .sun-icon { display: block; }
     html[data-theme="dark"] .moon-icon { display: none; }
@@ -276,10 +253,7 @@
       letter-spacing: -.085em;
     }
 
-    h1 span {
-      color: #89ffe0;
-      text-shadow: 0 5px 30px rgba(32,255,197,.2);
-    }
+    h1 span { color: #89ffe0; text-shadow: 0 5px 30px rgba(32,255,197,.2); }
 
     .hero-description {
       max-width: 430px;
@@ -289,12 +263,7 @@
       line-height: 1.65;
     }
 
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 23px;
-    }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
 
     .hero-cta {
       display: inline-flex;
@@ -315,10 +284,7 @@
       backdrop-filter: blur(7px);
     }
 
-    .hero-cta:hover {
-      transform: translateY(-2px);
-      background: rgba(255,255,255,.18);
-    }
+    .hero-cta:hover { transform: translateY(-2px); background: rgba(255,255,255,.18); }
 
     .hero-cta.primary {
       border-color: #a6ffdf;
@@ -347,15 +313,8 @@
       margin-bottom: 11px;
     }
 
-    .quick-heading h2 {
-      margin: 0;
-      font: 700 11px "Manrope",sans-serif;
-    }
-
-    .quick-heading span {
-      color: rgba(255,255,255,.65);
-      font: 8px "DM Mono",monospace;
-    }
+    .quick-heading h2 { margin: 0; font: 700 11px "Manrope",sans-serif; }
+    .quick-heading span { color: rgba(255,255,255,.65); font: 8px "DM Mono",monospace; }
 
     .quick-action {
       display: grid;
@@ -396,23 +355,75 @@
 
     .quick-action:nth-of-type(2) .quick-icon { color: #ffe2a3; }
     .quick-action:nth-of-type(3) .quick-icon { color: #ffb0c8; }
+    .quick-text strong { display: block; font-size: 10px; }
+    .quick-text small { display: block; margin-top: 3px; color: rgba(255,255,255,.67); font-size: 8px; }
+    .quick-arrow { color: rgba(255,255,255,.65); font-size: 14px; }
 
-    .quick-text strong {
-      display: block;
-      font-size: 10px;
+    .sats-widget {
+      margin-top: 9px;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 10px;
+      background: rgba(255,255,255,.08);
     }
 
-    .quick-text small {
+    .sats-widget-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sats-widget-label { color: rgba(255,255,255,.72); font-size: 9px; }
+
+    .sats-widget-value {
       display: block;
       margin-top: 3px;
-      color: rgba(255,255,255,.67);
+      color: #a6ffe0;
+      font: 600 20px "DM Mono",monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .sats-widget-unit { display: block; margin-top: 2px; color: rgba(255,255,255,.63); font-size: 8px; }
+
+    .anyhedge-toggle {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 8px;
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      font-size: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .16s,border-color .16s;
+    }
+
+    .anyhedge-toggle:hover { border-color: rgba(151,255,221,.72); background: rgba(255,255,255,.16); }
+    .anyhedge-toggle img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+    .anyhedge-toggle-icon { color: #a6ffe0; font-size: 12px; }
+
+    .sats-widget-mode {
+      margin: 8px 0 0;
+      padding: 7px 8px;
+      border-radius: 7px;
+      background: rgba(0,0,0,.13);
+      color: rgba(255,255,255,.69);
       font-size: 8px;
     }
 
-    .quick-arrow {
-      color: rgba(255,255,255,.65);
-      font-size: 14px;
+    .sats-widget-mode strong { color: #a6ffe0; }
+    .sats-widget-mode.spend strong { color: #ffc86b; }
+
+    .sats-widget-details {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      color: rgba(255,255,255,.63);
+      font: 8px "DM Mono",monospace;
     }
+
+    #satsStatus { color: #a6ffe0; }
+    #satsStatus.paused { color: #ffc86b; }
 
     .network-footer {
       display: flex;
@@ -426,17 +437,10 @@
       font-size: 8px;
     }
 
-    .network-footer strong {
-      color: #a6ffe0;
-      font: 500 9px "DM Mono",monospace;
-    }
-
+    .network-footer strong { color: #a6ffe0; font: 500 9px "DM Mono",monospace; }
     .network-footer span { text-align: right; }
 
-    .directory {
-      margin-top: 42px;
-      scroll-margin-top: 20px;
-    }
+    .directory { margin-top: 42px; scroll-margin-top: 20px; }
 
     .section-heading {
       display: flex;
@@ -460,13 +464,7 @@
       letter-spacing: -.065em;
     }
 
-    .section-heading p {
-      max-width: 340px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.6;
-    }
+    .section-heading p { max-width: 340px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
 
     .directory-box {
       padding: 15px;
@@ -476,12 +474,7 @@
       box-shadow: var(--shadow);
     }
 
-    .search-row {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) auto;
-      gap: 8px;
-    }
-
+    .search-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
     .search-wrap { position: relative; }
 
     .search-wrap svg {
@@ -528,12 +521,7 @@
       font: 9px "DM Mono",monospace;
     }
 
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
     .filter {
       display: inline-flex;
@@ -551,10 +539,7 @@
       transition: .16s;
     }
 
-    .filter:hover {
-      background: var(--surface-alt);
-      color: var(--ink);
-    }
+    .filter:hover { background: var(--surface-alt); color: var(--ink); }
 
     .filter[aria-pressed="true"] {
       border-color: color-mix(in srgb,var(--blue) 25%,var(--line));
@@ -562,20 +547,9 @@
       color: var(--blue);
     }
 
-    .filter-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: .72;
-    }
+    .filter-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .72; }
 
-    #figures {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 9px;
-      margin-top: 20px;
-    }
+    #figures { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-top: 20px; }
 
     .project-card {
       position: relative;
@@ -634,36 +608,17 @@
       font: 700 16px "Manrope",sans-serif;
     }
 
-    .project-logo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+    .project-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .project-main { position: relative; z-index: 1; min-width: 0; flex: 1; overflow-wrap: anywhere; }
 
-    .project-main {
-      position: relative;
-      z-index: 1;
-      min-width: 0;
-      flex: 1;
-      overflow-wrap: anywhere;
-    }
-
-    .project-title-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 5px;
-    }
+    .project-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 5px; }
 
     .project-name {
       min-width: 0;
       margin: 0;
-      overflow: visible;
       overflow-wrap: anywhere;
       font: 700 11px "Manrope",sans-serif;
       letter-spacing: -.02em;
-      text-overflow: clip;
       white-space: normal;
     }
 
@@ -681,18 +636,13 @@
     .project-description {
       display: block;
       margin: 4px 0 8px;
-      overflow: visible;
       overflow-wrap: anywhere;
       color: var(--muted);
       font-size: 9px;
       line-height: 1.45;
     }
 
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 
     .tag {
       padding: 3px 5px;
@@ -703,10 +653,7 @@
       overflow-wrap: anywhere;
     }
 
-    .tag.activetoken {
-      background: var(--mint-soft);
-      color: color-mix(in srgb,var(--mint) 75%,var(--ink));
-    }
+    .tag.activetoken { background: var(--mint-soft); color: color-mix(in srgb,var(--mint) 75%,var(--ink)); }
 
     .empty-state {
       grid-column: 1/-1;
@@ -717,21 +664,10 @@
       text-align: center;
     }
 
-    .empty-state strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--ink);
-      font-size: 12px;
-    }
-
+    .empty-state strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 12px; }
     .empty-state span { font-size: 10px; }
 
-    .lower-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-top: 16px;
-    }
+    .lower-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
 
     .tool-card {
       position: relative;
@@ -744,30 +680,11 @@
       box-shadow: var(--shadow);
     }
 
-    .tool-card.support-card {
-      background: linear-gradient(145deg,var(--surface),var(--mint-soft));
-    }
+    .tool-card.support-card { background: linear-gradient(145deg,var(--surface),var(--mint-soft)); }
 
-    .tool-card-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 13px;
-    }
-
-    .tool-card-head h2 {
-      margin: 0;
-      font: 700 15px "Manrope",sans-serif;
-      letter-spacing: -.045em;
-    }
-
-    .tool-card-head p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 9px;
-      line-height: 1.5;
-    }
+    .tool-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 13px; }
+    .tool-card-head h2 { margin: 0; font: 700 15px "Manrope",sans-serif; letter-spacing: -.045em; }
+    .tool-card-head p { margin: 4px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
 
     .tool-card-icon {
       display: grid;
@@ -784,12 +701,7 @@
 
     .support-card .tool-card-icon { color: #00a97e; }
 
-    .support-description {
-      margin: 0 0 13px;
-      color: var(--muted);
-      font-size: 9px;
-      line-height: 1.55;
-    }
+    .support-description { margin: 0 0 13px; color: var(--muted); font-size: 9px; line-height: 1.55; }
 
     .support-open {
       display: inline-flex;
@@ -807,10 +719,7 @@
       transition: transform .18s,filter .18s;
     }
 
-    .support-open:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.07);
-    }
+    .support-open:hover { transform: translateY(-2px); filter: brightness(1.07); }
 
     .footer {
       display: flex;
@@ -824,16 +733,8 @@
       font-size: 9px;
     }
 
-    .footer a {
-      color: var(--blue);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .footer a:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
+    .footer a { color: var(--blue); font-weight: 700; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .overlay {
       position: fixed;
@@ -865,31 +766,10 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .dialog-header {
-      padding: 20px 21px 15px;
-      border-bottom: 1px solid var(--line);
-      background: var(--surface-alt);
-    }
-
-    .dialog-header h2 {
-      margin: 0 38px 6px 0;
-      font: 700 20px "Manrope",sans-serif;
-      letter-spacing: -.055em;
-    }
-
-    .dialog-header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.55;
-    }
-
-    .dialog-header a {
-      color: var(--blue);
-      font-weight: 700;
-      text-underline-offset: 2px;
-    }
-
+    .dialog-header { padding: 20px 21px 15px; border-bottom: 1px solid var(--line); background: var(--surface-alt); }
+    .dialog-header h2 { margin: 0 38px 6px 0; font: 700 20px "Manrope",sans-serif; letter-spacing: -.055em; }
+    .dialog-header p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+    .dialog-header a { color: var(--blue); font-weight: 700; text-underline-offset: 2px; }
     .dialog-body { padding: 17px 21px 20px; }
 
     .close-button {
@@ -909,14 +789,7 @@
       cursor: pointer;
     }
 
-    .steps {
-      display: grid;
-      gap: 8px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      counter-reset: step;
-    }
+    .steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 
     .steps li {
       display: grid;
@@ -940,25 +813,14 @@
       font: 10px "DM Mono",monospace;
     }
 
-    .steps strong {
-      display: block;
-      margin: 1px 0 3px;
-      font-size: 10px;
-    }
-
-    .steps span {
-      display: block;
-      color: var(--muted);
-      font-size: 9px;
-      line-height: 1.55;
-    }
-
+    .steps strong { display: block; margin: 1px 0 3px; font-size: 10px; }
+    .steps span { display: block; color: var(--muted); font-size: 9px; line-height: 1.55; }
     .steps a { color: var(--blue); }
 
     .consensus-note {
       margin: 10px 0 0;
       padding: 10px;
-      border-left: 3px solid var(--orange);
+      border-left: 3px solid #ff9f43;
       border-radius: 0 6px 6px 0;
       background: var(--gold-soft);
       color: var(--muted);
@@ -966,38 +828,11 @@
       line-height: 1.55;
     }
 
-    .tool-help {
-      margin: 0 0 13px;
-      color: var(--muted);
-      font-size: 9px;
-      line-height: 1.55;
-    }
-
-    .amount-panel {
-      margin-bottom: 12px;
-      padding: 11px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--page);
-    }
-
-    .field-heading,.tool-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 7px;
-    }
-
-    .field-heading label,.tool-heading strong {
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .field-heading span,.tool-heading span {
-      color: var(--muted);
-      font: 8px "DM Mono",monospace;
-    }
+    .tool-help { margin: 0 0 13px; color: var(--muted); font-size: 9px; line-height: 1.55; }
+    .amount-panel { margin-bottom: 12px; padding: 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
+    .field-heading,.tool-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+    .field-heading label,.tool-heading strong { font-size: 10px; font-weight: 700; }
+    .field-heading span,.tool-heading span { color: var(--muted); font: 8px "DM Mono",monospace; }
 
     .amount-wrap {
       display: flex;
@@ -1010,23 +845,9 @@
       background: var(--surface);
     }
 
-    .amount-wrap input {
-      width: 100%;
-      min-width: 0;
-      min-height: 32px;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      color: var(--ink);
-      font: 10px "DM Mono",monospace;
-    }
-
+    .amount-wrap input { width: 100%; min-width: 0; min-height: 32px; border: 0; outline: 0; background: transparent; color: var(--ink); font: 10px "DM Mono",monospace; }
     .amount-wrap input:focus-visible { outline: 0; }
-
-    .amount-unit {
-      color: #00aa81;
-      font: 9px "DM Mono",monospace;
-    }
+    .amount-unit { color: #00aa81; font: 9px "DM Mono",monospace; }
 
     .miner-option {
       display: flex;
@@ -1043,18 +864,8 @@
       cursor: pointer;
     }
 
-    .miner-option input {
-      flex: 0 0 auto;
-      margin: 1px 0 0;
-      accent-color: var(--blue);
-    }
-
-    .miner-controls {
-      display: grid;
-      grid-template-columns: repeat(5,1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
+    .miner-option input { flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--blue); }
+    .miner-controls { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; margin-bottom: 12px; }
 
     .miner-size {
       min-height: 32px;
@@ -1066,15 +877,8 @@
       transition: border-color .15s,color .15s;
     }
 
-    .miner-size:hover:not(:disabled) {
-      border-color: var(--mint);
-      color: #05a981;
-    }
-
-    .miner-size:disabled {
-      opacity: .5;
-      cursor: not-allowed;
-    }
+    .miner-size:hover:not(:disabled) { border-color: var(--mint); color: #05a981; }
+    .miner-size:disabled { opacity: .5; cursor: not-allowed; }
 
     .miner-output {
       display: block;
@@ -1091,28 +895,9 @@
     }
 
     .miner-output::placeholder { color: var(--muted); }
-
-    .support-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 9px;
-      margin-top: 8px;
-    }
-
-    .miner-status {
-      min-height: 1.4em;
-      margin: 0;
-      color: var(--muted);
-      font-size: 8px;
-      line-height: 1.4;
-    }
-
-    .support-actions {
-      display: flex;
-      flex: 0 0 auto;
-      gap: 6px;
-    }
+    .support-footer { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 8px; }
+    .miner-status { min-height: 1.4em; margin: 0; color: var(--muted); font-size: 8px; line-height: 1.4; }
+    .support-actions { display: flex; flex: 0 0 auto; gap: 6px; }
 
     .tool-button,.clear-button {
       min-height: 31px;
@@ -1123,43 +908,14 @@
       cursor: pointer;
     }
 
-    .tool-button {
-      border: 1px solid #19bd91;
-      background: #19bd91;
-      color: #073d35;
-    }
-
-    .tool-button:disabled {
-      opacity: .45;
-      cursor: not-allowed;
-    }
-
-    .clear-button {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
-    }
-
-    .clear-button:hover {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
+    .tool-button { border: 1px solid #19bd91; background: #19bd91; color: #073d35; }
+    .tool-button:disabled { opacity: .45; cursor: not-allowed; }
+    .clear-button { border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+    .clear-button:hover { border-color: var(--danger); color: var(--danger); }
 
     .calculator-dialog { width: min(100%,490px); }
-
-    .calc-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .field label {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--muted);
-      font: 8px "DM Mono",monospace;
-    }
+    .calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .field label { display: block; margin-bottom: 5px; color: var(--muted); font: 8px "DM Mono",monospace; }
 
     .field input {
       width: 100%;
@@ -1172,12 +928,7 @@
       font-size: 11px;
     }
 
-    .calc-results {
-      display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 7px;
-      margin-top: 10px;
-    }
+    .calc-results { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-top: 10px; }
 
     .calc-result {
       min-width: 0;
@@ -1187,26 +938,9 @@
       background: color-mix(in srgb,var(--surface) 80%,transparent);
     }
 
-    .calc-result span {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--muted);
-      font: 7px "DM Mono",monospace;
-    }
-
-    .calc-result strong {
-      display: block;
-      overflow-wrap: anywhere;
-      color: var(--blue);
-      font: 600 12px "Manrope",sans-serif;
-    }
-
-    .rate-status {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: 8px;
-      line-height: 1.5;
-    }
+    .calc-result span { display: block; margin-bottom: 5px; color: var(--muted); font: 7px "DM Mono",monospace; }
+    .calc-result strong { display: block; overflow-wrap: anywhere; color: var(--blue); font: 600 12px "Manrope",sans-serif; }
+    .rate-status { margin: 8px 0 0; color: var(--muted); font-size: 8px; line-height: 1.5; }
 
     #backTop {
       position: fixed;
@@ -1241,12 +975,7 @@
       .header-actions { gap: 6px; }
       .header-button { min-height: 35px; padding: 0 9px; font-size: 9px; }
       .theme-button { width: 35px; min-height: 35px; }
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 0;
-        margin-top: 15px;
-        border-radius: 16px;
-      }
+      .hero { grid-template-columns: 1fr; gap: 0; margin-top: 15px; border-radius: 16px; }
       .hero-copy { min-height: 305px; padding: 24px 20px 22px; }
       h1 { margin: 27px 0 12px; font-size: clamp(2.7rem,12vw,4.5rem); }
       .hero-description { font-size: 11px; }
@@ -1254,39 +983,17 @@
       .quick-panel { margin: 0 10px 10px; padding: 12px; }
       .quick-action { min-height: 55px; }
       .directory { margin-top: 32px; }
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 6px;
-      }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
       .section-heading p { max-width: 430px; }
       .directory-box { padding: 12px; }
       #figures { grid-template-columns: 1fr; }
-      .project-card {
-        min-height: 0;
-        align-items: flex-start;
-        padding: 10px;
-        gap: 9px;
-      }
-      .project-logo {
-        flex-basis: 33px;
-        width: 33px;
-        height: 33px;
-        border-radius: 8px;
-      }
+      .project-card { min-height: 0; align-items: flex-start; padding: 10px; gap: 9px; }
+      .project-logo { flex-basis: 33px; width: 33px; height: 33px; border-radius: 8px; }
       .project-name { font-size: 11px; }
       .project-description { font-size: 9px; }
-      .lower-grid {
-        grid-template-columns: 1fr;
-        gap: 9px;
-        margin-top: 12px;
-      }
+      .lower-grid { grid-template-columns: 1fr; gap: 9px; margin-top: 12px; }
       .tool-card { padding: 14px; }
-      .footer {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 7px;
-      }
+      .footer { align-items: flex-start; flex-direction: column; gap: 7px; }
     }
 
     @media (max-width:390px) {
@@ -1294,20 +1001,14 @@
       .header-button { padding: 0 7px; font-size: 8px; }
       .hero-cta { min-height: 36px; padding: 0 9px; font-size: 9px; }
       .calc-inputs,.calc-results { grid-template-columns: 1fr; }
-      .calc-result {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
+      .calc-result { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
       .calc-result span { margin: 0; }
-      .support-footer {
-        align-items: stretch;
-        flex-direction: column;
-      }
+      .support-footer { align-items: stretch; flex-direction: column; }
       .support-actions { width: 100%; }
       .support-actions button { flex: 1; }
       .miner-controls { grid-template-columns: repeat(3,1fr); }
+      .anyhedge-toggle { gap: 5px; padding: 4px 6px; }
+      .anyhedge-toggle img { width: 19px; height: 19px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1331,9 +1032,7 @@
 
       <div class="header-actions">
         <span class="network-label">Bitcoin Cash ecosystem</span>
-
         <button class="header-button" id="openConsensus" type="button">How BCH works</button>
-
         <button class="theme-button" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
@@ -1360,7 +1059,7 @@
           </div>
         </div>
 
-        <aside class="quick-panel" aria-label="Quick actions">
+        <aside class="quick-panel" aria-label="Quick actions and BCH price tools">
           <div class="quick-heading">
             <h2>Jump right in</h2>
             <span>YOUR BCH TOOLKIT</span>
@@ -1384,6 +1083,26 @@
             <span class="quick-arrow" aria-hidden="true">↗</span>
           </button>
 
+          <section class="sats-widget" aria-label="Satoshis per US dollar">
+            <div class="sats-widget-top">
+              <div>
+                <span class="sats-widget-label">BCH value per $1 USD</span>
+                <strong class="sats-widget-value" id="satsPerDollar" aria-live="polite">Loading…</strong>
+                <span class="sats-widget-unit">satoshis per dollar</span>
+              </div>
+              <button class="anyhedge-toggle" id="anyhedgeToggle" type="button" aria-pressed="false" aria-label="Pause price updates" title="Pause price updates">
+                <span class="anyhedge-toggle-icon" id="anyhedgeIcon" aria-hidden="true">◉</span>
+                <span id="anyhedgeButtonText">Volatility: ON</span>
+                <img src="https://i.postimg.cc/rFZm76yG/anyhedge.jpg" alt="AnyHedge">
+              </button>
+            </div>
+            <p class="sats-widget-mode" id="satsMode" aria-live="polite">Mode: <strong id="satsModeText">Ready to hold</strong></p>
+            <div class="sats-widget-details">
+              <span id="satsBchPrice">BCH price: —</span>
+              <span id="satsStatus" role="status">Updating</span>
+            </div>
+          </section>
+
           <div class="network-footer">
             <strong id="bchAddressCount">Loading…</strong>
             <span id="bchAddressStatus" role="status">BCH addresses with a balance</span>
@@ -1393,10 +1112,7 @@
 
       <section class="directory" id="directory" aria-labelledby="directoryTitle">
         <div class="section-heading">
-          <div>
-            <p class="section-kicker">Explore</p>
-            <h2 id="directoryTitle">What are you looking for?</h2>
-          </div>
+          <div><p class="section-kicker">Explore</p><h2 id="directoryTitle">What are you looking for?</h2></div>
           <p>Search, or choose a category. Everything in one place.</p>
         </div>
 
@@ -1411,7 +1127,6 @@
             </div>
             <span class="result-count" id="count" aria-live="polite"></span>
           </div>
-
           <nav class="filter-row" id="filters" aria-label="Filter by category"></nav>
           <div id="figures"></div>
         </div>
@@ -1420,13 +1135,9 @@
       <section class="lower-grid" aria-label="BCH tools">
         <article class="tool-card support-card">
           <div class="tool-card-head">
-            <div>
-              <h2>Back solo operators</h2>
-              <p>Help independent operators keep contributing to BCH.</p>
-            </div>
+            <div><h2>Back solo operators</h2><p>Help independent operators keep contributing to BCH.</p></div>
             <span class="tool-card-icon" aria-hidden="true">✳</span>
           </div>
-
           <p class="support-description">Build a ready-to-use Electron Cash payment list from solo pool operator addresses. Choose how many addresses and the amount to send.</p>
           <button class="support-open" id="openSupport" type="button" aria-haspopup="dialog">Create a payment list <span aria-hidden="true">→</span></button>
         </article>
@@ -1470,10 +1181,7 @@
         <p class="tool-help">Create a shuffled Electron Cash Pay to Many list.</p>
 
         <div class="amount-panel">
-          <div class="field-heading">
-            <label for="minerAmount">Amount per address</label>
-            <span>Same amount for each</span>
-          </div>
+          <div class="field-heading"><label for="minerAmount">Amount per address</label><span>Same amount for each</span></div>
           <div class="amount-wrap">
             <input id="minerAmount" type="number" min="0.00000001" max="21000000" step="0.00000001" inputmode="decimal" value="0.0001" aria-label="Amount in BCH per address">
             <span class="amount-unit">BCH</span>
@@ -1482,16 +1190,10 @@
 
         <label class="miner-option" for="cashTokensAware">
           <input id="cashTokensAware" type="checkbox">
-          <span>
-            Convert addresses to CashTokens-aware CashAddr format.
-            The destination and address type are preserved.
-          </span>
+          <span>Convert addresses to CashTokens-aware CashAddr format. The destination and address type are preserved.</span>
         </label>
 
-        <div class="tool-heading">
-          <strong>Addresses to include</strong>
-          <span>Choose batch size</span>
-        </div>
+        <div class="tool-heading"><strong>Addresses to include</strong><span>Choose batch size</span></div>
         <div class="miner-controls" aria-label="Number of addresses to include">
           <button class="miner-size" type="button" data-count="50">50</button>
           <button class="miner-size" type="button" data-count="100">100</button>
@@ -1500,12 +1202,8 @@
           <button class="miner-size" type="button" data-count="1000">1000</button>
         </div>
 
-        <div class="tool-heading">
-          <strong>Payment list</strong>
-          <span>Address, amount</span>
-        </div>
+        <div class="tool-heading"><strong>Payment list</strong><span>Address, amount</span></div>
         <textarea class="miner-output" id="minerOutput" readonly aria-label="Electron Cash payment list" placeholder="Choose a batch size to generate your list."></textarea>
-
         <div class="support-footer">
           <p class="miner-status" id="minerStatus" role="status" aria-live="polite">Choose a batch size to begin.</p>
           <div class="support-actions">
@@ -1526,18 +1224,10 @@
       </header>
       <div class="dialog-body">
         <p class="tool-help">Enter the price per token in satoshis and the token supply to calculate an estimated market cap.</p>
-
         <div class="calc-inputs">
-          <div class="field">
-            <label for="tokenPrice">PRICE PER TOKEN · SATS</label>
-            <input id="tokenPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="100">
-          </div>
-          <div class="field">
-            <label for="tokenQuantity">TOKEN SUPPLY</label>
-            <input id="tokenQuantity" type="number" min="0" step="any" inputmode="decimal" placeholder="1000000">
-          </div>
+          <div class="field"><label for="tokenPrice">PRICE PER TOKEN · SATS</label><input id="tokenPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="100"></div>
+          <div class="field"><label for="tokenQuantity">TOKEN SUPPLY</label><input id="tokenQuantity" type="number" min="0" step="any" inputmode="decimal" placeholder="1000000"></div>
         </div>
-
         <div class="calc-results" aria-live="polite">
           <div class="calc-result"><span>MARKET CAP · SATS</span><strong id="outSats">Ꞩ0.00</strong></div>
           <div class="calc-result"><span>MARKET CAP · BCH</span><strong id="outBch">Ƀ0.00</strong></div>
@@ -1900,7 +1590,6 @@ const figures = [
   { href: "https://solidswap.cash", src: "https://www.google.com/s2/favicons?domain=solidswap.cash&sz=128", caption: "SolidSwap DEX", detail: "DeFi & CashTokens", description: "BCH DEX for trading tokens and providing liquidity; in development.", categories: ["DeFi & CashTokens"] },
   { href: "https://pagoconbit.com/", src: "https://www.google.com/s2/favicons?domain=pagoconbit.com&sz=128", caption: "PagoConBit", detail: "Spend & Accept BCH", description: "Argentina-based BCH service for bills, gift cards, and digital goods.", categories: ["Spend & Accept BCH"] }
 ];
-
     const categories = [
       "Wallets & Security",
       "Explore & Track",
@@ -1911,9 +1600,9 @@ const figures = [
       "Build & Run BCH",
       "Learn & Connect"
     ];
-
     const accents = ["#4263ff", "#00a982", "#ff9f43", "#de5c9a", "#15a9c2", "#795de8"];
     const $ = (selector, root = document) => root.querySelector(selector);
+
     const RATE_CACHE_KEY = "nebbyville-bch-usd-rate";
     const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
     const SATS_PER_BCH = 100_000_000;
@@ -1929,37 +1618,32 @@ const figures = [
     let rateLoadPromise = null;
     let addressLoadPromise = null;
     let minerLoadId = 0;
+    let volatilityOn = true;
+    let priceRequestId = 0;
 
     function setTheme(theme) {
       const value = theme === "dark" ? "dark" : "light";
       document.documentElement.dataset.theme = value;
-
       const next = value === "dark" ? "light" : "dark";
       const button = $("#themeToggle");
       button.setAttribute("aria-label", `Switch to ${next} mode`);
       button.title = `Switch to ${next} mode`;
-
       $('meta[name="theme-color"]').content = value === "dark" ? "#101322" : "#f8faff";
 
-      try {
-        localStorage.setItem("nebbyville-theme", value);
-      } catch {}
+      try { localStorage.setItem("nebbyville-theme", value); } catch {}
     }
 
     $("#themeToggle").addEventListener("click", () => {
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     });
-
     setTheme(document.documentElement.dataset.theme);
 
     function shuffle(items) {
       const shuffled = [...items];
-
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
       }
-
       return shuffled;
     }
 
@@ -1969,27 +1653,18 @@ const figures = [
 
     function cleanDescription(item) {
       let text = normalizeText(item.description || item.detail || "");
-
       if (!text) return "Explore this Bitcoin Cash business or project.";
 
       const name = normalizeText(item.caption);
-      const itemCategories = Array.isArray(item.categories)
-        ? item.categories
-        : [];
-
-      const prefixes = [...itemCategories, name]
-        .filter(Boolean)
-        .sort((a, b) => b.length - a.length);
-
+      const itemCategories = Array.isArray(item.categories) ? item.categories : [];
+      const prefixes = [...itemCategories, name].filter(Boolean).sort((a, b) => b.length - a.length);
       let changed = true;
 
       while (changed && text) {
         changed = false;
-
         for (const prefix of prefixes) {
           const escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
           const match = text.match(new RegExp(`^${escaped}(?:\\s*[:—–-]\\s*|\\s+)`, "i"));
-
           if (match) {
             text = text.slice(match[0].length).trim();
             changed = true;
@@ -2001,7 +1676,6 @@ const figures = [
       if (name && text.toLocaleLowerCase() === name.toLocaleLowerCase()) {
         return "Explore this Bitcoin Cash business or project.";
       }
-
       return text || "Explore this Bitcoin Cash business or project.";
     }
 
@@ -2022,7 +1696,6 @@ const figures = [
 
         const label = document.createElement("span");
         label.textContent = category;
-
         button.append(dot, label);
         nav.append(button);
       });
@@ -2030,12 +1703,10 @@ const figures = [
       nav.addEventListener("click", event => {
         const button = event.target.closest("[data-category]");
         if (!button) return;
-
         selectedCategory = button.dataset.category;
         nav.querySelectorAll(".filter").forEach(filter => {
           filter.setAttribute("aria-pressed", String(filter === button));
         });
-
         applyFilters();
       });
     }
@@ -2063,7 +1734,6 @@ const figures = [
 
         function addFallbackLogo() {
           if ($(".logo-fallback", logo)) return;
-
           const fallback = document.createElement("span");
           fallback.className = "logo-fallback";
           fallback.setAttribute("aria-hidden", "true");
@@ -2079,16 +1749,8 @@ const figures = [
           image.height = 38;
           image.decoding = "async";
           image.loading = index < 6 ? "eager" : "lazy";
-
-          if (index < 3) {
-            image.fetchPriority = "high";
-          }
-
-          image.onerror = () => {
-            image.remove();
-            addFallbackLogo();
-          };
-
+          if (index < 3) image.fetchPriority = "high";
+          image.onerror = () => { image.remove(); addFallbackLogo(); };
           logo.append(image);
         } else {
           addFallbackLogo();
@@ -2096,7 +1758,6 @@ const figures = [
 
         const main = document.createElement("div");
         main.className = "project-main";
-
         const titleRow = document.createElement("div");
         titleRow.className = "project-title-row";
 
@@ -2122,14 +1783,12 @@ const figures = [
 
         const tags = document.createElement("div");
         tags.className = "project-tags";
-
         const detailText = normalizeText(item.detail);
         const itemCategories = validCategories(item);
-        const detailIsDuplicate = detailText &&
-          (
-            detailText.toLocaleLowerCase() === title.textContent.toLocaleLowerCase() ||
-            itemCategories.some(category => category.toLocaleLowerCase() === detailText.toLocaleLowerCase())
-          );
+        const detailIsDuplicate = detailText && (
+          detailText.toLocaleLowerCase() === title.textContent.toLocaleLowerCase() ||
+          itemCategories.some(category => category.toLocaleLowerCase() === detailText.toLocaleLowerCase())
+        );
 
         if (detailText && item.description && !detailIsDuplicate) {
           const detailTag = document.createElement("span");
@@ -2146,11 +1805,7 @@ const figures = [
         }
 
         main.append(titleRow, description);
-
-        if (tags.childElementCount) {
-          main.append(tags);
-        }
-
+        if (tags.childElementCount) main.append(tags);
         card.append(logo, main);
         container.append(card);
       });
@@ -2164,12 +1819,8 @@ const figures = [
       document.querySelectorAll("#figures .project-card").forEach(card => {
         const cardText = card.textContent.toLocaleLowerCase();
         const itemCategories = JSON.parse(card.dataset.categories || "[]");
-
-        const categoryMatches =
-          selectedCategory === "All" || itemCategories.includes(selectedCategory);
-
-        const searchMatches =
-          !searchText ||
+        const categoryMatches = selectedCategory === "All" || itemCategories.includes(selectedCategory);
+        const searchMatches = !searchText ||
           cardText.includes(searchText) ||
           itemCategories.some(category => category.toLocaleLowerCase().includes(searchText));
 
@@ -2183,15 +1834,12 @@ const figures = [
       if (!visible) {
         const empty = document.createElement("div");
         empty.className = "empty-state";
-
         const heading = document.createElement("strong");
         heading.textContent = figures.length ? "No matches yet" : "Your directory is ready to fill";
-
         const message = document.createElement("span");
         message.textContent = figures.length
           ? "Try another search term or category."
           : "Add listings to the figures array in the script to display them here.";
-
         empty.append(heading, message);
         $("#figures").append(empty);
       }
@@ -2205,7 +1853,6 @@ const figures = [
     document.addEventListener("keydown", event => {
       if (event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey) {
         const activeTag = document.activeElement?.tagName;
-
         if (activeTag !== "INPUT" && activeTag !== "TEXTAREA") {
           event.preventDefault();
           $("#search").focus();
@@ -2216,11 +1863,9 @@ const figures = [
     document.querySelectorAll("[data-quick-category]").forEach(link => {
       link.addEventListener("click", () => {
         selectedCategory = link.dataset.quickCategory;
-
         document.querySelectorAll(".filter").forEach(button => {
           button.setAttribute("aria-pressed", String(button.dataset.category === selectedCategory));
         });
-
         applyFilters();
       });
     });
@@ -2237,26 +1882,13 @@ const figures = [
     function closeOverlay(overlay) {
       overlay.classList.remove("open");
       overlay.setAttribute("aria-hidden", "true");
-
-      if (!$(".overlay.open")) {
-        document.body.classList.remove("dialog-open");
-      }
-
+      if (!$(".overlay.open")) document.body.classList.remove("dialog-open");
       document.getElementById(overlay.dataset.triggerId)?.focus();
     }
 
-    $("#openConsensus").addEventListener("click", event => {
-      openOverlay("consensusOverlay", event.currentTarget);
-    });
-
-    $("#openSupport").addEventListener("click", event => {
-      openOverlay("supportOverlay", event.currentTarget);
-    });
-
-    $("#heroSupport").addEventListener("click", event => {
-      openOverlay("supportOverlay", event.currentTarget);
-    });
-
+    $("#openConsensus").addEventListener("click", event => openOverlay("consensusOverlay", event.currentTarget));
+    $("#openSupport").addEventListener("click", event => openOverlay("supportOverlay", event.currentTarget));
+    $("#heroSupport").addEventListener("click", event => openOverlay("supportOverlay", event.currentTarget));
     $("#quickCalculator").addEventListener("click", event => {
       openOverlay("calculatorOverlay", event.currentTarget);
       window.setTimeout(() => $("#tokenPrice").focus({ preventScroll: true }), 0);
@@ -2264,7 +1896,6 @@ const figures = [
 
     document.querySelectorAll(".overlay").forEach(overlay => {
       $(".close-button", overlay).addEventListener("click", () => closeOverlay(overlay));
-
       overlay.addEventListener("click", event => {
         if (event.target === overlay) closeOverlay(overlay);
       });
@@ -2280,12 +1911,9 @@ const figures = [
       }
 
       if (event.key === "Tab") {
-        const focusable = [
-          ...overlay.querySelectorAll('a[href],button,input,textarea,[tabindex="0"]')
-        ].filter(element => !element.hidden && !element.disabled);
-
+        const focusable = [...overlay.querySelectorAll('a[href],button,input,textarea,[tabindex="0"]')]
+          .filter(element => !element.hidden && !element.disabled);
         if (!focusable.length) return;
-
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
 
@@ -2302,14 +1930,12 @@ const figures = [
     async function fetchWithTimeout(url, timeoutMs = 12000) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), timeoutMs);
-
       try {
         const response = await fetch(url, {
           signal: controller.signal,
           cache: "no-store",
           headers: { Accept: "application/json,*/*" }
         });
-
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response;
       } finally {
@@ -2319,7 +1945,6 @@ const figures = [
 
     async function loadAddressCount() {
       if (addressLoadPromise) return addressLoadPromise;
-
       const countElement = $("#bchAddressCount");
       const statusElement = $("#bchAddressStatus");
       statusElement.textContent = "Refreshing live network data…";
@@ -2328,11 +1953,7 @@ const figures = [
         const response = await fetchWithTimeout("https://api.blockchair.com/bitcoin-cash/stats");
         const payload = await response.json();
         const count = Number(payload?.data?.hodling_addresses);
-
-        if (!Number.isSafeInteger(count) || count < 0) {
-          throw new Error("Invalid address count from Blockchair.");
-        }
-
+        if (!Number.isSafeInteger(count) || count < 0) throw new Error("Invalid address count from Blockchair.");
         countElement.textContent = new Intl.NumberFormat("en-US").format(count);
         statusElement.textContent = `Addresses with a balance · updated ${new Date().toLocaleTimeString()}`;
       })().catch(error => {
@@ -2352,6 +1973,69 @@ const figures = [
         maximumFractionDigits: 2
       }).format(value);
     }
+
+    function updateSatsDisplay() {
+      const satsElement = $("#satsPerDollar");
+      const priceElement = $("#satsBchPrice");
+
+      if (!Number.isFinite(currentUsdRate) || currentUsdRate <= 0) {
+        satsElement.textContent = "Unavailable";
+        priceElement.textContent = "BCH price: —";
+        return;
+      }
+
+      const satsPerDollar = SATS_PER_BCH / currentUsdRate;
+      satsElement.textContent = `Ꞩ${Math.floor(satsPerDollar).toLocaleString("en-US")}`;
+      priceElement.textContent = `BCH: $${currentUsdRate.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}`;
+    }
+
+    function setVolatilityMode() {
+      const toggle = $("#anyhedgeToggle");
+      const icon = $("#anyhedgeIcon");
+      const buttonText = $("#anyhedgeButtonText");
+      const mode = $("#satsMode");
+      const modeText = $("#satsModeText");
+      const status = $("#satsStatus");
+
+      toggle.setAttribute("aria-pressed", String(!volatilityOn));
+
+      if (volatilityOn) {
+        toggle.setAttribute("aria-label", "Pause price updates");
+        toggle.title = "Pause price updates";
+        buttonText.textContent = "Volatility: ON";
+        icon.textContent = "◉";
+        modeText.textContent = "Ready to hold";
+        mode.classList.remove("spend");
+        status.classList.remove("paused");
+        status.textContent = currentUsdRate === null ? "Updating" : "Price updates on";
+      } else {
+        toggle.setAttribute("aria-label", "Resume price updates");
+        toggle.title = "Resume price updates";
+        buttonText.textContent = "Volatility: OFF";
+        icon.textContent = "○";
+        modeText.textContent = "Ready to spend";
+        mode.classList.add("spend");
+        status.textContent = "Updates paused";
+        status.classList.add("paused");
+      }
+    }
+
+    $("#anyhedgeToggle").addEventListener("click", () => {
+      volatilityOn = !volatilityOn;
+
+      if (!volatilityOn) {
+        // Invalidate any request already in progress so it cannot update after pausing.
+        priceRequestId++;
+        setVolatilityMode();
+        return;
+      }
+
+      setVolatilityMode();
+      loadBchUsdRate();
+    });
 
     function updateCalculator() {
       const priceText = $("#tokenPrice").value.trim();
@@ -2393,13 +2077,8 @@ const figures = [
       }
 
       const usd = bch * currentUsdRate;
-
       $("#outUsd").textContent = Number.isFinite(usd)
-        ? new Intl.NumberFormat("en-US", {
-            style: "currency",
-            currency: "USD",
-            maximumFractionDigits: 2
-          }).format(usd)
+        ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(usd)
         : "—";
     }
 
@@ -2410,12 +2089,10 @@ const figures = [
       try {
         const cached = JSON.parse(localStorage.getItem(RATE_CACHE_KEY) || "null");
         const rate = Number(cached?.rate);
-
         if (Number.isFinite(rate) && rate > 0) {
           return { rate, source: cached.source || "saved rate" };
         }
       } catch {}
-
       return null;
     }
 
@@ -2429,13 +2106,13 @@ const figures = [
       } catch {}
     }
 
+    /*
+      CoinGecko removed from this widget.
+      Try independent exchange endpoints; the first valid BCH/USD (or BCH/USDT)
+      response is used. USDT is treated as approximately USD for this estimate.
+    */
     async function fetchBchUsdRate() {
       const providers = [
-        {
-          name: "CoinGecko",
-          url: "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin-cash&vs_currencies=usd",
-          read: async response => Number((await response.json())?.["bitcoin-cash"]?.usd)
-        },
         {
           name: "Coinbase",
           url: "https://api.coinbase.com/v2/prices/BCH-USD/spot",
@@ -2446,6 +2123,7 @@ const figures = [
           url: "https://api.kraken.com/0/public/Ticker?pair=BCHUSD",
           read: async response => {
             const data = await response.json();
+            if (data.error?.length) throw new Error(data.error.join(", "));
             const key = Object.keys(data.result || {}).find(name => name !== "last");
             return Number(data.result?.[key]?.c?.[0]);
           }
@@ -2454,28 +2132,37 @@ const figures = [
           name: "Binance",
           url: "https://api.binance.com/api/v3/ticker/price?symbol=BCHUSDT",
           read: async response => Number((await response.json())?.price)
+        },
+        {
+          name: "Bitstamp",
+          url: "https://www.bitstamp.net/api/v2/ticker/bchusd/",
+          read: async response => Number((await response.json())?.last)
         }
       ];
 
+      const errors = [];
+
       for (const provider of providers) {
         try {
-          const response = await fetchWithTimeout(provider.url, 9000);
+          const response = await fetchWithTimeout(provider.url, 8000);
           const rate = await provider.read(response);
 
           if (!Number.isFinite(rate) || rate <= 0) {
-            throw new Error("Invalid exchange rate");
+            throw new Error("Invalid price returned");
           }
 
           return { rate, source: provider.name };
         } catch (error) {
-          console.warn(`${provider.name} rate request failed:`, error);
+          errors.push(`${provider.name}: ${error.message}`);
+          console.warn(`${provider.name} BCH/USD request failed:`, error);
         }
       }
 
-      throw new Error("No BCH/USD provider responded.");
+      throw new Error(`No exchange provider returned a usable BCH price. ${errors.join("; ")}`);
     }
 
     async function loadBchUsdRate() {
+      if (!volatilityOn) return;
       if (rateLoadPromise) return rateLoadPromise;
 
       const cached = readCachedRate();
@@ -2483,32 +2170,49 @@ const figures = [
       if (cached && currentUsdRate === null) {
         currentUsdRate = cached.rate;
         updateCalculator();
-        $("#rateStatus").textContent = `Using saved ${cached.source} rate while refreshing.`;
+        updateSatsDisplay();
+        $("#rateStatus").textContent = `Showing saved ${cached.source} rate while refreshing.`;
       }
 
+      const requestId = ++priceRequestId;
+
       rateLoadPromise = (async () => {
-        $("#rateStatus").textContent = "Refreshing BCH/USD exchange rate…";
+        if (volatilityOn) {
+          $("#rateStatus").textContent = "Refreshing BCH/USD rate from exchanges…";
+          $("#satsStatus").textContent = "Updating";
+        }
 
         try {
           const result = await fetchBchUsdRate();
+
+          // Ignore stale requests if the user paused while an exchange request was running.
+          if (!volatilityOn || requestId !== priceRequestId) return;
+
           currentUsdRate = result.rate;
           saveRate(result.rate, result.source);
-          $("#rateStatus").textContent =
-            `${result.source} · updated ${new Date().toLocaleTimeString()}`;
+          $("#rateStatus").textContent = `${result.source} · updated ${new Date().toLocaleTimeString()}`;
+          $("#satsStatus").textContent = `Live · ${result.source}`;
         } catch (error) {
-          console.error("Could not load BCH/USD rate:", error);
+          console.error("Could not load BCH/USD exchange rate:", error);
+
+          if (!volatilityOn || requestId !== priceRequestId) return;
 
           if (cached) {
             currentUsdRate = cached.rate;
-            $("#rateStatus").textContent =
-              `Live rate unavailable · showing saved ${cached.source} rate.`;
+            $("#rateStatus").textContent = `Live price unavailable · showing saved ${cached.source} rate.`;
+            $("#satsStatus").textContent = "Using saved price";
           } else {
             currentUsdRate = null;
-            $("#rateStatus").textContent = "BCH/USD rate unavailable; USD estimate is hidden.";
+            $("#rateStatus").textContent = "Exchange prices unavailable; USD estimate is hidden.";
+            $("#satsStatus").textContent = "Could not load";
           }
         }
 
-        updateCalculator();
+        if (volatilityOn && requestId === priceRequestId) {
+          updateCalculator();
+          updateSatsDisplay();
+          setVolatilityMode();
+        }
       })().finally(() => {
         rateLoadPromise = null;
       });
@@ -2530,33 +2234,24 @@ const figures = [
 
     function extractRecords(payload) {
       if (Array.isArray(payload)) return payload;
-
       for (const key of ["miners", "data", "results", "items"]) {
         if (Array.isArray(payload?.[key])) return payload[key];
       }
-
       throw new Error("Unexpected address API response.");
     }
 
     function extractAddress(record) {
       if (typeof record === "string") return record.trim();
       if (!record || typeof record !== "object") return "";
-
       for (const key of ["address", "miner", "wallet", "paymentAddress"]) {
-        if (typeof record[key] === "string" && record[key].trim()) {
-          return record[key].trim();
-        }
+        if (typeof record[key] === "string" && record[key].trim()) return record[key].trim();
       }
-
       return "";
     }
 
     async function fetchMinerPage(params) {
       const url = new URL(MINER_API);
-      Object.entries(params).forEach(([key, value]) => {
-        url.searchParams.set(key, String(value));
-      });
-
+      Object.entries(params).forEach(([key, value]) => url.searchParams.set(key, String(value)));
       const response = await fetchWithTimeout(url, 12000);
       return extractRecords(await response.json());
     }
@@ -2564,27 +2259,18 @@ const figures = [
     const CASHADDR_CHARSET = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
     const CASHADDR_PREFIX = "bitcoincash";
     const CASHADDR_GENERATORS = [
-      0x98f2bc8e61n,
-      0x79b76d99e2n,
-      0xf33e5fb3c4n,
-      0xae2eabe2a8n,
-      0x1e4f43e470n
+      0x98f2bc8e61n, 0x79b76d99e2n, 0xf33e5fb3c4n, 0xae2eabe2a8n, 0x1e4f43e470n
     ];
 
     function cashaddrPolymod(values) {
       let checksum = 1n;
-
       for (const value of values) {
         const top = checksum >> 35n;
         checksum = ((checksum & 0x07ffffffffn) << 5n) ^ BigInt(value);
-
         for (let i = 0; i < CASHADDR_GENERATORS.length; i++) {
-          if ((top >> BigInt(i)) & 1n) {
-            checksum ^= CASHADDR_GENERATORS[i];
-          }
+          if ((top >> BigInt(i)) & 1n) checksum ^= CASHADDR_GENERATORS[i];
         }
       }
-
       return checksum ^ 1n;
     }
 
@@ -2600,13 +2286,9 @@ const figures = [
       const maxAccumulator = (1 << (fromBits + toBits - 1)) - 1;
 
       for (const value of data) {
-        if (value < 0 || (value >> fromBits) !== 0) {
-          throw new Error("Invalid CashAddr data.");
-        }
-
+        if (value < 0 || (value >> fromBits) !== 0) throw new Error("Invalid CashAddr data.");
         accumulator = ((accumulator << fromBits) | value) & maxAccumulator;
         bits += fromBits;
-
         while (bits >= toBits) {
           bits -= toBits;
           result.push((accumulator >> bits) & maxValue);
@@ -2615,44 +2297,28 @@ const figures = [
 
       if (pad) {
         if (bits) result.push((accumulator << (toBits - bits)) & maxValue);
-      } else if (
-        bits >= fromBits ||
-        ((accumulator << (toBits - bits)) & maxValue) !== 0
-      ) {
+      } else if (bits >= fromBits || ((accumulator << (toBits - bits)) & maxValue) !== 0) {
         throw new Error("Invalid CashAddr padding.");
       }
-
       return result;
     }
 
     function decodeCashAddr(address) {
       const input = String(address).trim();
-
       if (!input) throw new Error("Address is empty.");
-
       if (input !== input.toLowerCase() && input !== input.toUpperCase()) {
         throw new Error("CashAddr must not mix uppercase and lowercase.");
       }
 
       const normalized = input.toLowerCase();
       const separator = normalized.lastIndexOf(":");
-      const prefix = separator === -1
-        ? CASHADDR_PREFIX
-        : normalized.slice(0, separator);
-      const encoded = separator === -1
-        ? normalized
-        : normalized.slice(separator + 1);
+      const prefix = separator === -1 ? CASHADDR_PREFIX : normalized.slice(0, separator);
+      const encoded = separator === -1 ? normalized : normalized.slice(separator + 1);
 
-      if (prefix !== CASHADDR_PREFIX) {
-        throw new Error(`Not a ${CASHADDR_PREFIX}: address.`);
-      }
-
-      if (!encoded || encoded.includes(":")) {
-        throw new Error("Malformed CashAddr.");
-      }
+      if (prefix !== CASHADDR_PREFIX) throw new Error(`Not a ${CASHADDR_PREFIX}: address.`);
+      if (!encoded || encoded.includes(":")) throw new Error("Malformed CashAddr.");
 
       const values = [];
-
       for (const char of encoded) {
         const value = CASHADDR_CHARSET.indexOf(char);
         if (value === -1) throw new Error("CashAddr contains an invalid character.");
@@ -2660,19 +2326,12 @@ const figures = [
       }
 
       if (values.length < 8) throw new Error("CashAddr checksum is missing.");
-
-      const checksumInput = [
-        ...cashaddrPrefixExpand(prefix),
-        ...values
-      ];
-
-      if (cashaddrPolymod(checksumInput) !== 0n) {
+      if (cashaddrPolymod([...cashaddrPrefixExpand(prefix), ...values]) !== 0n) {
         throw new Error("CashAddr checksum is invalid.");
       }
 
       const payload = convertBits(values.slice(0, -8), 5, 8, false);
-
-      if (payload.length < 1) throw new Error("CashAddr payload is empty.");
+      if (!payload.length) throw new Error("CashAddr payload is empty.");
 
       const version = payload[0];
       const hash = payload.slice(1);
@@ -2680,25 +2339,16 @@ const figures = [
       const sizeCode = version & 7;
       const hashSizes = [20, 24, 28, 32, 40, 48, 56, 64];
 
-      if (hash.length !== hashSizes[sizeCode]) {
-        throw new Error("CashAddr hash size does not match its version.");
-      }
-
-      if (type > 3) {
-        throw new Error("Unsupported CashAddr address type.");
-      }
-
+      if (hash.length !== hashSizes[sizeCode]) throw new Error("CashAddr hash size does not match its version.");
+      if (type > 3) throw new Error("Unsupported CashAddr address type.");
       return { prefix, version, type, sizeCode, hash };
     }
 
     function encodeCashAddr(prefix, payload) {
       const data = convertBits(payload, 8, 5, true);
-      const checksumValues = [
-        ...cashaddrPrefixExpand(prefix),
-        ...data,
-        0, 0, 0, 0, 0, 0, 0, 0
-      ];
-      const checksum = cashaddrPolymod(checksumValues);
+      const checksum = cashaddrPolymod([
+        ...cashaddrPrefixExpand(prefix), ...data, 0, 0, 0, 0, 0, 0, 0, 0
+      ]);
       const checksumSymbols = [];
 
       for (let i = 0; i < 8; i++) {
@@ -2706,41 +2356,28 @@ const figures = [
         checksumSymbols.push(Number((checksum >> shift) & 31n));
       }
 
-      const symbols = [...data, ...checksumSymbols];
-      return `${prefix}:${symbols.map(value => CASHADDR_CHARSET[value]).join("")}`;
+      return `${prefix}:${[...data, ...checksumSymbols].map(value => CASHADDR_CHARSET[value]).join("")}`;
     }
 
     function toCashTokensAwareAddress(address) {
       const decoded = decodeCashAddr(address);
-
       if (decoded.type === 2 || decoded.type === 3) {
         return `${CASHADDR_PREFIX}:${String(address).trim().toLowerCase().split(":").pop()}`;
       }
-
       if (decoded.type !== 0 && decoded.type !== 1) {
         throw new Error("Only BCH P2PKH and P2SH addresses can be converted.");
       }
-
-      const tokenType = decoded.type + 2;
-      const tokenVersion = (tokenType << 3) | decoded.sizeCode;
-      return encodeCashAddr(
-        CASHADDR_PREFIX,
-        [tokenVersion, ...decoded.hash]
-      );
+      const tokenVersion = ((decoded.type + 2) << 3) | decoded.sizeCode;
+      return encodeCashAddr(CASHADDR_PREFIX, [tokenVersion, ...decoded.hash]);
     }
 
     async function loadMinerAddresses(targetCount) {
-      const target = Math.min(
-        MINER_MAX_ADDRESSES,
-        Math.max(1, Math.floor(Number(targetCount) || 1))
-      );
-
+      const target = Math.min(MINER_MAX_ADDRESSES, Math.max(1, Math.floor(Number(targetCount) || 1)));
       const loadId = ++minerLoadId;
       const output = $("#minerOutput");
       const status = $("#minerStatus");
       const copyButton = $("#minerCopy");
       const sizeButtons = [...document.querySelectorAll(".miner-size")];
-
       let amount;
 
       try {
@@ -2761,17 +2398,14 @@ const figures = [
       function addPage(records) {
         const values = records.map(extractAddress).filter(Boolean);
         const signature = values.map(value => value.toLowerCase()).join("|");
-
         if (!signature || seenPages.has(signature)) return false;
         seenPages.add(signature);
 
         const previousSize = addressMap.size;
-
         values.forEach(address => {
           const key = address.toLowerCase();
           if (!addressMap.has(key)) addressMap.set(key, address);
         });
-
         return addressMap.size > previousSize;
       }
 
@@ -2787,67 +2421,40 @@ const figures = [
         ];
 
         for (const makeParams of paginationStrategies) {
-          for (
-            let page = 2;
-            page <= MINER_MAX_PAGES && addressMap.size < MINER_MAX_ADDRESSES;
-            page++
-          ) {
+          for (let page = 2; page <= MINER_MAX_PAGES && addressMap.size < MINER_MAX_ADDRESSES; page++) {
             if (loadId !== minerLoadId) return;
-
             let records;
-
-            try {
-              records = await fetchMinerPage(makeParams(page));
-            } catch {
-              break;
-            }
-
+            try { records = await fetchMinerPage(makeParams(page)); } catch { break; }
             if (loadId !== minerLoadId || !records.length) break;
-
             const added = addPage(records);
             if (!added || records.length < MINER_PAGE_SIZE) break;
           }
-
           if (addressMap.size >= MINER_MAX_ADDRESSES) break;
         }
 
         if (loadId !== minerLoadId) return;
-
         const selected = shuffle([...addressMap.values()]).slice(0, target);
         const convertToTokens = $("#cashTokensAware").checked;
-
         const paymentRows = selected.map(address => {
-          const outputAddress = convertToTokens
-            ? toCashTokensAwareAddress(address)
-            : address;
-
+          const outputAddress = convertToTokens ? toCashTokensAwareAddress(address) : address;
           return `${outputAddress}, ${amount}`;
         });
 
         output.value = paymentRows.join("\n");
         copyButton.disabled = paymentRows.length === 0;
 
-        if (!paymentRows.length) {
-          status.textContent = "No addresses were returned.";
-        } else if (convertToTokens) {
-          status.textContent =
-            `${paymentRows.length} CashTokens-aware addresses selected · ${amount} BCH each`;
-        } else {
-          status.textContent =
-            `${paymentRows.length} addresses selected · ${amount} BCH each`;
-        }
+        if (!paymentRows.length) status.textContent = "No addresses were returned.";
+        else if (convertToTokens) status.textContent = `${paymentRows.length} CashTokens-aware addresses selected · ${amount} BCH each`;
+        else status.textContent = `${paymentRows.length} addresses selected · ${amount} BCH each`;
       } catch (error) {
         if (loadId === minerLoadId) {
           console.error("Could not load or convert operator addresses:", error);
           output.value = "";
           copyButton.disabled = true;
-          status.textContent =
-            `Could not create payment list: ${error.message || "Please try again."}`;
+          status.textContent = `Could not create payment list: ${error.message || "Please try again."}`;
         }
       } finally {
-        if (loadId === minerLoadId) {
-          sizeButtons.forEach(button => { button.disabled = false; });
-        }
+        if (loadId === minerLoadId) sizeButtons.forEach(button => { button.disabled = false; });
       }
     }
 
@@ -2860,25 +2467,20 @@ const figures = [
       $("#minerOutput").value = "";
       $("#minerCopy").disabled = true;
       $("#minerStatus").textContent = message;
-      document.querySelectorAll(".miner-size").forEach(button => {
-        button.disabled = false;
-      });
+      document.querySelectorAll(".miner-size").forEach(button => { button.disabled = false; });
     }
 
     $("#minerAmount").addEventListener("input", () => {
-      if (!$("#minerOutput").value) return;
-      invalidateMinerList("Amount changed. Choose a batch size again.");
+      if ($("#minerOutput").value) invalidateMinerList("Amount changed. Choose a batch size again.");
     });
 
     $("#cashTokensAware").addEventListener("change", () => {
-      if (!$("#minerOutput").value) return;
-      invalidateMinerList("Address format changed. Choose a batch size again.");
+      if ($("#minerOutput").value) invalidateMinerList("Address format changed. Choose a batch size again.");
     });
 
     $("#minerCopy").addEventListener("click", async () => {
       const output = $("#minerOutput");
       const status = $("#minerStatus");
-
       try {
         await navigator.clipboard.writeText(output.value);
         status.textContent = "Payment list copied.";
@@ -2898,14 +2500,12 @@ const figures = [
       $("#cashTokensAware").checked = false;
       $("#minerStatus").textContent = "Choose a batch size to begin.";
       $("#minerCopy").disabled = true;
-      document.querySelectorAll(".miner-size").forEach(button => {
-        button.disabled = false;
-      });
+      document.querySelectorAll(".miner-size").forEach(button => { button.disabled = false; });
     });
 
     window.addEventListener("online", () => {
       loadAddressCount();
-      loadBchUsdRate();
+      if (volatilityOn) loadBchUsdRate();
     });
 
     window.addEventListener("scroll", () => {
@@ -2919,11 +2519,15 @@ const figures = [
     buildFilters();
     renderCards(shuffle(figures));
     updateCalculator();
+    updateSatsDisplay();
+    setVolatilityMode();
     loadAddressCount();
     loadBchUsdRate();
 
     setInterval(loadAddressCount, REFRESH_INTERVAL_MS);
-    setInterval(loadBchUsdRate, REFRESH_INTERVAL_MS);
+    setInterval(() => {
+      if (volatilityOn) loadBchUsdRate();
+    }, REFRESH_INTERVAL_MS);
   </script>
 </body>
 </html>
